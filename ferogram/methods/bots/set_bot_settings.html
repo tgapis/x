@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SetBotSettings - Ferogram Rust API</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link id="style" rel="stylesheet" href="../../css/dark.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<button id="theme-btn" onclick="(function(){
+  var themes=['dark','light','amoled'];
+  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
+  var s=document.getElementById('style');
+  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
+  var next=themes[(themes.indexOf(cur)+1)%themes.length];
+  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
+  localStorage.setItem('theme',next);
+  document.getElementById('theme-btn').textContent=labels[next];
+})()">&#9790; Dark</button>
+<script>
+(function(){
+  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
+  var t=localStorage.getItem('theme')||'dark';
+  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
+  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
+})();
+</script>
+<div id="main_div">
+
+<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/bots/index.html">Bots</a></li><span class="sep">›</span><li>SetBotSettings</li></ul>
+<h1>SetBotSettings</h1>
+<pre class="tl"><span style="color:var(--muted)">---functions---</span>
+bots.setBotSettings<span style="color:var(--tl-cid)">#7cc0c0ca</span> bot:flags.0?<a href="../../types/input_user.html">InputUser</a> inline_mode:flags.1?<a href="../../index.html#bool">Bool</a> inline_placeholder:flags.2?<a href="../../index.html#string">string</a> inline_geo:flags.3?<a href="../../index.html#bool">Bool</a> inline_feedback:flags.4?<a href="../../index.html#int">int</a> nochats:flags.5?<a href="../../index.html#bool">Bool</a> chat_history:flags.6?<a href="../../index.html#bool">Bool</a> business:flags.7?<a href="../../index.html#bool">Bool</a> can_manage_bots:flags.8?<a href="../../index.html#bool">Bool</a> guestchat:flags.9?<a href="../../index.html#bool">Bool</a> guard:flags.10?<a href="../../index.html#bool">Bool</a> forum_view:flags.11?<a href="../../index.html#bool">Bool</a> forum_can_manage_topics:flags.12?<a href="../../index.html#bool">Bool</a> forum_sidebar:flags.13?<a href="../../index.html#bool">Bool</a> bot_to_bot_communication_mode:flags.14?<a href="../../index.html#bool">Bool</a> callback_mode:flags.15?<a href="../../index.html#string">string</a> = <a href="../../types/user.html">User</a></pre>
+<button class="copy-btn" onclick="cp('use ferogram::tl::functions::bots::SetBotSettings;')">Copy use statement</button>
+<h3>Returns</h3>
+<table><tr><td><a href="../../types/user.html">User</a></td></tr></table>
+<h3>Parameters</h3>
+<div class="cmp-table-wrap"><table><tr><td>bot</td><td><a href="../../types/input_user.html">InputUser</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>inline_mode</td><td><a href="../../index.html#bool">Bool</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>inline_placeholder</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>inline_geo</td><td><a href="../../index.html#bool">Bool</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>inline_feedback</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>nochats</td><td><a href="../../index.html#bool">Bool</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>chat_history</td><td><a href="../../index.html#bool">Bool</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>business</td><td><a href="../../index.html#bool">Bool</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>can_manage_bots</td><td><a href="../../index.html#bool">Bool</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>guestchat</td><td><a href="../../index.html#bool">Bool</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>guard</td><td><a href="../../index.html#bool">Bool</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>forum_view</td><td><a href="../../index.html#bool">Bool</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>forum_can_manage_topics</td><td><a href="../../index.html#bool">Bool</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>forum_sidebar</td><td><a href="../../index.html#bool">Bool</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>bot_to_bot_communication_mode</td><td><a href="../../index.html#bool">Bool</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>callback_mode</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
+</table></div>
+<h3>Example</h3>
+<p class="example-note">Replace placeholder values with real data before running.</p>
+<div class="tabs">
+  <button class="tab active" onclick="switchWayTab(0)"><span class="tab-dot tab-dot-rec"></span>invoke()</button>
+  <button class="tab" onclick="switchWayTab(1)"><span class="tab-dot tab-dot-ok"></span>handler</button>
+</div>
+<div class="way-content active"><pre class="rust">use ferogram::tl::functions;
+
+#[tokio::main]
+async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    let (client, _) = ferogram::Client::quick_connect(
+        &quot;my.session&quot;,
+        12345,
+        &quot;0123456789abcdef0123456789abcdef&quot;,
+    )
+    .await?;
+
+    let result = client
+        .invoke(
+        &amp;functions::bots::SetBotSettings {
+            bot: None,
+            inline_mode: None,
+            inline_placeholder: None,
+            inline_geo: None,
+            inline_feedback: None,
+            nochats: None,
+            chat_history: None,
+            business: None,
+            can_manage_bots: None,
+            guestchat: None,
+            guard: None,
+            forum_view: None,
+            forum_can_manage_topics: None,
+            forum_sidebar: None,
+            bot_to_bot_communication_mode: None,
+            callback_mode: None,
+        },
+        )
+        .await?;
+
+    println!(&quot;{result:?}&quot;);
+    Ok(())
+}</pre></div>
+<div class="way-content"><pre class="rust">use ferogram::tl::functions;
+use ferogram::update::Update;
+
+#[tokio::main]
+async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    let (client, _) = ferogram::Client::quick_connect(
+        &quot;my.session&quot;,
+        12345,
+        &quot;0123456789abcdef0123456789abcdef&quot;,
+    )
+    .await?;
+
+    let mut stream = client.stream_updates();
+    while let Some(upd) = stream.next().await {
+        if let Update::NewMessage(_msg) = upd {
+            let result = client
+                .invoke(
+            &amp;functions::bots::SetBotSettings {
+                bot: None,
+                inline_mode: None,
+                inline_placeholder: None,
+                inline_geo: None,
+                inline_feedback: None,
+                nochats: None,
+                chat_history: None,
+                business: None,
+                can_manage_bots: None,
+                guestchat: None,
+                guard: None,
+                forum_view: None,
+                forum_can_manage_topics: None,
+                forum_sidebar: None,
+                bot_to_bot_communication_mode: None,
+                callback_mode: None,
+            },
+                )
+                .await?;
+            println!(&quot;{result:?}&quot;);
+        }
+    }
+    Ok(())
+}</pre></div>
+
+<textarea id="c" class="invisible"></textarea>
+<script src="../../js/app.js"></script>
+</div>
+<script>prependPath="../../";</script><script src="../../js/search.js"></script>
+</body>
+</html>
