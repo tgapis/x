@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>InputSimBindDiagnosticEvent - Ferogram Rust API</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link id="style" rel="stylesheet" href="../css/dark.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<button id="theme-btn" onclick="(function(){
+  var themes=['dark','light','amoled'];
+  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
+  var s=document.getElementById('style');
+  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
+  var next=themes[(themes.indexOf(cur)+1)%themes.length];
+  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
+  localStorage.setItem('theme',next);
+  document.getElementById('theme-btn').textContent=labels[next];
+})()">&#9790; Dark</button>
+<script>
+(function(){
+  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
+  var t=localStorage.getItem('theme')||'dark';
+  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
+  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
+})();
+</script>
+<div id="main_div">
+
+<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>InputSimBindDiagnosticEvent</li></ul>
+<h1>InputSimBindDiagnosticEvent</h1>
+<pre class="tl"><span style="color:var(--muted)">---types---</span>
+inputSimBindDiagnosticEvent<span style="color:var(--tl-cid)">#ca57b6f6</span> sim_present:flags.11?<a href="../index.html#true">true</a> sim_changed:flags.12?<a href="../index.html#true">true</a> event_id:<a href="../index.html#string">string</a> correlation_id:flags.14?<a href="../index.html#string">string</a> trigger:<a href="../index.html#string">string</a> network:<a href="../index.html#string">string</a> client_date:<a href="../index.html#int">int</a> subscriptions:flags.0?<a href="../index.html#vector">Vector</a>&lt;<a href="../types/input_sim_bind_diagnostic_subscription.html">InputSimBindDiagnosticSubscription</a>&gt; active_subscription_count:flags.1?<a href="../index.html#int">int</a> background_seconds:flags.2?<a href="../index.html#int">int</a> check_duration_ms:flags.3?<a href="../index.html#int">int</a> reason:flags.4?<a href="../index.html#string">string</a> ui_event:flags.5?<a href="../index.html#string">string</a> local_bound_subscription_id:flags.6?<a href="../index.html#int">int</a> code_entry:flags.7?<a href="../index.html#string">string</a> retriever_result:flags.8?<a href="../index.html#string">string</a> retriever_error:flags.15?<a href="../index.html#string">string</a> cached_state_age_seconds:flags.9?<a href="../index.html#int">int</a> last_server_outcome:flags.10?<a href="../index.html#string">string</a> sim:flags.13?<a href="../types/input_sim_info.html">InputSimInfo</a> = <a href="../types/input_sim_bind_diagnostic_event.html">InputSimBindDiagnosticEvent</a></pre>
+<button class="copy-btn" onclick="cp('use ferogram::tl::types::InputSimBindDiagnosticEvent;')">Copy use statement</button>
+<h3>Belongs to</h3>
+<table><tr><td><a href="../types/input_sim_bind_diagnostic_event.html">InputSimBindDiagnosticEvent</a></td></tr></table>
+<p style="color:var(--muted);font-size:14px;">
+In Rust this constructor is a variant of the <code>enums::InputSimBindDiagnosticEvent</code> enum.<br>
+Match on it with: <code>if let enums::InputSimBindDiagnosticEvent::InputSimBindDiagnosticEvent(v) = result { ... }</code>
+</p>
+<h3>Parameters</h3>
+<div class="cmp-table-wrap"><table><tr><td>sim_present</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>sim_changed</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>event_id</td><td><a href="../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
+<tr><td>correlation_id</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>trigger</td><td><a href="../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
+<tr><td>network</td><td><a href="../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
+<tr><td>client_date</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
+<tr><td>subscriptions</td><td><a href="../index.html#vector">Vector</a>&lt;<a href="../types/input_sim_bind_diagnostic_subscription.html">InputSimBindDiagnosticSubscription</a>&gt;</td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>active_subscription_count</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>background_seconds</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>check_duration_ms</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>reason</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>ui_event</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>local_bound_subscription_id</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>code_entry</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>retriever_result</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>retriever_error</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>cached_state_age_seconds</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>last_server_outcome</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>sim</td><td><a href="../types/input_sim_info.html">InputSimInfo</a></td><td><span class="tag-opt">optional</span></td></tr>
+</table></div>
+
+
+<textarea id="c" class="invisible"></textarea>
+<script src="../js/app.js"></script>
+</div>
+<script>prependPath="../";</script><script src="../js/search.js"></script>
+</body>
+</html>
