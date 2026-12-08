@@ -31,13 +31,14 @@
 <ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/feed/index.html">Feed</a></li><span class="sep">›</span><li>GetFeed</li></ul>
 <h1>GetFeed</h1>
 <pre class="tl"><span style="color:var(--muted)">---functions---</span>
-feed.getFeed<span style="color:var(--tl-cid)">#7e76d7d3</span> offset_to_max_read:flags.3?<a href="../../index.html#true">true</a> filter_id:<a href="../../index.html#int">int</a> offset_position:flags.0?<a href="../../types/feed_position.html">FeedPosition</a> add_offset:<a href="../../index.html#int">int</a> limit:<a href="../../index.html#int">int</a> max_position:flags.1?<a href="../../types/feed_position.html">FeedPosition</a> min_position:flags.2?<a href="../../types/feed_position.html">FeedPosition</a> hash:<a href="../../index.html#long">long</a> = <a href="../../types/feed/feed_messages.html">feed.FeedMessages</a></pre>
+feed.getFeed<span style="color:var(--tl-cid)">#9be28f71</span> offset_to_max_read:flags.3?<a href="../../index.html#true">true</a> filter_id:<a href="../../index.html#int">int</a> settings:flags.4?<a href="../../types/feed_sources_settings.html">FeedSourcesSettings</a> offset_position:flags.0?<a href="../../types/feed_position.html">FeedPosition</a> add_offset:<a href="../../index.html#int">int</a> limit:<a href="../../index.html#int">int</a> max_position:flags.1?<a href="../../types/feed_position.html">FeedPosition</a> min_position:flags.2?<a href="../../types/feed_position.html">FeedPosition</a> hash:<a href="../../index.html#long">long</a> = <a href="../../types/feed/feed_messages.html">feed.FeedMessages</a></pre>
 <button class="copy-btn" onclick="cp('from ferogram.raw.functions.feed import GetFeed')">Copy import</button>
 <h3>Returns</h3>
 <table><tr><td><a href="../../types/feed/feed_messages.html">feed.FeedMessages</a></td></tr></table>
 <h3>Parameters</h3>
 <div class="cmp-table-wrap"><table><tr><td>offset_to_max_read</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>filter_id</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
+<tr><td>settings</td><td><a href="../../types/feed_sources_settings.html">FeedSourcesSettings</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>offset_position</td><td><a href="../../types/feed_position.html">FeedPosition</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>add_offset</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>limit</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
@@ -79,6 +80,7 @@ async def main():
     result = await app(raw.functions.feed.GetFeed(
         offset_to_max_read=True,
         filter_id=42,
+        settings=raw.types.FeedSourcesSettings(),
         offset_position=raw.types.FeedPosition(),
         add_offset=0,
         limit=100,

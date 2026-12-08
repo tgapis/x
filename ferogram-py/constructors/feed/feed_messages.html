@@ -31,12 +31,13 @@
 <ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../constructors/index.html">Constructors</a></li><span class="sep">›</span><li><a href="../../constructors/feed/index.html">Feed</a></li><span class="sep">›</span><li>FeedMessages</li></ul>
 <h1>FeedMessages</h1>
 <pre class="tl"><span style="color:var(--muted)">---types---</span>
-feed.feedMessages<span style="color:var(--tl-cid)">#dcf754b9</span> max_position:flags.0?<a href="../../types/feed_position.html">FeedPosition</a> min_position:flags.1?<a href="../../types/feed_position.html">FeedPosition</a> read_max_position:flags.2?<a href="../../types/feed_position.html">FeedPosition</a> messages:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message.html">Message</a>&gt; chats:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/chat.html">Chat</a>&gt; users:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/user.html">User</a>&gt; = <a href="../../types/feed/feed_messages.html">feed.FeedMessages</a></pre>
+feed.feedMessages<span style="color:var(--tl-cid)">#b5704d14</span> settings:<a href="../../types/feed_settings.html">FeedSettings</a> max_position:flags.0?<a href="../../types/feed_position.html">FeedPosition</a> min_position:flags.1?<a href="../../types/feed_position.html">FeedPosition</a> read_max_position:flags.2?<a href="../../types/feed_position.html">FeedPosition</a> messages:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message.html">Message</a>&gt; chats:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/chat.html">Chat</a>&gt; users:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/user.html">User</a>&gt; = <a href="../../types/feed/feed_messages.html">feed.FeedMessages</a></pre>
 <button class="copy-btn" onclick="cp('from ferogram.raw.types.feed import FeedMessages')">Copy import</button>
 <h3>Belongs to</h3>
 <table><tr><td><a href="../../types/feed/feed_messages.html">feed.FeedMessages</a></td></tr></table>
 <h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>max_position</td><td><a href="../../types/feed_position.html">FeedPosition</a></td><td><span class="tag-opt">optional</span></td></tr>
+<div class="cmp-table-wrap"><table><tr><td>settings</td><td><a href="../../types/feed_settings.html">FeedSettings</a></td><td><span class="tag-req">required</span></td></tr>
+<tr><td>max_position</td><td><a href="../../types/feed_position.html">FeedPosition</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>min_position</td><td><a href="../../types/feed_position.html">FeedPosition</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>read_max_position</td><td><a href="../../types/feed_position.html">FeedPosition</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>messages</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message.html">Message</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
