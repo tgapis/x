@@ -31,7 +31,7 @@
 <ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../constructors/index.html">Constructors</a></li><span class="sep">›</span><li><a href="../../constructors/auth/index.html">Auth</a></li><span class="sep">›</span><li>AuthorizationSignUpRequired</li></ul>
 <h1>AuthorizationSignUpRequired</h1>
 <pre class="tl"><span style="color:var(--muted)">---types---</span>
-auth.authorizationSignUpRequired<span style="color:var(--tl-cid)">#44747e9a</span> terms_of_service:flags.0?<a href="../../types/help/terms_of_service.html">help.TermsOfService</a> = <a href="../../types/auth/authorization.html">auth.Authorization</a></pre>
+auth.authorizationSignUpRequired<span style="color:var(--tl-cid)">#44747e9a</span> sim_check_required:flags.1?<a href="../../index.html#true">true</a> terms_of_service:flags.0?<a href="../../types/help/terms_of_service.html">help.TermsOfService</a> = <a href="../../types/auth/authorization.html">auth.Authorization</a></pre>
 <button class="copy-btn" onclick="cp('use ferogram::tl::types::auth::AuthorizationSignUpRequired;')">Copy use statement</button>
 <h3>Belongs to</h3>
 <table><tr><td><a href="../../types/auth/authorization.html">auth.Authorization</a></td></tr></table>
@@ -40,7 +40,8 @@ In Rust this constructor is a variant of the <code>enums::auth.Authorization</co
 Match on it with: <code>if let enums::auth.Authorization::AuthorizationSignUpRequired(v) = result { ... }</code>
 </p>
 <h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>terms_of_service</td><td><a href="../../types/help/terms_of_service.html">help.TermsOfService</a></td><td><span class="tag-opt">optional</span></td></tr>
+<div class="cmp-table-wrap"><table><tr><td>sim_check_required</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>terms_of_service</td><td><a href="../../types/help/terms_of_service.html">help.TermsOfService</a></td><td><span class="tag-opt">optional</span></td></tr>
 </table></div>
 
 

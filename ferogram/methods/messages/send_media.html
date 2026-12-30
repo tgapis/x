@@ -31,7 +31,7 @@
 <ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/messages/index.html">Messages</a></li><span class="sep">›</span><li>SendMedia</li></ul>
 <h1>SendMedia</h1>
 <pre class="tl"><span style="color:var(--muted)">---functions---</span>
-messages.sendMedia<span style="color:var(--tl-cid)">#0330e77f</span> silent:flags.5?<a href="../../index.html#true">true</a> background:flags.6?<a href="../../index.html#true">true</a> clear_draft:flags.7?<a href="../../index.html#true">true</a> noforwards:flags.14?<a href="../../index.html#true">true</a> update_stickersets_order:flags.15?<a href="../../index.html#true">true</a> invert_media:flags.16?<a href="../../index.html#true">true</a> allow_paid_floodskip:flags.19?<a href="../../index.html#true">true</a> peer:<a href="../../types/input_peer.html">InputPeer</a> reply_to:flags.0?<a href="../../types/input_reply_to.html">InputReplyTo</a> media:<a href="../../types/input_media.html">InputMedia</a> message:<a href="../../index.html#string">string</a> random_id:<a href="../../index.html#long">long</a> reply_markup:flags.2?<a href="../../types/reply_markup.html">ReplyMarkup</a> entities:flags.3?<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message_entity.html">MessageEntity</a>&gt; schedule_date:flags.10?<a href="../../index.html#int">int</a> schedule_repeat_period:flags.24?<a href="../../index.html#int">int</a> send_as:flags.13?<a href="../../types/input_peer.html">InputPeer</a> quick_reply_shortcut:flags.17?<a href="../../types/input_quick_reply_shortcut.html">InputQuickReplyShortcut</a> effect:flags.18?<a href="../../index.html#long">long</a> allow_paid_stars:flags.21?<a href="../../index.html#long">long</a> suggested_post:flags.22?<a href="../../types/suggested_post.html">SuggestedPost</a> = <a href="../../types/updates.html">Updates</a></pre>
+messages.sendMedia<span style="color:var(--tl-cid)">#57af76ca</span> silent:flags.5?<a href="../../index.html#true">true</a> background:flags.6?<a href="../../index.html#true">true</a> clear_draft:flags.7?<a href="../../index.html#true">true</a> noforwards:flags.14?<a href="../../index.html#true">true</a> update_stickersets_order:flags.15?<a href="../../index.html#true">true</a> invert_media:flags.16?<a href="../../index.html#true">true</a> allow_paid_floodskip:flags.19?<a href="../../index.html#true">true</a> transcribed:flags.25?<a href="../../index.html#true">true</a> peer:<a href="../../types/input_peer.html">InputPeer</a> reply_to:flags.0?<a href="../../types/input_reply_to.html">InputReplyTo</a> media:<a href="../../types/input_media.html">InputMedia</a> message:<a href="../../index.html#string">string</a> transcription_timestamps:flags.26?<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/transcription_timestamp.html">TranscriptionTimestamp</a>&gt; random_id:<a href="../../index.html#long">long</a> reply_markup:flags.2?<a href="../../types/reply_markup.html">ReplyMarkup</a> entities:flags.3?<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message_entity.html">MessageEntity</a>&gt; schedule_date:flags.10?<a href="../../index.html#int">int</a> schedule_repeat_period:flags.24?<a href="../../index.html#int">int</a> send_as:flags.13?<a href="../../types/input_peer.html">InputPeer</a> quick_reply_shortcut:flags.17?<a href="../../types/input_quick_reply_shortcut.html">InputQuickReplyShortcut</a> effect:flags.18?<a href="../../index.html#long">long</a> allow_paid_stars:flags.21?<a href="../../index.html#long">long</a> suggested_post:flags.22?<a href="../../types/suggested_post.html">SuggestedPost</a> = <a href="../../types/updates.html">Updates</a></pre>
 <button class="copy-btn" onclick="cp('use ferogram::tl::functions::messages::SendMedia;')">Copy use statement</button>
 <h3>Returns</h3>
 <table><tr><td><a href="../../types/updates.html">Updates</a></td></tr></table>
@@ -43,10 +43,12 @@ messages.sendMedia<span style="color:var(--tl-cid)">#0330e77f</span> silent:flag
 <tr><td>update_stickersets_order</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>invert_media</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>allow_paid_floodskip</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>transcribed</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>peer</td><td><a href="../../types/input_peer.html">InputPeer</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>reply_to</td><td><a href="../../types/input_reply_to.html">InputReplyTo</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>media</td><td><a href="../../types/input_media.html">InputMedia</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>message</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
+<tr><td>transcription_timestamps</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/transcription_timestamp.html">TranscriptionTimestamp</a>&gt;</td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>random_id</td><td><a href="../../index.html#long">long</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>reply_markup</td><td><a href="../../types/reply_markup.html">ReplyMarkup</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>entities</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message_entity.html">MessageEntity</a>&gt;</td><td><span class="tag-opt">optional</span></td></tr>
@@ -86,10 +88,12 @@ async fn main() -&gt; anyhow::Result&lt;()&gt; {
             update_stickersets_order: false,
             invert_media: false,
             allow_paid_floodskip: false,
+            transcribed: false,
             peer: enums::InputPeer::Empty,
             reply_to: None,
             media: enums::InputMedia::Empty,
             message: &quot;Hello there!&quot;.to_string(),
+            transcription_timestamps: None,
             random_id: 0_i64,
             reply_markup: None,
             entities: None,
@@ -133,10 +137,12 @@ async fn main() -&gt; anyhow::Result&lt;()&gt; {
                 update_stickersets_order: false,
                 invert_media: false,
                 allow_paid_floodskip: false,
+                transcribed: false,
                 peer: enums::InputPeer::Empty,
                 reply_to: None,
                 media: enums::InputMedia::Empty,
                 message: &quot;Hello there!&quot;.to_string(),
+                transcription_timestamps: None,
                 random_id: 0_i64,
                 reply_markup: None,
                 entities: None,

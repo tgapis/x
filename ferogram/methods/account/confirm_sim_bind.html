@@ -31,7 +31,7 @@
 <ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/account/index.html">Account</a></li><span class="sep">›</span><li>ConfirmSimBind</li></ul>
 <h1>ConfirmSimBind</h1>
 <pre class="tl"><span style="color:var(--muted)">---functions---</span>
-account.confirmSimBind<span style="color:var(--tl-cid)">#6dbb3e3e</span> phone_code_hash:<a href="../../index.html#string">string</a> phone_code:<a href="../../index.html#string">string</a> sim:flags.0?<a href="../../types/input_sim_info.html">InputSimInfo</a> = <a href="../../types/updates.html">Updates</a></pre>
+account.confirmSimBind<span style="color:var(--tl-cid)">#5a552844</span> phone_code_hash:<a href="../../index.html#string">string</a> phone_code:<a href="../../index.html#string">string</a> sim:flags.0?<a href="../../types/input_sim_info.html">InputSimInfo</a> status:flags.1?<a href="../../types/input_sim_status.html">InputSimStatus</a> = <a href="../../types/updates.html">Updates</a></pre>
 <button class="copy-btn" onclick="cp('use ferogram::tl::functions::account::ConfirmSimBind;')">Copy use statement</button>
 <h3>Returns</h3>
 <table><tr><td><a href="../../types/updates.html">Updates</a></td></tr></table>
@@ -39,6 +39,7 @@ account.confirmSimBind<span style="color:var(--tl-cid)">#6dbb3e3e</span> phone_c
 <div class="cmp-table-wrap"><table><tr><td>phone_code_hash</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>phone_code</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>sim</td><td><a href="../../types/input_sim_info.html">InputSimInfo</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>status</td><td><a href="../../types/input_sim_status.html">InputSimStatus</a></td><td><span class="tag-opt">optional</span></td></tr>
 </table></div>
 <h3>Example</h3>
 <p class="example-note">Replace placeholder values with real data before running.</p>
@@ -63,6 +64,7 @@ async fn main() -&gt; anyhow::Result&lt;()&gt; {
             phone_code_hash: &quot;&quot;.to_string(),
             phone_code: &quot;&quot;.to_string(),
             sim: None,
+            status: None,
         },
         )
         .await?;
@@ -91,6 +93,7 @@ async fn main() -&gt; anyhow::Result&lt;()&gt; {
                 phone_code_hash: &quot;&quot;.to_string(),
                 phone_code: &quot;&quot;.to_string(),
                 sim: None,
+                status: None,
             },
                 )
                 .await?;

@@ -31,7 +31,7 @@
 <ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../constructors/index.html">Constructors</a></li><span class="sep">›</span><li><a href="../../constructors/account/index.html">Account</a></li><span class="sep">›</span><li>SimBindState</li></ul>
 <h1>SimBindState</h1>
 <pre class="tl"><span style="color:var(--muted)">---types---</span>
-account.simBindState<span style="color:var(--tl-cid)">#0ea80490</span> bound:flags.0?<a href="../../index.html#true">true</a> primary:flags.1?<a href="../../index.html#true">true</a> weak:flags.2?<a href="../../index.html#true">true</a> required:flags.4?<a href="../../index.html#true">true</a> restricted:flags.5?<a href="../../index.html#true">true</a> until_date:flags.3?<a href="../../index.html#int">int</a> = <a href="../../types/account/sim_bind_state.html">account.SimBindState</a></pre>
+account.simBindState<span style="color:var(--tl-cid)">#061636c5</span> bound:flags.0?<a href="../../index.html#true">true</a> primary:flags.1?<a href="../../index.html#true">true</a> weak:flags.2?<a href="../../index.html#true">true</a> required:flags.4?<a href="../../index.html#true">true</a> restricted:flags.5?<a href="../../index.html#true">true</a> limited:flags.6?<a href="../../index.html#true">true</a> until_date:flags.3?<a href="../../index.html#int">int</a> prompt:flags.7?<a href="../../types/sim_bind_prompt.html">SimBindPrompt</a> next_check:flags.8?<a href="../../index.html#int">int</a> last_seq:flags.9?<a href="../../index.html#long">long</a> = <a href="../../types/account/sim_bind_state.html">account.SimBindState</a></pre>
 <button class="copy-btn" onclick="cp('use ferogram::tl::types::account::SimBindState;')">Copy use statement</button>
 <h3>Belongs to</h3>
 <table><tr><td><a href="../../types/account/sim_bind_state.html">account.SimBindState</a></td></tr></table>
@@ -45,7 +45,11 @@ Match on it with: <code>if let enums::account.SimBindState::SimBindState(v) = re
 <tr><td>weak</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>required</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>restricted</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>limited</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>until_date</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>prompt</td><td><a href="../../types/sim_bind_prompt.html">SimBindPrompt</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>next_check</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>last_seq</td><td><a href="../../index.html#long">long</a></td><td><span class="tag-opt">optional</span></td></tr>
 </table></div>
 
 

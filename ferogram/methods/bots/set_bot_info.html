@@ -31,7 +31,7 @@
 <ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/bots/index.html">Bots</a></li><span class="sep">›</span><li>SetBotInfo</li></ul>
 <h1>SetBotInfo</h1>
 <pre class="tl"><span style="color:var(--muted)">---functions---</span>
-bots.setBotInfo<span style="color:var(--tl-cid)">#10cf3123</span> bot:flags.2?<a href="../../types/input_user.html">InputUser</a> lang_code:<a href="../../index.html#string">string</a> name:flags.3?<a href="../../index.html#string">string</a> about:flags.0?<a href="../../index.html#string">string</a> description:flags.1?<a href="../../index.html#string">string</a> = <a href="../../index.html#bool">Bool</a></pre>
+bots.setBotInfo<span style="color:var(--tl-cid)">#b8dc973e</span> bot:flags.2?<a href="../../types/input_user.html">InputUser</a> lang_code:<a href="../../index.html#string">string</a> name:flags.3?<a href="../../index.html#string">string</a> about:flags.0?<a href="../../index.html#string">string</a> description:flags.1?<a href="../../index.html#string">string</a> description_photo:flags.4?<a href="../../types/input_photo.html">InputPhoto</a> description_document:flags.5?<a href="../../types/input_document.html">InputDocument</a> = <a href="../../index.html#bool">Bool</a></pre>
 <button class="copy-btn" onclick="cp('use ferogram::tl::functions::bots::SetBotInfo;')">Copy use statement</button>
 <h3>Returns</h3>
 <table><tr><td><a href="../../index.html#bool">Bool</a></td></tr></table>
@@ -41,6 +41,8 @@ bots.setBotInfo<span style="color:var(--tl-cid)">#10cf3123</span> bot:flags.2?<a
 <tr><td>name</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>about</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>description</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>description_photo</td><td><a href="../../types/input_photo.html">InputPhoto</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>description_document</td><td><a href="../../types/input_document.html">InputDocument</a></td><td><span class="tag-opt">optional</span></td></tr>
 </table></div>
 <h3>Example</h3>
 <p class="example-note">Replace placeholder values with real data before running.</p>
@@ -67,6 +69,8 @@ async fn main() -&gt; anyhow::Result&lt;()&gt; {
             name: None,
             about: None,
             description: None,
+            description_photo: None,
+            description_document: None,
         },
         )
         .await?;
@@ -97,6 +101,8 @@ async fn main() -&gt; anyhow::Result&lt;()&gt; {
                 name: None,
                 about: None,
                 description: None,
+                description_photo: None,
+                description_document: None,
             },
                 )
                 .await?;

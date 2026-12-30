@@ -31,7 +31,7 @@
 <ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../constructors/index.html">Constructors</a></li><span class="sep">›</span><li><a href="../../constructors/fragment/index.html">Fragment</a></li><span class="sep">›</span><li>CollectibleInfo</li></ul>
 <h1>CollectibleInfo</h1>
 <pre class="tl"><span style="color:var(--muted)">---types---</span>
-fragment.collectibleInfo<span style="color:var(--tl-cid)">#6ebdff91</span> purchase_date:<a href="../../index.html#int">int</a> currency:<a href="../../index.html#string">string</a> amount:<a href="../../index.html#long">long</a> crypto_currency:<a href="../../index.html#string">string</a> crypto_amount:<a href="../../index.html#long">long</a> url:<a href="../../index.html#string">string</a> = <a href="../../types/fragment/collectible_info.html">fragment.CollectibleInfo</a></pre>
+fragment.collectibleInfo<span style="color:var(--tl-cid)">#6269af9f</span> bot_allowed:flags.0?<a href="../../index.html#true">true</a> is_assigned_to_my_wallet:flags.4?<a href="../../index.html#true">true</a> backdrop:flags.1?<a href="../../types/share_theme_backdrop_option.html">ShareThemeBackdropOption</a> assigned_to:flags.2?<a href="../../types/peer.html">Peer</a> owner_address:flags.3?<a href="../../index.html#string">string</a> purchase_date:<a href="../../index.html#int">int</a> currency:<a href="../../index.html#string">string</a> amount:<a href="../../index.html#long">long</a> crypto_currency:<a href="../../index.html#string">string</a> crypto_amount:<a href="../../index.html#long">long</a> url:<a href="../../index.html#string">string</a> chats:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/chat.html">Chat</a>&gt; users:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/user.html">User</a>&gt; = <a href="../../types/fragment/collectible_info.html">fragment.CollectibleInfo</a></pre>
 <button class="copy-btn" onclick="cp('use ferogram::tl::types::fragment::CollectibleInfo;')">Copy use statement</button>
 <h3>Belongs to</h3>
 <table><tr><td><a href="../../types/fragment/collectible_info.html">fragment.CollectibleInfo</a></td></tr></table>
@@ -40,12 +40,19 @@ In Rust this constructor is a variant of the <code>enums::fragment.CollectibleIn
 Match on it with: <code>if let enums::fragment.CollectibleInfo::CollectibleInfo(v) = result { ... }</code>
 </p>
 <h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>purchase_date</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
+<div class="cmp-table-wrap"><table><tr><td>bot_allowed</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>is_assigned_to_my_wallet</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>backdrop</td><td><a href="../../types/share_theme_backdrop_option.html">ShareThemeBackdropOption</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>assigned_to</td><td><a href="../../types/peer.html">Peer</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>owner_address</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>purchase_date</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>currency</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>amount</td><td><a href="../../index.html#long">long</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>crypto_currency</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>crypto_amount</td><td><a href="../../index.html#long">long</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>url</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
+<tr><td>chats</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/chat.html">Chat</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
+<tr><td>users</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/user.html">User</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
 </table></div>
 
 

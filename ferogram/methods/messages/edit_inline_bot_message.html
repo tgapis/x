@@ -31,15 +31,17 @@
 <ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/messages/index.html">Messages</a></li><span class="sep">›</span><li>EditInlineBotMessage</li></ul>
 <h1>EditInlineBotMessage</h1>
 <pre class="tl"><span style="color:var(--muted)">---functions---</span>
-messages.editInlineBotMessage<span style="color:var(--tl-cid)">#a423bb51</span> no_webpage:flags.1?<a href="../../index.html#true">true</a> invert_media:flags.16?<a href="../../index.html#true">true</a> id:<a href="../../types/input_bot_inline_message_id.html">InputBotInlineMessageID</a> message:flags.11?<a href="../../index.html#string">string</a> media:flags.14?<a href="../../types/input_media.html">InputMedia</a> reply_markup:flags.2?<a href="../../types/reply_markup.html">ReplyMarkup</a> entities:flags.3?<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message_entity.html">MessageEntity</a>&gt; rich_message:flags.23?<a href="../../types/input_rich_message.html">InputRichMessage</a> = <a href="../../index.html#bool">Bool</a></pre>
+messages.editInlineBotMessage<span style="color:var(--tl-cid)">#33908b3e</span> no_webpage:flags.1?<a href="../../index.html#true">true</a> invert_media:flags.16?<a href="../../index.html#true">true</a> transcribed:flags.24?<a href="../../index.html#true">true</a> id:<a href="../../types/input_bot_inline_message_id.html">InputBotInlineMessageID</a> message:flags.11?<a href="../../index.html#string">string</a> transcription_timestamps:flags.25?<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/transcription_timestamp.html">TranscriptionTimestamp</a>&gt; media:flags.14?<a href="../../types/input_media.html">InputMedia</a> reply_markup:flags.2?<a href="../../types/reply_markup.html">ReplyMarkup</a> entities:flags.3?<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message_entity.html">MessageEntity</a>&gt; rich_message:flags.23?<a href="../../types/input_rich_message.html">InputRichMessage</a> = <a href="../../index.html#bool">Bool</a></pre>
 <button class="copy-btn" onclick="cp('use ferogram::tl::functions::messages::EditInlineBotMessage;')">Copy use statement</button>
 <h3>Returns</h3>
 <table><tr><td><a href="../../index.html#bool">Bool</a></td></tr></table>
 <h3>Parameters</h3>
 <div class="cmp-table-wrap"><table><tr><td>no_webpage</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>invert_media</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>transcribed</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>id</td><td><a href="../../types/input_bot_inline_message_id.html">InputBotInlineMessageID</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>message</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>transcription_timestamps</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/transcription_timestamp.html">TranscriptionTimestamp</a>&gt;</td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>media</td><td><a href="../../types/input_media.html">InputMedia</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>reply_markup</td><td><a href="../../types/reply_markup.html">ReplyMarkup</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>entities</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message_entity.html">MessageEntity</a>&gt;</td><td><span class="tag-opt">optional</span></td></tr>
@@ -68,8 +70,10 @@ async fn main() -&gt; anyhow::Result&lt;()&gt; {
         &amp;functions::messages::EditInlineBotMessage {
             no_webpage: false,
             invert_media: false,
+            transcribed: false,
             id: todo!() /* enums::InputBotInlineMessageID */,
             message: None,
+            transcription_timestamps: None,
             media: None,
             reply_markup: None,
             entities: None,
@@ -102,8 +106,10 @@ async fn main() -&gt; anyhow::Result&lt;()&gt; {
             &amp;functions::messages::EditInlineBotMessage {
                 no_webpage: false,
                 invert_media: false,
+                transcribed: false,
                 id: todo!() /* enums::InputBotInlineMessageID */,
                 message: None,
+                transcription_timestamps: None,
                 media: None,
                 reply_markup: None,
                 entities: None,
