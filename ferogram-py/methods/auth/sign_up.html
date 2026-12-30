@@ -31,12 +31,13 @@
 <ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/auth/index.html">Auth</a></li><span class="sep">›</span><li>SignUp</li></ul>
 <h1>SignUp</h1>
 <pre class="tl"><span style="color:var(--muted)">---functions---</span>
-auth.signUp<span style="color:var(--tl-cid)">#aac7b717</span> no_joined_notifications:flags.0?<a href="../../index.html#true">true</a> phone_number:<a href="../../index.html#string">string</a> phone_code_hash:<a href="../../index.html#string">string</a> first_name:<a href="../../index.html#string">string</a> last_name:<a href="../../index.html#string">string</a> = <a href="../../types/auth/authorization.html">auth.Authorization</a></pre>
+auth.signUp<span style="color:var(--tl-cid)">#aac7b717</span> no_joined_notifications:flags.0?<a href="../../index.html#true">true</a> auto_code_entry:flags.1?<a href="../../index.html#true">true</a> phone_number:<a href="../../index.html#string">string</a> phone_code_hash:<a href="../../index.html#string">string</a> first_name:<a href="../../index.html#string">string</a> last_name:<a href="../../index.html#string">string</a> = <a href="../../types/auth/authorization.html">auth.Authorization</a></pre>
 <button class="copy-btn" onclick="cp('from ferogram.raw.functions.auth import SignUp')">Copy import</button>
 <h3>Returns</h3>
 <table><tr><td><a href="../../types/auth/authorization.html">auth.Authorization</a></td></tr></table>
 <h3>Parameters</h3>
 <div class="cmp-table-wrap"><table><tr><td>no_joined_notifications</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>auto_code_entry</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>phone_number</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>phone_code_hash</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>first_name</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
@@ -75,6 +76,7 @@ async def main():
     await app.start()
     result = await app(raw.functions.auth.SignUp(
         no_joined_notifications=True,
+        auto_code_entry=True,
         phone_number=&#x27;some string here&#x27;,
         phone_code_hash=&#x27;some string here&#x27;,
         first_name=&#x27;some string here&#x27;,

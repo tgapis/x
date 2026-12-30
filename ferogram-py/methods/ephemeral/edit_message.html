@@ -31,17 +31,19 @@
 <ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/ephemeral/index.html">Ephemeral</a></li><span class="sep">›</span><li>EditMessage</li></ul>
 <h1>EditMessage</h1>
 <pre class="tl"><span style="color:var(--muted)">---functions---</span>
-ephemeral.editMessage<span style="color:var(--tl-cid)">#cf9c725b</span> invert_media:flags.5?<a href="../../index.html#true">true</a> welcome:flags.6?<a href="../../index.html#true">true</a> peer:flags.7?<a href="../../types/input_peer.html">InputPeer</a> receiver_id:<a href="../../types/input_user.html">InputUser</a> id:<a href="../../index.html#int">int</a> message:flags.0?<a href="../../index.html#string">string</a> media:flags.3?<a href="../../types/input_media.html">InputMedia</a> entities:flags.1?<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message_entity.html">MessageEntity</a>&gt; reply_markup:flags.2?<a href="../../types/reply_markup.html">ReplyMarkup</a> rich_message:flags.4?<a href="../../types/input_rich_message.html">InputRichMessage</a> = <a href="../../types/updates.html">Updates</a></pre>
+ephemeral.editMessage<span style="color:var(--tl-cid)">#22bae135</span> invert_media:flags.5?<a href="../../index.html#true">true</a> welcome:flags.6?<a href="../../index.html#true">true</a> transcribed:flags.8?<a href="../../index.html#true">true</a> peer:flags.7?<a href="../../types/input_peer.html">InputPeer</a> receiver_id:<a href="../../types/input_user.html">InputUser</a> id:<a href="../../index.html#int">int</a> message:flags.0?<a href="../../index.html#string">string</a> transcription_timestamps:flags.9?<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/transcription_timestamp.html">TranscriptionTimestamp</a>&gt; media:flags.3?<a href="../../types/input_media.html">InputMedia</a> entities:flags.1?<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message_entity.html">MessageEntity</a>&gt; reply_markup:flags.2?<a href="../../types/reply_markup.html">ReplyMarkup</a> rich_message:flags.4?<a href="../../types/input_rich_message.html">InputRichMessage</a> = <a href="../../types/updates.html">Updates</a></pre>
 <button class="copy-btn" onclick="cp('from ferogram.raw.functions.ephemeral import EditMessage')">Copy import</button>
 <h3>Returns</h3>
 <table><tr><td><a href="../../types/updates.html">Updates</a></td></tr></table>
 <h3>Parameters</h3>
 <div class="cmp-table-wrap"><table><tr><td>invert_media</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>welcome</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>transcribed</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>peer</td><td><a href="../../types/input_peer.html">InputPeer</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>receiver_id</td><td><a href="../../types/input_user.html">InputUser</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>id</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
 <tr><td>message</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
+<tr><td>transcription_timestamps</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/transcription_timestamp.html">TranscriptionTimestamp</a>&gt;</td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>media</td><td><a href="../../types/input_media.html">InputMedia</a></td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>entities</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message_entity.html">MessageEntity</a>&gt;</td><td><span class="tag-opt">optional</span></td></tr>
 <tr><td>reply_markup</td><td><a href="../../types/reply_markup.html">ReplyMarkup</a></td><td><span class="tag-opt">optional</span></td></tr>
@@ -79,10 +81,12 @@ async def main():
     result = await app(raw.functions.ephemeral.EditMessage(
         invert_media=True,
         welcome=True,
+        transcribed=True,
         peer=raw.types.InputPeerSelf(),
         receiver_id=raw.types.InputPeerSelf(),
         id=42,
         message=&#x27;Hello there!&#x27;,
+        transcription_timestamps=[raw.types.TranscriptionTimestamp()],
         media=raw.types.InputMediaEmpty(),
         entities=[raw.types.MessageEntityUnknown(offset=0, length=1)],
         reply_markup=raw.types.ReplyKeyboardHide(),
