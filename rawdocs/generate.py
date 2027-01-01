@@ -88,6 +88,7 @@ class Site:
         depth = "../" * rel.count("/")
         trail = f'<img src="{depth}img/arrow.svg" alt="/" />'.join(
             f'<li><a href="{depth}{href}">{label}</a></li>' for label, href in crumbs)
+        nav = f'<ul class="horizontal">{trail}</ul>' if trail else ""
         search = (f'<script>prependPath = "{depth}";</script>'
                   f'<script src="{depth}js/search.js"></script>') if script else ""
         page = f"""<!DOCTYPE html>
@@ -104,7 +105,7 @@ class Site:
     <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<div id="main_div"><ul class="horizontal">{trail}</ul><h1>{heading}</h1>{body}
+<div id="main_div">{nav}<h1>{heading}</h1>{body}
 <textarea id="c" class="invisible"></textarea><script>function cp(t){{var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}}</script></div>{search}</body></html>
 """
         path = self.out / rel
@@ -193,22 +194,40 @@ class Site:
                        f'<h3>Namespaces</h3><ul class="together">{spaces}</ul><ul class="together">{items}</ul>')
 
     def root(self):
-        lang = "Rust" if self.lib.key == "ferogram" else "Python"
-        prims = "".join(f'<li id="{p}"><code>{p}</code>: {lang} value such as <code>{html.escape(v)}</code></li>'
-                        for p, v in self.lib.primitives.items())
-        body = (f"<p>Generated from the TL schema (layer {self.layer}) used by {self.lib.title}. "
-                f'Names and types match the {lang} code the library generates.</p>'
-                '<p><a href="#" onclick="theme(\'light\')">light</a> / '
-                '<a href="#" onclick="theme(\'dark\')">dark</a> theme</p>'
-                "<script>function theme(t){localStorage.setItem('theme',t);location.reload()}</script>"
-                f'<h3>Index</h3><ul><li><a href="methods/index.html">Methods</a> ({len(self.methods)})</li>'
-                f'<li><a href="types/index.html">Types</a> ({len(self.types)})</li>'
-                f'<li><a href="constructors/index.html">Constructors</a> ({len(self.cons)})</li></ul>'
-                f"<h3>Core types</h3><ul>{prims}</ul>")
+        lib = self.lib
+        rows = "".join(f'<li id="{key}"><b>{key if key != "true" else "flag"}</b>: {text}</li>'
+                       for key, text in lib.core.items())
+        sample = next(m for m in self.methods if m.name == "help.getConfig")
+        deps = f"<p><code>Cargo.toml</code></p><pre>{html.escape(lib.deps)}</pre>" if hasattr(lib, "deps") else ""
+        counts = (("methods", len(self.methods)), ("types", len(self.types)), ("constructors", len(self.cons)))
+        index = "".join(f'<li><a href="#{k}">{SECTION[k]}</a> (<a href="{k}/index.html">full list</a>)</li>' for k, _ in counts)
+        about = {
+            "methods": f"Methods, also called requests, are how you talk to the Telegram API. You send them with <code>{lib.invoke}</code>. Only methods can be invoked.",
+            "types": f"Types are the abstract results and arguments. One type can have several constructors. {lib.types_note}",
+            "constructors": "Constructors are the concrete objects. Use them to build arguments, and expect them in results.",
+        }
+        sections = "".join(
+            f'<h3 id="{k}">{SECTION[k]}</h3><p>There are <b>{n} {k}</b> in layer {self.layer}. '
+            f'<a href="{k}/index.html">See the full list</a>.</p><p>{about[k]}</p>' for k, n in counts)
+        body = (
+            "<noscript>Enable JavaScript to use search.</noscript>"
+            f"<p>Generated from the TL schema used by {lib.title}. The schema does not describe what each "
+            "method does, but every method, type and constructor is here with its definition and arguments.</p>"
+            '<p><a href="#" onclick="return theme(\'light\')">light</a> / '
+            '<a href="#" onclick="return theme(\'dark\')">dark</a> theme.</p>'
+            "<script>function theme(t){localStorage.setItem('theme',t);"
+            "document.getElementById('style').href='css/docs.'+t+'.css';return false}</script>"
+            "<p>When you see this:</p>"
+            "<pre>---functions---\nusers.getUsers#0d91a548 id:Vector&lt;InputUser&gt; = Vector&lt;User&gt;</pre>"
+            f"<p>it is the TL definition, not {lib.language} code. It is a short summary of the arguments and the result.</p>"
+            f'<h3>Index</h3><ul>{index}<li><a href="#core">Core types</a></li><li><a href="#example">Full example</a></li></ul>'
+            f'{sections}<h3 id="core">Core types</h3><p>The other types are built from these:</p><ul>{rows}</ul>'
+            '<h3 id="example">Full example</h3><p>Every method page has one like this, with placeholder values.</p>'
+            f"{deps}<pre>{html.escape(lib.example(self.builder, sample))}</pre>")
         if self.skipped:
             names = "".join(f"<li><code>{html.escape(o.name)}</code></li>" for o in self.skipped)
-            body += f"<h3>Not documented here</h3><p>{self.lib.omitted}</p><ul>{names}</ul>"
-        self.write("index.html", f"{self.lib.title} raw API", [("API", "index.html")], body)
+            body += f"<h3>Not documented here</h3><p>{lib.omitted}</p><ul>{names}</ul>"
+        self.write("index.html", f"{lib.title} API", [], body)
         self.write("404.html", "Not found", [("API", "index.html")], "<p>No such page.</p>", script=False)
 
     def assets_and_search(self):

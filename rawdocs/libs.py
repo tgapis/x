@@ -106,6 +106,20 @@ class Builder:
 
 class Python:
     key, title = "ferogram-py", "ferogram-py"
+    language, invoke = "Python", "await app.invoke(request)"
+    types_note = "Results are dicts, with the constructor name under the <code>_</code> key."
+    core = {
+        'int': 'a 32-bit <code>int</code>.',
+        'long': 'a 64-bit <code>int</code>.',
+        'int128': 'an <code>int</code> of up to 128 bits.',
+        'int256': 'an <code>int</code> of up to 256 bits.',
+        'double': 'a <code>float</code>.',
+        'string': 'a <code>str</code>.',
+        'bytes': "<code>bytes</code>, such as <code>b'data'</code>.",
+        'Bool': '<code>True</code> or <code>False</code>.',
+        'true': 'an optional switch. Pass <code>True</code> to set it, or leave it out.',
+        'vector': 'a <code>list</code> of the inner type.',
+    }
     omitted = "ferogram-py does not generate classes for these. vector maps to list."
     primitives = {
         "int": "42", "long": "12345678", "double": "0.0", "string": "'text'",
@@ -164,6 +178,20 @@ class Python:
 
 class Rust:
     key, title = "ferogram", "ferogram"
+    language, invoke = "Rust", "client.invoke(&amp;request).await"
+    types_note = "Each type is an enum under <code>tl::enums</code>, so use <code>match</code> on results."
+    core = {
+        'int': '<code>i32</code>.',
+        'long': '<code>i64</code>.',
+        'int128': '<code>[u8; 16]</code>.',
+        'int256': '<code>[u8; 32]</code>.',
+        'double': '<code>f64</code>.',
+        'string': '<code>String</code>.',
+        'bytes': '<code>Vec&lt;u8&gt;</code>.',
+        'Bool': '<code>bool</code>.',
+        'true': 'a <code>bool</code>. Set it to <code>false</code> to leave it out.',
+        'vector': '<code>Vec&lt;T&gt;</code> of the inner type.',
+    }
     omitted = "vector is the list encoding itself and maps to Vec&lt;T&gt;."
     query = "tl::functions::help::GetConfig {}"
     primitives = {
