@@ -106,6 +106,7 @@ class Builder:
 
 class Python:
     key, title = "ferogram-py", "ferogram-py"
+    query = "raw.functions.help.GetConfig()"
     language, invoke = "Python", "await app.invoke(request)"
     types_note = "Results are dicts, with the constructor name under the <code>_</code> key."
     core = {
