@@ -28,6 +28,20 @@ def title(name):
     return base[0].upper() + base[1:]
 
 
+def example_path(name):
+    return url("examples", name).removesuffix(".html") + ".rs"
+
+
+def manual_setup(name):
+    project = snake(name.rpartition(".")[2])
+    commands = (f"cargo new {project} && cd {project}\n"
+                "cargo add ferogram --git https://github.com/ankit-chaubey/ferogram\n"
+                "cargo add tokio -F macros,rt-multi-thread\n"
+                f"curl -fsSL https://tgapis.github.io/x/ferogram/{example_path(name)} -o src/main.rs")
+    return (f"<h3>Set up manually</h3><pre>{commands}</pre>"
+            "<p>The last line downloads the code above. Set your API ID, API hash and values in <code>src/main.rs</code>, then <code>cargo run</code>.</p>")
+
+
 class Site:
     def __init__(self, lib, layer, objs, assets, out):
         self.lib, self.layer, self.out = lib, layer, Path(out)
@@ -155,6 +169,11 @@ class Site:
         main_attr = ' data-file="src/main.rs"' if code_head else ""
         body += ('<h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. '
                  f"Optional arguments are listed above.</p>{code_head}<pre{main_attr}>{html.escape(code)}</pre>")
+        if code_head:
+            body += manual_setup(o.name)
+            path = self.out / example_path(o.name)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(code + "\n", encoding="utf-8")
         self.page(section, o.name, body)
 
     def type_page(self, name, cons):
@@ -200,6 +219,7 @@ class Site:
                        for key, text in lib.core.items())
         sample = next(m for m in self.methods if m.name == "help.getConfig")
         deps = f"<p><code>Cargo.toml</code></p><pre data-file=\"Cargo.toml\">{html.escape(lib.deps)}</pre>" if hasattr(lib, "deps") else ""
+        main_attr = ' data-file="src/main.rs"' if deps else ""
         counts = (("methods", len(self.methods)), ("types", len(self.types)), ("constructors", len(self.cons)))
         index = "".join(f'<li><a href="#{k}">{SECTION[k]}</a> (<a href="{k}/index.html">full list</a>)</li>' for k, _ in counts)
         about = {
@@ -224,7 +244,9 @@ class Site:
             f'<h3>Index</h3><ul>{index}<li><a href="#core">Core types</a></li><li><a href="#example">Full example</a></li></ul>'
             f'{sections}<h3 id="core">Core types</h3><p>The other types are built from these:</p><ul>{rows}</ul>'
             '<h3 id="example">Full example</h3><p>Every method page has one like this, with placeholder values.</p>'
-            f"{deps}<pre{' data-file=\"src/main.rs\"' if deps else ''}>{html.escape(lib.example(self.builder, sample))}</pre>")
+            f"{deps}<pre{main_attr}>{html.escape(lib.example(self.builder, sample))}</pre>")
+        if deps:
+            body += manual_setup(sample.name)
         if self.skipped:
             names = "".join(f"<li><code>{html.escape(o.name)}</code></li>" for o in self.skipped)
             body += f"<h3>Not documented here</h3><p>{lib.omitted}</p><ul>{names}</ul>"

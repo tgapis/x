@@ -1,45 +1,42 @@
 # tgapis/x
 
-Scrapes Telegram API schemas every 5 hours via GitHub Actions and generates docs for a few libraries. Everything generated lands on the `data` branch, so `main` stays clean with just the scripts.
+Telegram API schemas, layer diffs and raw API docs, updated every 5 hours by GitHub Actions.
 
-Live at: https://tgapis.github.io/x/
+Website: https://tgapis.github.io/x/
 
-## What's on the data branch
+## Schemas
 
-Raw TL schemas and parsed JSON for tDesktop, TDLib, core, corefork, and blogfork. `botapi.json` covers the Bot API. There's also a layer-by-layer TL diff viewer for both tDesktop and TDLib, Telethon HTML docs built from the tDesktop schema, and raw API references for ferogram (Rust) and ferogram-py.
+The scripts are on `main`. Generated files are on the `data` branch.
 
-## How it works
+| Schema | Source | Files |
+| --- | --- | --- |
+| tDesktop | [telegramdesktop/tdesktop](https://github.com/telegramdesktop/tdesktop) | `tdesktop.tl`, `tdesktop.json` |
+| TDLib | [tdlib/td](https://github.com/tdlib/td) | `tdlib.tl`, `tdlib.json` |
+| Core | core.telegram.org | `core.tl`, `core.json` |
+| Corefork | corefork.telegram.org | `corefork.tl`, `corefork.json` |
+| Blogfork | blogfork.telegram.org | `blogfork.tl`, `blogfork.json` |
+| Bot API | core.telegram.org/bots/api | `botapi.json`, `botapi.min.json` |
 
-`deploy.sh` is the main entry point that CI runs. It calls `scrape.py` to pull the Bot API docs, `schema.py` to grab TL schemas from telegram.org, and `get-all-tl.py` to build the diff viewer. Parsing `.tl` files into JSON is handled by `bin.js` and `index.js`. The ferogram and ferogram-py raw API docs are built by `rawdocs/build.sh`.
+The site also has layer diffs for tDesktop and TDLib, and raw API docs for ferogram, ferogram-py and Telethon.
 
-When the `data` branch changes, a dispatch is sent to `tgapis/pipeline` and `ankit-chaubey/ferobot` to kick off any downstream builds.
+## Build the ferogram docs locally
 
-## Raw API docs from a schema
-
-Needs git, Python 3.10+ and a Rust toolchain that supports edition 2024.
+You need git, Python 3.10+ and a Rust toolchain with edition 2024 support.
 
 ```bash
-# the schema each library ships with
 rawdocs/build.sh site
 
-# any other schema
-curl -fsSL https://raw.githubusercontent.com/tgapis/x/data/tdesktop.tl -o tdesktop.tl
-rawdocs/build.sh site tdesktop.tl
+# use a different schema
+rawdocs/build.sh site path/to/schema.tl
 
-# also check every example against the libraries
+# also check the examples against the libraries
 VERIFY=1 rawdocs/build.sh site
 ```
 
-It clones both libraries from `main`, runs their own code generators, and writes `site/ferogram` and `site/ferogram-py`. Python names come from `tools/codegen.py` in ferogram-py. Rust names and field types are read from the files `ferogram-tl-types` generates.
+Output goes to `site/ferogram` and `site/ferogram-py`.
 
-Definitions a library does not generate are listed on that site's index page.
+## Credits
 
-The page layout, stylesheets and search script come from [Telethon](https://github.com/LonamiWebs/Telethon) (MIT).
-
-## Lineage
-
-This is part of a longer line of projects doing the same thing. Worth checking out [TelegramPlayground/TG-APIs](https://github.com/TelegramPlayground/TG-APIs) and [PaulSonOfLars/telegram-bot-api-spec](https://github.com/PaulSonOfLars/telegram-bot-api-spec) if you're into this space.
-
----
-
-Developed by [Ankit Chaubey](https://github.com/ankit-chaubey).
+- Maintained by [Ankit Chaubey](https://github.com/ankit-chaubey)
+- Docs layout, stylesheets and search from [Telethon](https://github.com/LonamiWebs/Telethon) (MIT)
+- Related projects: [TG-APIs](https://github.com/TelegramPlayground/TG-APIs), [telegram-bot-api-spec](https://github.com/PaulSonOfLars/telegram-bot-api-spec)
