@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>InitConnection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
+</head>
+<body>
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../methods/index.html">Methods</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../methods/init_connection.html">InitConnection</a></li></ul><h1>InitConnection</h1><pre>---functions---
+initConnection#c1cd5ea9 {X:Type} flags:# api_id:<a href="../index.html#int">int</a> device_model:<a href="../index.html#string">string</a> system_version:<a href="../index.html#string">string</a> app_version:<a href="../index.html#string">string</a> system_lang_code:<a href="../index.html#string">string</a> lang_pack:<a href="../index.html#string">string</a> lang_code:<a href="../index.html#string">string</a> proxy:flags.0?<a href="../types/input_client_proxy.html">InputClientProxy</a> params:flags.1?<a href="../types/json_value.html">JSONValue</a> query:!X = X</pre><p><code>tl::functions::InitConnection</code></p><button onclick="cp('tl::functions::InitConnection');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td>X</td></tr></table><h3>Parameters</h3><table><tr><td><b>api_id</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>device_model</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>system_version</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>app_version</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>system_lang_code</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>lang_pack</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>lang_code</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>proxy</b></td><td style="text-align:center"><a href="../types/input_client_proxy.html">InputClientProxy</a></td><td><code>Option&lt;tl::enums::InputClientProxy&gt;</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>params</b></td><td style="text-align:center"><a href="../types/json_value.html">JSONValue</a></td><td><code>Option&lt;tl::enums::Jsonvalue&gt;</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>query</b></td><td style="text-align:center">!X</td><td><code>X</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><p><code>Cargo.toml</code></p><pre>[dependencies]
+ferogram = { git = &quot;https://github.com/ankit-chaubey/ferogram&quot; }
+tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt-multi-thread&quot;] }</pre><p><code>src/main.rs</code></p><pre>use ferogram::{Client, tl};
+
+const API_ID: i32 = 12345; // from https://my.telegram.org
+const API_HASH: &amp;str = &quot;your_api_hash&quot;;
+
+#[tokio::main]
+async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    // Asks for a phone number or bot token on the first run.
+    let (client, _shutdown) = Client::quick_connect(&quot;my.session&quot;, API_ID, API_HASH).await?;
+
+    let request = tl::functions::InitConnection {
+        api_id: 42,
+        device_model: &quot;text&quot;.to_string(),
+        system_version: &quot;text&quot;.to_string(),
+        app_version: &quot;text&quot;.to_string(),
+        system_lang_code: &quot;text&quot;.to_string(),
+        lang_pack: &quot;text&quot;.to_string(),
+        lang_code: &quot;text&quot;.to_string(),
+        proxy: None,
+        params: None,
+        query: tl::functions::help::GetConfig {},
+    };
+    let result = client.invoke(&amp;request).await?;
+    println!(&quot;{result:#?}&quot;);
+    Ok(())
+}</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

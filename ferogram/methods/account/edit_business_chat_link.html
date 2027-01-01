@@ -13,9 +13,18 @@
 </head>
 <body>
 <div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/account/index.html">Account</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/account/edit_business_chat_link.html">EditBusinessChatLink</a></li></ul><h1>EditBusinessChatLink</h1><pre>---functions---
-account.editBusinessChatLink#8c3410af slug:<a href="../../index.html#string">string</a> link:<a href="../../types/input_business_chat_link.html">InputBusinessChatLink</a> = <a href="../../types/business_chat_link.html">BusinessChatLink</a></pre><p><code>tl::functions::account::EditBusinessChatLink</code></p><button onclick="cp('tl::functions::account::EditBusinessChatLink');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/business_chat_link.html">BusinessChatLink</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/business_chat_link.html">BusinessChatLink</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>slug</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>link</b></td><td style="text-align:center"><a href="../../types/input_business_chat_link.html">InputBusinessChatLink</a></td><td><code>tl::enums::InputBusinessChatLink</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::{Client, tl};
+account.editBusinessChatLink#8c3410af slug:<a href="../../index.html#string">string</a> link:<a href="../../types/input_business_chat_link.html">InputBusinessChatLink</a> = <a href="../../types/business_chat_link.html">BusinessChatLink</a></pre><p><code>tl::functions::account::EditBusinessChatLink</code></p><button onclick="cp('tl::functions::account::EditBusinessChatLink');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/business_chat_link.html">BusinessChatLink</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/business_chat_link.html">BusinessChatLink</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>slug</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>link</b></td><td style="text-align:center"><a href="../../types/input_business_chat_link.html">InputBusinessChatLink</a></td><td><code>tl::enums::InputBusinessChatLink</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><p><code>Cargo.toml</code></p><pre>[dependencies]
+ferogram = { git = &quot;https://github.com/ankit-chaubey/ferogram&quot; }
+tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt-multi-thread&quot;] }</pre><p><code>src/main.rs</code></p><pre>use ferogram::{Client, tl};
 
-async fn run(client: &amp;Client) -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+const API_ID: i32 = 12345; // from https://my.telegram.org
+const API_HASH: &amp;str = &quot;your_api_hash&quot;;
+
+#[tokio::main]
+async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    // Asks for a phone number or bot token on the first run.
+    let (client, _shutdown) = Client::quick_connect(&quot;my.session&quot;, API_ID, API_HASH).await?;
+
     let request = tl::functions::account::EditBusinessChatLink {
         slug: &quot;text&quot;.to_string(),
         link: tl::enums::InputBusinessChatLink::InputBusinessChatLink(tl::types::InputBusinessChatLink {
@@ -25,7 +34,7 @@ async fn run(client: &amp;Client) -&gt; Result&lt;(), Box&lt;dyn std::error::Err
         }),
     };
     let result = client.invoke(&amp;request).await?;
-    println!(&quot;{result:?}&quot;);
+    println!(&quot;{result:#?}&quot;);
     Ok(())
 }</pre>
 <textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

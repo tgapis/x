@@ -13,16 +13,25 @@
 </head>
 <body>
 <div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/stories/index.html">Stories</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/stories/get_all_stories.html">GetAllStories</a></li></ul><h1>GetAllStories</h1><pre>---functions---
-stories.getAllStories#eeb0d625 flags:# next:flags.1?<a href="../../index.html#true">flag</a> hidden:flags.2?<a href="../../index.html#true">flag</a> state:flags.0?<a href="../../index.html#string">string</a> = <a href="../../types/stories/all_stories.html">stories.AllStories</a></pre><p><code>tl::functions::stories::GetAllStories</code></p><button onclick="cp('tl::functions::stories::GetAllStories');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/stories/all_stories.html">stories.AllStories</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/stories/all_stories_not_modified.html">AllStoriesNotModified</a></td><td><a href="../../constructors/stories/all_stories.html">AllStories</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>next</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>hidden</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>state</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>Option&lt;String&gt;</code> Optional, <code>flags.0</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::{Client, tl};
+stories.getAllStories#eeb0d625 flags:# next:flags.1?<a href="../../index.html#true">flag</a> hidden:flags.2?<a href="../../index.html#true">flag</a> state:flags.0?<a href="../../index.html#string">string</a> = <a href="../../types/stories/all_stories.html">stories.AllStories</a></pre><p><code>tl::functions::stories::GetAllStories</code></p><button onclick="cp('tl::functions::stories::GetAllStories');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/stories/all_stories.html">stories.AllStories</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/stories/all_stories_not_modified.html">AllStoriesNotModified</a></td><td><a href="../../constructors/stories/all_stories.html">AllStories</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>next</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>hidden</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>state</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>Option&lt;String&gt;</code> Optional, <code>flags.0</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><p><code>Cargo.toml</code></p><pre>[dependencies]
+ferogram = { git = &quot;https://github.com/ankit-chaubey/ferogram&quot; }
+tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt-multi-thread&quot;] }</pre><p><code>src/main.rs</code></p><pre>use ferogram::{Client, tl};
 
-async fn run(client: &amp;Client) -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+const API_ID: i32 = 12345; // from https://my.telegram.org
+const API_HASH: &amp;str = &quot;your_api_hash&quot;;
+
+#[tokio::main]
+async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    // Asks for a phone number or bot token on the first run.
+    let (client, _shutdown) = Client::quick_connect(&quot;my.session&quot;, API_ID, API_HASH).await?;
+
     let request = tl::functions::stories::GetAllStories {
         next: false,
         hidden: false,
         state: None,
     };
     let result = client.invoke(&amp;request).await?;
-    println!(&quot;{result:?}&quot;);
+    println!(&quot;{result:#?}&quot;);
     Ok(())
 }</pre>
 <textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

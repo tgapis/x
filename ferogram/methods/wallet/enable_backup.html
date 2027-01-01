@@ -13,16 +13,25 @@
 </head>
 <body>
 <div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/wallet/index.html">Wallet</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/wallet/enable_backup.html">EnableBackup</a></li></ul><h1>EnableBackup</h1><pre>---functions---
-wallet.enableBackup#4500c525 flags:# parts:Vector&lt;<a href="../../index.html#bytes">bytes</a>&gt; new_public_key:flags.1?<a href="../../index.html#bytes">bytes</a> proof:flags.2?<a href="../../types/wallet_ownership_proof.html">WalletOwnershipProof</a> = <a href="../../types/wallet_state.html">WalletState</a></pre><p><code>tl::functions::wallet::EnableBackup</code></p><button onclick="cp('tl::functions::wallet::EnableBackup');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/wallet_state.html">WalletState</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/wallet_state_empty.html">WalletStateEmpty</a></td><td><a href="../../constructors/wallet_state.html">WalletState</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>parts</b></td><td style="text-align:center">Vector&lt;<a href="../../index.html#bytes">bytes</a>&gt;</td><td><code>Vec&lt;Vec&lt;u8&gt;&gt;</code></td></tr><tr><td><b>new_public_key</b></td><td style="text-align:center"><a href="../../index.html#bytes">bytes</a></td><td><code>Option&lt;Vec&lt;u8&gt;&gt;</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>proof</b></td><td style="text-align:center"><a href="../../types/wallet_ownership_proof.html">WalletOwnershipProof</a></td><td><code>Option&lt;tl::enums::WalletOwnershipProof&gt;</code> Optional, <code>flags.2</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::{Client, tl};
+wallet.enableBackup#4500c525 flags:# parts:Vector&lt;<a href="../../index.html#bytes">bytes</a>&gt; new_public_key:flags.1?<a href="../../index.html#bytes">bytes</a> proof:flags.2?<a href="../../types/wallet_ownership_proof.html">WalletOwnershipProof</a> = <a href="../../types/wallet_state.html">WalletState</a></pre><p><code>tl::functions::wallet::EnableBackup</code></p><button onclick="cp('tl::functions::wallet::EnableBackup');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/wallet_state.html">WalletState</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/wallet_state_empty.html">WalletStateEmpty</a></td><td><a href="../../constructors/wallet_state.html">WalletState</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>parts</b></td><td style="text-align:center">Vector&lt;<a href="../../index.html#bytes">bytes</a>&gt;</td><td><code>Vec&lt;Vec&lt;u8&gt;&gt;</code></td></tr><tr><td><b>new_public_key</b></td><td style="text-align:center"><a href="../../index.html#bytes">bytes</a></td><td><code>Option&lt;Vec&lt;u8&gt;&gt;</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>proof</b></td><td style="text-align:center"><a href="../../types/wallet_ownership_proof.html">WalletOwnershipProof</a></td><td><code>Option&lt;tl::enums::WalletOwnershipProof&gt;</code> Optional, <code>flags.2</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><p><code>Cargo.toml</code></p><pre>[dependencies]
+ferogram = { git = &quot;https://github.com/ankit-chaubey/ferogram&quot; }
+tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt-multi-thread&quot;] }</pre><p><code>src/main.rs</code></p><pre>use ferogram::{Client, tl};
 
-async fn run(client: &amp;Client) -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+const API_ID: i32 = 12345; // from https://my.telegram.org
+const API_HASH: &amp;str = &quot;your_api_hash&quot;;
+
+#[tokio::main]
+async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    // Asks for a phone number or bot token on the first run.
+    let (client, _shutdown) = Client::quick_connect(&quot;my.session&quot;, API_ID, API_HASH).await?;
+
     let request = tl::functions::wallet::EnableBackup {
         parts: vec![b&quot;data&quot;.to_vec()],
         new_public_key: None,
         proof: None,
     };
     let result = client.invoke(&amp;request).await?;
-    println!(&quot;{result:?}&quot;);
+    println!(&quot;{result:#?}&quot;);
     Ok(())
 }</pre>
 <textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>
