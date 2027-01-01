@@ -32,7 +32,7 @@ VERIFY=1 rawdocs/build.sh site
 
 It clones both libraries from `main`, runs their own code generators, and writes `site/ferogram` and `site/ferogram-py`. Python names come from `tools/codegen.py` in ferogram-py. Rust names and field types are read from the files `ferogram-tl-types` generates.
 
-Definitions without a page (generic wrappers such as `invokeWithLayer`) are listed on that site's index page.
+Definitions a library does not generate are listed on that site's index page.
 
 The page layout, stylesheets and search script come from [Telethon](https://github.com/LonamiWebs/Telethon) (MIT).
 

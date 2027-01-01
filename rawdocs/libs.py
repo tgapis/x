@@ -87,6 +87,8 @@ class Builder:
                         cost[o.result], self.best[o.result], changed = rank, o, True
 
     def value(self, kind, depth):
+        if kind == "!X":  # wrapper methods take any other request
+            return self.lib.query
         item = vector_item(kind)
         if item:
             return self.lib.vector(self.value(item, depth))
@@ -104,7 +106,7 @@ class Builder:
 
 class Python:
     key, title = "ferogram-py", "ferogram-py"
-    omitted = "ferogram-py does not generate classes for these."
+    omitted = "ferogram-py does not generate classes for these. vector maps to list."
     primitives = {
         "int": "42", "long": "12345678", "double": "0.0", "string": "'text'",
         "bytes": "b'data'", "Bool": "False", "true": "True", "int128": "0", "int256": "0",
@@ -162,7 +164,8 @@ class Python:
 
 class Rust:
     key, title = "ferogram", "ferogram"
-    omitted = "Generic wrappers (and the vector pseudo-type) have no standalone example."
+    omitted = "vector is the list encoding itself and maps to Vec&lt;T&gt;."
+    query = "tl::functions::help::GetConfig {}"
     primitives = {
         "int": "42", "long": "12345678", "double": "0.0", "string": '"text".to_string()',
         "bytes": 'b"data".to_vec()', "Bool": "false", "true": "true",
@@ -185,10 +188,10 @@ class Rust:
                 ns = m.group(1)
             elif line == "    }":
                 ns = ""
-            elif m := re.match(r"\s*pub struct (\w+)(<[^>]*>)?\s*(\{(\})?|;)", line):
+            elif m := re.match(r"\s*pub struct (\w+)(?:<[^>]*>)?\s*(\{\}?|;)", line):
                 path = "::".join(filter(None, ["tl", root, ns, m.group(1)]))
-                found[path] = {"path": path, "fields": {}, "generic": bool(m.group(2))}
-                current = None if m.group(3) in (";", "{}") else path
+                found[path] = {"path": path, "fields": {}}
+                current = None if m.group(2) in (";", "{}") else path
                 last = path
             elif current and (m := re.match(r"\s*pub (r#)?(\w+): (.+),$", line)):
                 found[current]["fields"][(m.group(1) or "") + m.group(2)] = m.group(3).replace("crate::", "tl::")
@@ -223,7 +226,7 @@ class Rust:
 
     def has(self, obj):
         s = self.structs.get(obj.cid)
-        return bool(s) and not s["generic"]
+        return bool(s)
 
     def name(self, obj):
         return self.structs[obj.cid]["path"].split("::")[-1]
