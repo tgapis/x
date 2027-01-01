@@ -72,8 +72,8 @@
     a.href = URL.createObjectURL(zip([
       [name + "/Cargo.toml", '[package]\nname = "' + name + '"\nversion = "0.1.0"\nedition = "2021"\n\n' + cargo.textContent + "\n"],
       [name + "/src/main.rs", main.textContent + "\n"],
-      [name + "/README.md", "# " + name + "\n\n" + (main.textContent.match(/^\/\/ (https\S+)/) || ["", ""])[1] + "\n\n## How to run\n\n1. Install Rust: https://rustup.rs (Termux: `pkg install rust`).\n2. Put your API_ID and API_HASH from https://my.telegram.org in src/main.rs.\n3. Replace the placeholder values.\n4. In this folder, run `cargo run`.\n5. On the first run, enter your phone number or bot token.\n"],
-      [name + "/.gitignore", "/target\n*.session\n"]
+      [name + "/README.md", "# " + name + "\n\n" + (main.textContent.match(/^\/\/ (https\S+)/) || ["", ""])[1] + "\n\n## How to run\n\n1. Install Rust: https://rustup.rs.\n2. Put your API_ID and API_HASH from https://my.telegram.org in src/main.rs.\n3. Replace the placeholder values.\n4. In this folder, run `cargo run`.\n5. On the first run, enter your phone number or bot token.\n\n## Session security\n\nAnyone who has your session file has full access to the account, so treat it like a password.\n\n- Never share it or commit it. This project already ignores session files in .gitignore.\n- Restrict who can read it: `chmod 600 my.session`\n- If it leaks, end that session in Telegram under Settings > Devices.\n- Keep your API hash and bot token out of public code.\n\nYour use of the API must follow https://core.telegram.org/api/terms\n\n## More\n\n- Stable docs: https://docs.rs/ferogram\n- GitHub: https://github.com/ankit-chaubey/ferogram\n"],
+      [name + "/.gitignore", "/target\n*.session\n*.session.db\n"]
     ]));
     a.download = name + ".zip";
     a.click();
