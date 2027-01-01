@@ -36,10 +36,11 @@ def page_url(name):
     return "https://tgapis.github.io/x/ferogram/" + url("methods", name)
 
 
-def manual_setup(name):
+def manual_setup(name, rev=""):
     project = snake(name.rpartition(".")[2])
+    pin = f" --rev {rev}" if rev else ""
     commands = (f"cargo new {project} && cd {project}\n"
-                "cargo add ferogram --git https://github.com/ankit-chaubey/ferogram\n"
+                f"cargo add ferogram --git https://github.com/ankit-chaubey/ferogram{pin}\n"
                 "cargo add tokio -F macros,rt-multi-thread\n"
                 f"curl -fsSL https://tgapis.github.io/x/ferogram/{example_path(name)} -o src/main.rs")
     return (f"<h3>Set up manually</h3><pre>{commands}</pre>"
@@ -176,7 +177,7 @@ class Site:
         body += ('<h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. '
                  f"Optional arguments are listed above.</p>{code_head}<pre{main_attr}>{html.escape(code)}</pre>")
         if code_head:
-            body += manual_setup(o.name)
+            body += manual_setup(o.name, self.lib.rev)
             path = self.out / example_path(o.name)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(code + "\n", encoding="utf-8")
@@ -255,7 +256,7 @@ class Site:
             '<h3 id="example">Full example</h3><p>Every method page has one like this, with placeholder values.</p>'
             f"{deps}<pre{main_attr}>{html.escape(sample_code)}</pre>")
         if deps:
-            body += manual_setup(sample.name)
+            body += manual_setup(sample.name, self.lib.rev)
         if self.skipped:
             names = "".join(f"<li><code>{html.escape(o.name)}</code></li>" for o in self.skipped)
             body += f"<h3>Not documented here</h3><p>{lib.omitted}</p><ul>{names}</ul>"
@@ -297,10 +298,11 @@ def main():
     p.add_argument("--schema", required=True)
     p.add_argument("--assets", required=True, help="Telethon's telethon_generator/data/html")
     p.add_argument("--out", required=True)
+    p.add_argument("--rev", default="", help="ferogram commit the examples are pinned to")
     p.add_argument("--repo", help="ferogram-py checkout")
     p.add_argument("--rust-out", help="OUT_DIR of the built ferogram-tl-types")
     a = p.parse_args()
-    lib = Python(a.repo, a.schema) if a.lib == "ferogram-py" else Rust(a.rust_out)
+    lib = Python(a.repo, a.schema) if a.lib == "ferogram-py" else Rust(a.rust_out, a.rev)
     layer, objs = parse_schema(a.schema)
     Site(lib, layer, objs, a.assets, a.out).build()
 

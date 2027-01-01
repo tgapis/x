@@ -38,6 +38,7 @@ if [ -n "$schema" ]; then
 fi
 
 messages=$(cd "$rs" && cargo build -p ferogram-tl-types --message-format=json)
+rs_rev=$(git -C "$rs" rev-parse HEAD 2>/dev/null || true)
 rust_out=$(printf '%s\n' "$messages" | python3 -c '
 import json, sys
 for line in sys.stdin:
@@ -49,7 +50,7 @@ python3 "$py/tools/codegen.py" "$py/schema/api.tl" "$py/python/ferogram/raw/gene
 rs_schema=$rs/ferogram-tl-types/tl/api.tl
 py_schema=$py/schema/api.tl
 
-python3 "$here/generate.py" ferogram --schema "$rs_schema" --rust-out "$rust_out" --assets "$assets" --out "$out/ferogram"
+python3 "$here/generate.py" ferogram --schema "$rs_schema" --rust-out "$rust_out" --rev "$rs_rev" --assets "$assets" --out "$out/ferogram"
 python3 "$here/generate.py" ferogram-py --schema "$py_schema" --repo "$py" --assets "$assets" --out "$out/ferogram-py"
 
 if [ "${VERIFY:-0}" = 1 ]; then

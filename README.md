@@ -2,6 +2,8 @@
 
 Telegram API schemas, layer diffs and raw API docs, updated every 5 hours by GitHub Actions.
 
+Docs are rebuilt every 5 hours. The ferogram and ferogram-py references follow the schema on each library's `main` branch, which may be behind tDesktop.
+
 Website: https://tgapis.github.io/x/
 
 ## Schemas

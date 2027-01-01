@@ -201,7 +201,10 @@ class Rust:
         "int128": "[0; 16]", "int256": "[0; 32]",
     }
 
-    def __init__(self, out_dir):
+    def __init__(self, out_dir, rev=""):
+        self.rev = rev
+        if rev:
+            self.deps = self.deps.replace('ferogram" }', f'ferogram", rev = "{rev}" }}')
         out = Path(out_dir)
         self.structs, self.variants = {}, {}
         cid_of = {}
