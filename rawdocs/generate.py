@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Raw API reference in the Telethon docs layout, for ferogram and ferogram-py."""
+
+import argparse
+import html
+import json
+import re
+import shutil
+from pathlib import Path
+
+from libs import Builder, Python, Rust, parse_schema, vector_item
+
+SECTION = {"methods": "Methods", "types": "Types", "constructors": "Constructors"}
+
+
+def snake(name):
+    s = re.sub(r"(.)([A-Z][a-z]+)", r"\1_\2", name)
+    return re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", s).lower()
+
+
+def url(section, name):
+    ns, _, base = name.rpartition(".")
+    return "/".join(filter(None, [section, ns, snake(base) + ".html"]))
+
+
+def title(name):
+    base = name.rpartition(".")[2]
+    return base[0].upper() + base[1:]
+
+
+class Site:
+    def __init__(self, lib, layer, objs, assets, out):
+        self.lib, self.layer, self.out = lib, layer, Path(out)
+        self.assets = Path(assets)
+        self.objs = [o for o in objs if lib.has(o)]
+        self.skipped = [o for o in objs if not lib.has(o)]
+        self.builder = Builder(objs, lib)
+        self.methods = [o for o in self.objs if o.is_method]
+        self.cons = [o for o in self.objs if not o.is_method]
+        self.types = self.builder.by_type
+        self.con_names = {o.name: o for o in self.cons}
+        self.search = {s: [] for s in SECTION}
+
+    def type_link(self, kind, depth):
+        item = vector_item(kind)
+        if item:
+            return f"Vector&lt;{self.type_link(item, depth)}&gt;"
+        if kind in self.types:
+            return f'<a href="{depth}{url("types", kind)}">{kind}</a>'
+        if kind in self.lib.primitives:
+            return f'<a href="{depth}index.html#{kind}">{"flag" if kind == "true" else kind}</a>'
+        if kind in self.con_names:
+            return f'<a href="{depth}{url("constructors", kind)}">{kind}</a>'
+        return html.escape(kind)
+
+    def definition(self, o, depth):
+        head, result = o.tl.rstrip(";").rsplit(" = ", 1)
+        tokens = []
+        for token in head.split():
+            m = re.match(r"^(\w+:(?:flags\d*\.\d+\?)?)(.+)$", token)
+            if m and m.group(2) != "#" and not token.startswith("{"):
+                tokens.append(m.group(1) + self.type_link(m.group(2), depth))
+            else:
+                tokens.append(html.escape(token))
+        section = "functions" if o.is_method else "types"
+        return f"<pre>---{section}---\n{' '.join(tokens)} = {self.type_link(result, depth)}</pre>"
+
+    def table(self, section, objs, depth, cols=2):
+        if not objs:
+            return "<p>None.</p>"
+        cells = [f'<td><a href="{depth}{url(section, o.name)}">{title(o.name)}</a></td>' for o in objs]
+        rows = "".join(f"<tr>{''.join(cells[i:i + cols])}</tr>" for i in range(0, len(cells), cols))
+        return f"<table>{rows}</table>"
+
+    def params(self, o, depth):
+        if not o.args:
+            return "<p>This object takes no arguments.</p>"
+        rows = []
+        for a in o.args:
+            note = f"<code>{html.escape(self.lib.arg_type(o, a))}</code>"
+            if a.flag:
+                note += f" Optional, <code>{a.flag}</code>."
+            rows.append(f'<tr><td><b>{self.lib.arg(a.name)}</b></td><td style="text-align:center">'
+                        f"{self.type_link(a.type, depth)}</td><td>{note}</td></tr>")
+        return f"<table>{''.join(rows)}</table>"
+
+    def write(self, rel, heading, crumbs, body, script=True):
+        depth = "../" * rel.count("/")
+        trail = f'<img src="{depth}img/arrow.svg" alt="/" />'.join(
+            f'<li><a href="{depth}{href}">{label}</a></li>' for label, href in crumbs)
+        search = (f'<script>prependPath = "{depth}";</script>'
+                  f'<script src="{depth}js/search.js"></script>') if script else ""
+        page = f"""<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{heading}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="{depth}css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "{depth}css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
+</head>
+<body>
+<div id="main_div"><ul class="horizontal">{trail}</ul><h1>{heading}</h1>{body}
+<textarea id="c" class="invisible"></textarea><script>function cp(t){{var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}}</script></div>{search}</body></html>
+"""
+        path = self.out / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(page, encoding="utf-8")
+
+    def crumbs(self, section, name):
+        ns = name.rpartition(".")[0]
+        out = [("API", "index.html"), (SECTION[section], f"{section}/index.html")]
+        if ns:
+            out.append((title(ns), f"{section}/{ns}/index.html"))
+        out.append((title(name), url(section, name)))
+        return out
+
+    def page(self, section, name, body):
+        rel = url(section, name)
+        self.search[section].append((title(name), rel))
+        self.write(rel, title(name), self.crumbs(section, name), body)
+
+    def copy_button(self, o):
+        path = self.lib.path(o)
+        return (f'<p><code>{path}</code></p><button onclick="cp(\'{path}\');">'
+                "Copy path to the clipboard</button>")
+
+    def object_page(self, o):
+        section = "methods" if o.is_method else "constructors"
+        depth = "../" * url(section, o.name).count("/")
+        body = self.definition(o, depth) + self.copy_button(o)
+        if o.is_method:
+            item = vector_item(o.result)
+            target = item or o.result
+            body += f"<h3>Returns</h3><table><tr><td>{self.type_link(o.result, depth)}</td></tr></table>"
+            if target in self.types:
+                body += "<p>This type can be an instance of either:</p>"
+                body += self.table("constructors", self.types[target], depth)
+            body += "<h3>Parameters</h3>" + self.params(o, depth)
+            code = self.lib.example(self.builder, o)
+        else:
+            body += f"<h3>Belongs to</h3><table><tr><td>{self.type_link(o.result, depth)}</td></tr></table>"
+            body += "<h3>Members</h3>" + self.params(o, depth)
+            code = f"{self.lib.import_line(o)}\n\nlet value = " if self.lib.key == "ferogram" else f"{self.lib.import_line(o)}\n\nvalue = "
+            code += self.builder.construct(o) + (";" if self.lib.key == "ferogram" else "")
+        body += ('<h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. '
+                 f"Optional arguments are listed above.</p><pre>{html.escape(code)}</pre>")
+        self.page(section, o.name, body)
+
+    def type_page(self, name, cons):
+        depth = "../" * url("types", name).count("/")
+
+        def uses(o):
+            return any((vector_item(a.type) or a.type) == name for a in o.args)
+
+        body = f"<h3>Available constructors</h3><p>This type has {len(cons)} constructor(s).</p>"
+        body += self.table("constructors", cons, depth)
+        body += "<h3>Methods returning this type</h3>" + self.table(
+            "methods", [m for m in self.methods if (vector_item(m.result) or m.result) == name], depth)
+        body += "<h3>Methods accepting this type as input</h3>" + self.table(
+            "methods", [m for m in self.methods if uses(m)], depth)
+        body += "<h3>Other types containing this type</h3>" + self.table(
+            "constructors", [c for c in self.cons if uses(c)], depth)
+        self.page("types", name, body)
+
+    def indexes(self):
+        for section, names in (("methods", [o.name for o in self.methods]),
+                               ("constructors", [o.name for o in self.cons]),
+                               ("types", list(self.types))):
+            groups = {}
+            for name in sorted(names):
+                groups.setdefault(name.rpartition(".")[0], []).append(name)
+            for ns, members in groups.items():
+                if not ns:
+                    continue
+                items = "".join(f'<li><a href="{snake(n.rpartition(".")[2])}.html">{title(n)}</a></li>' for n in members)
+                self.write(f"{section}/{ns}/index.html", f"{title(ns)} {SECTION[section].lower()}",
+                           [("API", "index.html"), (SECTION[section], f"{section}/index.html"),
+                            (title(ns), f"{section}/{ns}/index.html")],
+                           f'<ul class="together">{items}</ul>')
+            spaces = "".join(f'<li><a href="{ns}/index.html">{title(ns)}</a></li>' for ns in groups if ns)
+            items = "".join(f'<li><a href="{snake(n)}.html">{title(n)}</a></li>' for n in groups.get("", []))
+            self.write(f"{section}/index.html", SECTION[section],
+                       [("API", "index.html"), (SECTION[section], f"{section}/index.html")],
+                       f'<h3>Namespaces</h3><ul class="together">{spaces}</ul><ul class="together">{items}</ul>')
+
+    def root(self):
+        lang = "Rust" if self.lib.key == "ferogram" else "Python"
+        prims = "".join(f'<li id="{p}"><code>{p}</code>: {lang} value such as <code>{html.escape(v)}</code></li>'
+                        for p, v in self.lib.primitives.items())
+        body = (f"<p>Generated from the TL schema (layer {self.layer}) used by {self.lib.title}. "
+                f'Names and types match the {lang} code the library generates.</p>'
+                '<p><a href="#" onclick="theme(\'light\')">light</a> / '
+                '<a href="#" onclick="theme(\'dark\')">dark</a> theme</p>'
+                "<script>function theme(t){localStorage.setItem('theme',t);location.reload()}</script>"
+                f'<h3>Index</h3><ul><li><a href="methods/index.html">Methods</a> ({len(self.methods)})</li>'
+                f'<li><a href="types/index.html">Types</a> ({len(self.types)})</li>'
+                f'<li><a href="constructors/index.html">Constructors</a> ({len(self.cons)})</li></ul>'
+                f"<h3>Core types</h3><ul>{prims}</ul>")
+        if self.skipped:
+            names = "".join(f"<li><code>{html.escape(o.name)}</code></li>" for o in self.skipped)
+            body += f"<h3>Not documented here</h3><p>{self.lib.omitted}</p><ul>{names}</ul>"
+        self.write("index.html", f"{self.lib.title} raw API", [("API", "index.html")], body)
+        self.write("404.html", "Not found", [("API", "index.html")], "<p>No such page.</p>", script=False)
+
+    def assets_and_search(self):
+        for folder in ("css", "img"):
+            shutil.copytree(self.assets / folder, self.out / folder, dirs_exist_ok=True)
+        js = (self.assets / "js/search.js").read_text(encoding="utf-8")
+        for section, key in (("methods", "request"), ("types", "type"), ("constructors", "constructor")):
+            entries = sorted(self.search[section])
+            js = js.replace("{%s_names}" % key, json.dumps([n for n, _ in entries])[1:-1])
+            js = js.replace("{%s_urls}" % key, json.dumps([u for _, u in entries])[1:-1])
+        (self.out / "js").mkdir(parents=True, exist_ok=True)
+        (self.out / "js/search.js").write_text(js, encoding="utf-8")
+
+    def build(self):
+        shutil.rmtree(self.out, ignore_errors=True)
+        seen = {}
+        for o in self.objs:
+            rel = url("methods" if o.is_method else "constructors", o.name)
+            if seen.setdefault(rel, o.name) != o.name:
+                raise SystemExit(f"URL collision: {seen[rel]} and {o.name}")
+            self.object_page(o)
+        for name, cons in self.types.items():
+            self.type_page(name, cons)
+        self.indexes()
+        self.root()
+        self.assets_and_search()
+        print(f"{self.lib.key}: layer {self.layer}, {len(self.methods)} methods, "
+              f"{len(self.cons)} constructors, {len(self.types)} types, {len(self.skipped)} not generated")
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("lib", choices=["ferogram", "ferogram-py"])
+    p.add_argument("--schema", required=True)
+    p.add_argument("--assets", required=True, help="Telethon's telethon_generator/data/html")
+    p.add_argument("--out", required=True)
+    p.add_argument("--repo", help="ferogram-py checkout")
+    p.add_argument("--rust-out", help="OUT_DIR of the built ferogram-tl-types")
+    a = p.parse_args()
+    lib = Python(a.repo, a.schema) if a.lib == "ferogram-py" else Rust(a.rust_out)
+    layer, objs = parse_schema(a.schema)
+    Site(lib, layer, objs, a.assets, a.out).build()
+
+
+if __name__ == "__main__":
+    main()

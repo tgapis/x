@@ -31,6 +31,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Set up Rust
+        run: rustup update stable && rustup default stable
+
       - name: Run
         run: bash deploy.sh
 

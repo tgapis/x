@@ -10,19 +10,31 @@ Raw TL schemas and parsed JSON for tDesktop, TDLib, core, corefork, and blogfork
 
 ## How it works
 
-`deploy.sh` is the main entry point that CI runs. It calls `scrape.py` to pull the Bot API docs, `schema.py` to grab TL schemas from telegram.org, and `get-all-tl.py` to build the diff viewer. Parsing `.tl` files into JSON is handled by `bin.js` and `index.js`. The ferogram doc generators live in `ferogram/generate.py` for Python and `ferogram/generate_rust.py` for Rust.
+`deploy.sh` is the main entry point that CI runs. It calls `scrape.py` to pull the Bot API docs, `schema.py` to grab TL schemas from telegram.org, and `get-all-tl.py` to build the diff viewer. Parsing `.tl` files into JSON is handled by `bin.js` and `index.js`. The ferogram and ferogram-py raw API docs are built by `rawdocs/build.sh`.
 
 When the `data` branch changes, a dispatch is sent to `tgapis/pipeline` and `ankit-chaubey/ferobot` to kick off any downstream builds.
 
-## Running locally
+## Raw API docs from a schema
+
+Needs git, Python 3.10+ and a Rust toolchain that supports edition 2024.
 
 ```bash
-pip install -r requirements.txt
+# the schema each library ships with
+rawdocs/build.sh site
 
-# grab the latest schema and generate ferogram docs
+# any other schema
 curl -fsSL https://raw.githubusercontent.com/tgapis/x/data/tdesktop.tl -o tdesktop.tl
-python ferogram/generate.py tdesktop.tl /tmp/site/
+rawdocs/build.sh site tdesktop.tl
+
+# also check every example against the libraries
+VERIFY=1 rawdocs/build.sh site
 ```
+
+It clones both libraries from `main`, runs their own code generators, and writes `site/ferogram` and `site/ferogram-py`. Python names come from `tools/codegen.py` in ferogram-py. Rust names and field types are read from the files `ferogram-tl-types` generates.
+
+Definitions without a page (generic wrappers such as `invokeWithLayer`) are listed on that site's index page.
+
+The page layout, stylesheets and search script come from [Telethon](https://github.com/LonamiWebs/Telethon) (MIT).
 
 ## Lineage
 
