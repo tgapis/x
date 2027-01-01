@@ -1,104 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>GetAttachedStickers - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>GetAttachedStickers</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/messages/index.html">Messages</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/messages/get_attached_stickers.html">GetAttachedStickers</a></li></ul><h1>GetAttachedStickers</h1><pre>---functions---
+messages.getAttachedStickers#cc5b67cc media:<a href="../../types/input_stickered_media.html">InputStickeredMedia</a> = Vector&lt;<a href="../../types/sticker_set_covered.html">StickerSetCovered</a>&gt;</pre><p><code>tl::functions::messages::GetAttachedStickers</code></p><button onclick="cp('tl::functions::messages::GetAttachedStickers');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td>Vector&lt;<a href="../../types/sticker_set_covered.html">StickerSetCovered</a>&gt;</td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/sticker_set_covered.html">StickerSetCovered</a></td><td><a href="../../constructors/sticker_set_multi_covered.html">StickerSetMultiCovered</a></td></tr><tr><td><a href="../../constructors/sticker_set_full_covered.html">StickerSetFullCovered</a></td><td><a href="../../constructors/sticker_set_no_covered.html">StickerSetNoCovered</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>media</b></td><td style="text-align:center"><a href="../../types/input_stickered_media.html">InputStickeredMedia</a></td><td><code>tl::enums::InputStickeredMedia</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::{Client, tl};
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/messages/index.html">Messages</a></li><span class="sep">›</span><li>GetAttachedStickers</li></ul>
-<h1>GetAttachedStickers</h1>
-<pre class="tl"><span style="color:var(--muted)">---functions---</span>
-messages.getAttachedStickers<span style="color:var(--tl-cid)">#cc5b67cc</span> media:<a href="../../types/input_stickered_media.html">InputStickeredMedia</a> = <a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/sticker_set_covered.html">StickerSetCovered</a>&gt;</pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::functions::messages::GetAttachedStickers;')">Copy use statement</button>
-<h3>Returns</h3>
-<table><tr><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/sticker_set_covered.html">StickerSetCovered</a>&gt;</td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>media</td><td><a href="../../types/input_stickered_media.html">InputStickeredMedia</a></td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-<h3>Example</h3>
-<p class="example-note">Replace placeholder values with real data before running.</p>
-<div class="tabs">
-  <button class="tab active" onclick="switchWayTab(0)"><span class="tab-dot tab-dot-rec"></span>invoke()</button>
-  <button class="tab" onclick="switchWayTab(1)"><span class="tab-dot tab-dot-ok"></span>handler</button>
-</div>
-<div class="way-content active"><pre class="rust">use ferogram::tl::functions;
-use ferogram::tl::enums;
-
-#[tokio::main]
-async fn main() -&gt; anyhow::Result&lt;()&gt; {
-    let (client, _) = ferogram::Client::quick_connect(
-        &quot;my.session&quot;,
-        12345,
-        &quot;0123456789abcdef0123456789abcdef&quot;,
-    )
-    .await?;
-
-    let result = client
-        .invoke(
-        &amp;functions::messages::GetAttachedStickers {
-            media: todo!() /* enums::InputStickeredMedia */,
-        },
-        )
-        .await?;
-
+async fn run(client: &amp;Client) -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let request = tl::functions::messages::GetAttachedStickers {
+        media: tl::enums::InputStickeredMedia::Photo(tl::types::InputStickeredMediaPhoto {
+            id: tl::enums::InputPhoto::InputPhoto(tl::types::InputPhoto {
+                id: 12345678,
+                access_hash: 12345678,
+                file_reference: b&quot;data&quot;.to_vec(),
+            }),
+        }),
+    };
+    let result = client.invoke(&amp;request).await?;
     println!(&quot;{result:?}&quot;);
     Ok(())
-}</pre></div>
-<div class="way-content"><pre class="rust">use ferogram::tl::functions;
-use ferogram::update::Update;
-use ferogram::tl::enums;
-
-#[tokio::main]
-async fn main() -&gt; anyhow::Result&lt;()&gt; {
-    let (client, _) = ferogram::Client::quick_connect(
-        &quot;my.session&quot;,
-        12345,
-        &quot;0123456789abcdef0123456789abcdef&quot;,
-    )
-    .await?;
-
-    let mut stream = client.stream_updates();
-    while let Some(upd) = stream.next().await {
-        if let Update::NewMessage(_msg) = upd {
-            let result = client
-                .invoke(
-            &amp;functions::messages::GetAttachedStickers {
-                media: todo!() /* enums::InputStickeredMedia */,
-            },
-                )
-                .await?;
-            println!(&quot;{result:?}&quot;);
-        }
-    }
-    Ok(())
-}</pre></div>
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+}</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

@@ -1,62 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>AvailableReaction - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>AvailableReaction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/available_reaction.html">AvailableReaction</a></li></ul><h1>AvailableReaction</h1><pre>---types---
+availableReaction#c077ec01 flags:# inactive:flags.0?<a href="../index.html#true">flag</a> premium:flags.2?<a href="../index.html#true">flag</a> reaction:<a href="../index.html#string">string</a> title:<a href="../index.html#string">string</a> static_icon:<a href="../types/document.html">Document</a> appear_animation:<a href="../types/document.html">Document</a> select_animation:<a href="../types/document.html">Document</a> activate_animation:<a href="../types/document.html">Document</a> effect_animation:<a href="../types/document.html">Document</a> around_animation:flags.1?<a href="../types/document.html">Document</a> center_icon:flags.1?<a href="../types/document.html">Document</a> = <a href="../types/available_reaction.html">AvailableReaction</a></pre><p><code>tl::types::AvailableReaction</code></p><button onclick="cp('tl::types::AvailableReaction');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/available_reaction.html">AvailableReaction</a></td></tr></table><h3>Members</h3><table><tr><td><b>inactive</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>premium</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>reaction</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>title</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>static_icon</b></td><td style="text-align:center"><a href="../types/document.html">Document</a></td><td><code>tl::enums::Document</code></td></tr><tr><td><b>appear_animation</b></td><td style="text-align:center"><a href="../types/document.html">Document</a></td><td><code>tl::enums::Document</code></td></tr><tr><td><b>select_animation</b></td><td style="text-align:center"><a href="../types/document.html">Document</a></td><td><code>tl::enums::Document</code></td></tr><tr><td><b>activate_animation</b></td><td style="text-align:center"><a href="../types/document.html">Document</a></td><td><code>tl::enums::Document</code></td></tr><tr><td><b>effect_animation</b></td><td style="text-align:center"><a href="../types/document.html">Document</a></td><td><code>tl::enums::Document</code></td></tr><tr><td><b>around_animation</b></td><td style="text-align:center"><a href="../types/document.html">Document</a></td><td><code>Option&lt;tl::enums::Document&gt;</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>center_icon</b></td><td style="text-align:center"><a href="../types/document.html">Document</a></td><td><code>Option&lt;tl::enums::Document&gt;</code> Optional, <code>flags.1</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>AvailableReaction</li></ul>
-<h1>AvailableReaction</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-availableReaction<span style="color:var(--tl-cid)">#c077ec01</span> inactive:flags.0?<a href="../index.html#true">true</a> premium:flags.2?<a href="../index.html#true">true</a> reaction:<a href="../index.html#string">string</a> title:<a href="../index.html#string">string</a> static_icon:<a href="../types/document.html">Document</a> appear_animation:<a href="../types/document.html">Document</a> select_animation:<a href="../types/document.html">Document</a> activate_animation:<a href="../types/document.html">Document</a> effect_animation:<a href="../types/document.html">Document</a> around_animation:flags.1?<a href="../types/document.html">Document</a> center_icon:flags.1?<a href="../types/document.html">Document</a> = <a href="../types/available_reaction.html">AvailableReaction</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::AvailableReaction;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/available_reaction.html">AvailableReaction</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::AvailableReaction</code> enum.<br>
-Match on it with: <code>if let enums::AvailableReaction::AvailableReaction(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>inactive</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>premium</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>reaction</td><td><a href="../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>title</td><td><a href="../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>static_icon</td><td><a href="../types/document.html">Document</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>appear_animation</td><td><a href="../types/document.html">Document</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>select_animation</td><td><a href="../types/document.html">Document</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>activate_animation</td><td><a href="../types/document.html">Document</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>effect_animation</td><td><a href="../types/document.html">Document</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>around_animation</td><td><a href="../types/document.html">Document</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>center_icon</td><td><a href="../types/document.html">Document</a></td><td><span class="tag-opt">optional</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::AvailableReaction {
+    inactive: false,
+    premium: false,
+    reaction: &quot;text&quot;.to_string(),
+    title: &quot;text&quot;.to_string(),
+    static_icon: tl::enums::Document::Empty(tl::types::DocumentEmpty {
+        id: 12345678,
+    }),
+    appear_animation: tl::enums::Document::Empty(tl::types::DocumentEmpty {
+        id: 12345678,
+    }),
+    select_animation: tl::enums::Document::Empty(tl::types::DocumentEmpty {
+        id: 12345678,
+    }),
+    activate_animation: tl::enums::Document::Empty(tl::types::DocumentEmpty {
+        id: 12345678,
+    }),
+    effect_animation: tl::enums::Document::Empty(tl::types::DocumentEmpty {
+        id: 12345678,
+    }),
+    around_animation: None,
+    center_icon: None,
+};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

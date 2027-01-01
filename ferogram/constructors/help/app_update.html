@@ -1,59 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>AppUpdate - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>AppUpdate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/index.html">Constructors</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/help/index.html">Help</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/help/app_update.html">AppUpdate</a></li></ul><h1>AppUpdate</h1><pre>---types---
+help.appUpdate#ccbbce30 flags:# can_not_skip:flags.0?<a href="../../index.html#true">flag</a> id:<a href="../../index.html#int">int</a> version:<a href="../../index.html#string">string</a> text:<a href="../../index.html#string">string</a> entities:Vector&lt;<a href="../../types/message_entity.html">MessageEntity</a>&gt; document:flags.1?<a href="../../types/document.html">Document</a> url:flags.2?<a href="../../index.html#string">string</a> sticker:flags.3?<a href="../../types/document.html">Document</a> = <a href="../../types/help/app_update.html">help.AppUpdate</a></pre><p><code>tl::types::help::AppUpdate</code></p><button onclick="cp('tl::types::help::AppUpdate');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../../types/help/app_update.html">help.AppUpdate</a></td></tr></table><h3>Members</h3><table><tr><td><b>can_not_skip</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>id</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>version</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>text</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>entities</b></td><td style="text-align:center">Vector&lt;<a href="../../types/message_entity.html">MessageEntity</a>&gt;</td><td><code>Vec&lt;tl::enums::MessageEntity&gt;</code></td></tr><tr><td><b>document</b></td><td style="text-align:center"><a href="../../types/document.html">Document</a></td><td><code>Option&lt;tl::enums::Document&gt;</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>url</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>Option&lt;String&gt;</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>sticker</b></td><td style="text-align:center"><a href="../../types/document.html">Document</a></td><td><code>Option&lt;tl::enums::Document&gt;</code> Optional, <code>flags.3</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../constructors/index.html">Constructors</a></li><span class="sep">›</span><li><a href="../../constructors/help/index.html">Help</a></li><span class="sep">›</span><li>AppUpdate</li></ul>
-<h1>AppUpdate</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-help.appUpdate<span style="color:var(--tl-cid)">#ccbbce30</span> can_not_skip:flags.0?<a href="../../index.html#true">true</a> id:<a href="../../index.html#int">int</a> version:<a href="../../index.html#string">string</a> text:<a href="../../index.html#string">string</a> entities:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message_entity.html">MessageEntity</a>&gt; document:flags.1?<a href="../../types/document.html">Document</a> url:flags.2?<a href="../../index.html#string">string</a> sticker:flags.3?<a href="../../types/document.html">Document</a> = <a href="../../types/help/app_update.html">help.AppUpdate</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::help::AppUpdate;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../../types/help/app_update.html">help.AppUpdate</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::help.AppUpdate</code> enum.<br>
-Match on it with: <code>if let enums::help.AppUpdate::AppUpdate(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>can_not_skip</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>id</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>version</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>text</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>entities</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message_entity.html">MessageEntity</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-<tr><td>document</td><td><a href="../../types/document.html">Document</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>url</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>sticker</td><td><a href="../../types/document.html">Document</a></td><td><span class="tag-opt">optional</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::help::AppUpdate {
+    can_not_skip: false,
+    id: 42,
+    version: &quot;text&quot;.to_string(),
+    text: &quot;text&quot;.to_string(),
+    entities: vec![tl::enums::MessageEntity::Unknown(tl::types::MessageEntityUnknown {
+        offset: 42,
+        length: 42,
+    })],
+    document: None,
+    url: None,
+    sticker: None,
+};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

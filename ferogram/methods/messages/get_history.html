@@ -1,125 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>GetHistory - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>GetHistory</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/messages/index.html">Messages</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/messages/get_history.html">GetHistory</a></li></ul><h1>GetHistory</h1><pre>---functions---
+messages.getHistory#4423e6c5 peer:<a href="../../types/input_peer.html">InputPeer</a> offset_id:<a href="../../index.html#int">int</a> offset_date:<a href="../../index.html#int">int</a> add_offset:<a href="../../index.html#int">int</a> limit:<a href="../../index.html#int">int</a> max_id:<a href="../../index.html#int">int</a> min_id:<a href="../../index.html#int">int</a> hash:<a href="../../index.html#long">long</a> = <a href="../../types/messages/messages.html">messages.Messages</a></pre><p><code>tl::functions::messages::GetHistory</code></p><button onclick="cp('tl::functions::messages::GetHistory');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/messages/messages.html">messages.Messages</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/messages/messages.html">Messages</a></td><td><a href="../../constructors/messages/messages_slice.html">MessagesSlice</a></td></tr><tr><td><a href="../../constructors/messages/channel_messages.html">ChannelMessages</a></td><td><a href="../../constructors/messages/messages_not_modified.html">MessagesNotModified</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>peer</b></td><td style="text-align:center"><a href="../../types/input_peer.html">InputPeer</a></td><td><code>tl::enums::InputPeer</code></td></tr><tr><td><b>offset_id</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>offset_date</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>add_offset</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>limit</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>max_id</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>min_id</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>hash</b></td><td style="text-align:center"><a href="../../index.html#long">long</a></td><td><code>i64</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::{Client, tl};
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/messages/index.html">Messages</a></li><span class="sep">›</span><li>GetHistory</li></ul>
-<h1>GetHistory</h1>
-<pre class="tl"><span style="color:var(--muted)">---functions---</span>
-messages.getHistory<span style="color:var(--tl-cid)">#4423e6c5</span> peer:<a href="../../types/input_peer.html">InputPeer</a> offset_id:<a href="../../index.html#int">int</a> offset_date:<a href="../../index.html#int">int</a> add_offset:<a href="../../index.html#int">int</a> limit:<a href="../../index.html#int">int</a> max_id:<a href="../../index.html#int">int</a> min_id:<a href="../../index.html#int">int</a> hash:<a href="../../index.html#long">long</a> = <a href="../../types/messages/messages.html">messages.Messages</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::functions::messages::GetHistory;')">Copy use statement</button>
-<h3>Returns</h3>
-<table><tr><td><a href="../../types/messages/messages.html">messages.Messages</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>peer</td><td><a href="../../types/input_peer.html">InputPeer</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>offset_id</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>offset_date</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>add_offset</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>limit</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>max_id</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>min_id</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>hash</td><td><a href="../../index.html#long">long</a></td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-<h3>Example</h3>
-<p class="example-note">Replace placeholder values with real data before running.</p>
-<div class="tabs">
-  <button class="tab active" onclick="switchWayTab(0)"><span class="tab-dot tab-dot-rec"></span>invoke()</button>
-  <button class="tab" onclick="switchWayTab(1)"><span class="tab-dot tab-dot-ok"></span>handler</button>
-</div>
-<div class="way-content active"><pre class="rust">use ferogram::tl::functions;
-use ferogram::tl::enums;
-
-#[tokio::main]
-async fn main() -&gt; anyhow::Result&lt;()&gt; {
-    let (client, _) = ferogram::Client::quick_connect(
-        &quot;my.session&quot;,
-        12345,
-        &quot;0123456789abcdef0123456789abcdef&quot;,
-    )
-    .await?;
-
-    let result = client
-        .invoke(
-        &amp;functions::messages::GetHistory {
-            peer: enums::InputPeer::Empty,
-            offset_id: 0_i32,
-            offset_date: 0_i32,
-            add_offset: 0_i32,
-            limit: 100_i32,
-            max_id: 0_i32,
-            min_id: 0_i32,
-            hash: 0_i64,
-        },
-        )
-        .await?;
-
+async fn run(client: &amp;Client) -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let request = tl::functions::messages::GetHistory {
+        peer: tl::enums::InputPeer::PeerSelf,
+        offset_id: 42,
+        offset_date: 42,
+        add_offset: 42,
+        limit: 42,
+        max_id: 42,
+        min_id: 42,
+        hash: 12345678,
+    };
+    let result = client.invoke(&amp;request).await?;
     println!(&quot;{result:?}&quot;);
     Ok(())
-}</pre></div>
-<div class="way-content"><pre class="rust">use ferogram::tl::functions;
-use ferogram::update::Update;
-use ferogram::tl::enums;
-
-#[tokio::main]
-async fn main() -&gt; anyhow::Result&lt;()&gt; {
-    let (client, _) = ferogram::Client::quick_connect(
-        &quot;my.session&quot;,
-        12345,
-        &quot;0123456789abcdef0123456789abcdef&quot;,
-    )
-    .await?;
-
-    let mut stream = client.stream_updates();
-    while let Some(upd) = stream.next().await {
-        if let Update::NewMessage(_msg) = upd {
-            let result = client
-                .invoke(
-            &amp;functions::messages::GetHistory {
-                peer: enums::InputPeer::Empty,
-                offset_id: 0_i32,
-                offset_date: 0_i32,
-                add_offset: 0_i32,
-                limit: 100_i32,
-                max_id: 0_i32,
-                min_id: 0_i32,
-                hash: 0_i64,
-            },
-                )
-                .await?;
-            println!(&quot;{result:?}&quot;);
-        }
-    }
-    Ok(())
-}</pre></div>
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+}</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

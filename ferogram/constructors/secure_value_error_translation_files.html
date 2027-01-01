@@ -1,54 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>SecureValueErrorTranslationFiles - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>SecureValueErrorTranslationFiles</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/secure_value_error_translation_files.html">SecureValueErrorTranslationFiles</a></li></ul><h1>SecureValueErrorTranslationFiles</h1><pre>---types---
+secureValueErrorTranslationFiles#34636dd8 type:<a href="../types/secure_value_type.html">SecureValueType</a> file_hash:Vector&lt;<a href="../index.html#bytes">bytes</a>&gt; text:<a href="../index.html#string">string</a> = <a href="../types/secure_value_error.html">SecureValueError</a></pre><p><code>tl::types::SecureValueErrorTranslationFiles</code></p><button onclick="cp('tl::types::SecureValueErrorTranslationFiles');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/secure_value_error.html">SecureValueError</a></td></tr></table><h3>Members</h3><table><tr><td><b>r#type</b></td><td style="text-align:center"><a href="../types/secure_value_type.html">SecureValueType</a></td><td><code>tl::enums::SecureValueType</code></td></tr><tr><td><b>file_hash</b></td><td style="text-align:center">Vector&lt;<a href="../index.html#bytes">bytes</a>&gt;</td><td><code>Vec&lt;Vec&lt;u8&gt;&gt;</code></td></tr><tr><td><b>text</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>String</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>SecureValueErrorTranslationFiles</li></ul>
-<h1>SecureValueErrorTranslationFiles</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-secureValueErrorTranslationFiles<span style="color:var(--tl-cid)">#34636dd8</span> type:<a href="../types/secure_value_type.html">SecureValueType</a> file_hash:<a href="../index.html#vector">Vector</a>&lt;<a href="../index.html#bytes">bytes</a>&gt; text:<a href="../index.html#string">string</a> = <a href="../types/secure_value_error.html">SecureValueError</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::SecureValueErrorTranslationFiles;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/secure_value_error.html">SecureValueError</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::SecureValueError</code> enum.<br>
-Match on it with: <code>if let enums::SecureValueError::SecureValueErrorTranslationFiles(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>type</td><td><a href="../types/secure_value_type.html">SecureValueType</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>file_hash</td><td><a href="../index.html#vector">Vector</a>&lt;<a href="../index.html#bytes">bytes</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-<tr><td>text</td><td><a href="../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::SecureValueErrorTranslationFiles {
+    r#type: tl::enums::SecureValueType::PersonalDetails,
+    file_hash: vec![b&quot;data&quot;.to_vec()],
+    text: &quot;text&quot;.to_string(),
+};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

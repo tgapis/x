@@ -1,61 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>BoostsStatus - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>BoostsStatus</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/index.html">Constructors</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/premium/index.html">Premium</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/premium/boosts_status.html">BoostsStatus</a></li></ul><h1>BoostsStatus</h1><pre>---types---
+premium.boostsStatus#4959427a flags:# my_boost:flags.2?<a href="../../index.html#true">flag</a> level:<a href="../../index.html#int">int</a> current_level_boosts:<a href="../../index.html#int">int</a> boosts:<a href="../../index.html#int">int</a> gift_boosts:flags.4?<a href="../../index.html#int">int</a> next_level_boosts:flags.0?<a href="../../index.html#int">int</a> premium_audience:flags.1?<a href="../../types/stats_percent_value.html">StatsPercentValue</a> boost_url:<a href="../../index.html#string">string</a> prepaid_giveaways:flags.3?Vector&lt;<a href="../../types/prepaid_giveaway.html">PrepaidGiveaway</a>&gt; my_boost_slots:flags.2?Vector&lt;<a href="../../index.html#int">int</a>&gt; = <a href="../../types/premium/boosts_status.html">premium.BoostsStatus</a></pre><p><code>tl::types::premium::BoostsStatus</code></p><button onclick="cp('tl::types::premium::BoostsStatus');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../../types/premium/boosts_status.html">premium.BoostsStatus</a></td></tr></table><h3>Members</h3><table><tr><td><b>my_boost</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>level</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>current_level_boosts</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>boosts</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>gift_boosts</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.4</code>.</td></tr><tr><td><b>next_level_boosts</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>premium_audience</b></td><td style="text-align:center"><a href="../../types/stats_percent_value.html">StatsPercentValue</a></td><td><code>Option&lt;tl::enums::StatsPercentValue&gt;</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>boost_url</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>prepaid_giveaways</b></td><td style="text-align:center">Vector&lt;<a href="../../types/prepaid_giveaway.html">PrepaidGiveaway</a>&gt;</td><td><code>Option&lt;Vec&lt;tl::enums::PrepaidGiveaway&gt;&gt;</code> Optional, <code>flags.3</code>.</td></tr><tr><td><b>my_boost_slots</b></td><td style="text-align:center">Vector&lt;<a href="../../index.html#int">int</a>&gt;</td><td><code>Option&lt;Vec&lt;i32&gt;&gt;</code> Optional, <code>flags.2</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../constructors/index.html">Constructors</a></li><span class="sep">›</span><li><a href="../../constructors/premium/index.html">Premium</a></li><span class="sep">›</span><li>BoostsStatus</li></ul>
-<h1>BoostsStatus</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-premium.boostsStatus<span style="color:var(--tl-cid)">#4959427a</span> my_boost:flags.2?<a href="../../index.html#true">true</a> level:<a href="../../index.html#int">int</a> current_level_boosts:<a href="../../index.html#int">int</a> boosts:<a href="../../index.html#int">int</a> gift_boosts:flags.4?<a href="../../index.html#int">int</a> next_level_boosts:flags.0?<a href="../../index.html#int">int</a> premium_audience:flags.1?<a href="../../types/stats_percent_value.html">StatsPercentValue</a> boost_url:<a href="../../index.html#string">string</a> prepaid_giveaways:flags.3?<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/prepaid_giveaway.html">PrepaidGiveaway</a>&gt; my_boost_slots:flags.2?<a href="../../index.html#vector">Vector</a>&lt;<a href="../../index.html#int">int</a>&gt; = <a href="../../types/premium/boosts_status.html">premium.BoostsStatus</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::premium::BoostsStatus;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../../types/premium/boosts_status.html">premium.BoostsStatus</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::premium.BoostsStatus</code> enum.<br>
-Match on it with: <code>if let enums::premium.BoostsStatus::BoostsStatus(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>my_boost</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>level</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>current_level_boosts</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>boosts</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>gift_boosts</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>next_level_boosts</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>premium_audience</td><td><a href="../../types/stats_percent_value.html">StatsPercentValue</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>boost_url</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>prepaid_giveaways</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/prepaid_giveaway.html">PrepaidGiveaway</a>&gt;</td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>my_boost_slots</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../index.html#int">int</a>&gt;</td><td><span class="tag-opt">optional</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::premium::BoostsStatus {
+    my_boost: false,
+    level: 42,
+    current_level_boosts: 42,
+    boosts: 42,
+    gift_boosts: None,
+    next_level_boosts: None,
+    premium_audience: None,
+    boost_url: &quot;text&quot;.to_string(),
+    prepaid_giveaways: None,
+    my_boost_slots: None,
+};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

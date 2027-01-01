@@ -1,53 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>UpdatePeerSettings - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>UpdatePeerSettings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/update_peer_settings.html">UpdatePeerSettings</a></li></ul><h1>UpdatePeerSettings</h1><pre>---types---
+updatePeerSettings#6a7e7366 peer:<a href="../types/peer.html">Peer</a> settings:<a href="../types/peer_settings.html">PeerSettings</a> = <a href="../types/update.html">Update</a></pre><p><code>tl::types::UpdatePeerSettings</code></p><button onclick="cp('tl::types::UpdatePeerSettings');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/update.html">Update</a></td></tr></table><h3>Members</h3><table><tr><td><b>peer</b></td><td style="text-align:center"><a href="../types/peer.html">Peer</a></td><td><code>tl::enums::Peer</code></td></tr><tr><td><b>settings</b></td><td style="text-align:center"><a href="../types/peer_settings.html">PeerSettings</a></td><td><code>tl::enums::PeerSettings</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>UpdatePeerSettings</li></ul>
-<h1>UpdatePeerSettings</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-updatePeerSettings<span style="color:var(--tl-cid)">#6a7e7366</span> peer:<a href="../types/peer.html">Peer</a> settings:<a href="../types/peer_settings.html">PeerSettings</a> = <a href="../types/update.html">Update</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::UpdatePeerSettings;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/update.html">Update</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::Update</code> enum.<br>
-Match on it with: <code>if let enums::Update::UpdatePeerSettings(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>peer</td><td><a href="../types/peer.html">Peer</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>settings</td><td><a href="../types/peer_settings.html">PeerSettings</a></td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::UpdatePeerSettings {
+    peer: tl::enums::Peer::User(tl::types::PeerUser {
+        user_id: 12345678,
+    }),
+    settings: tl::enums::PeerSettings::PeerSettings(tl::types::PeerSettings {
+        report_spam: false,
+        add_contact: false,
+        block_contact: false,
+        share_contact: false,
+        need_contacts_exception: false,
+        report_geo: false,
+        autoarchived: false,
+        invite_members: false,
+        request_chat_broadcast: false,
+        business_bot_paused: false,
+        business_bot_can_reply: false,
+        spam: false,
+        geo_distance: None,
+        request_chat_title: None,
+        request_chat_date: None,
+        business_bot_id: None,
+        business_bot_manage_url: None,
+        charge_paid_message_stars: None,
+        registration_month: None,
+        phone_country: None,
+        name_change_date: None,
+        photo_change_date: None,
+        bot_inviter_id: None,
+        bot_owner_id: None,
+    }),
+};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

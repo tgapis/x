@@ -1,72 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>MessageActionStarGift - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>MessageActionStarGift</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/message_action_star_gift.html">MessageActionStarGift</a></li></ul><h1>MessageActionStarGift</h1><pre>---types---
+messageActionStarGift#ea2c31d3 flags:# name_hidden:flags.0?<a href="../index.html#true">flag</a> saved:flags.2?<a href="../index.html#true">flag</a> converted:flags.3?<a href="../index.html#true">flag</a> upgraded:flags.5?<a href="../index.html#true">flag</a> refunded:flags.9?<a href="../index.html#true">flag</a> can_upgrade:flags.10?<a href="../index.html#true">flag</a> prepaid_upgrade:flags.13?<a href="../index.html#true">flag</a> upgrade_separate:flags.16?<a href="../index.html#true">flag</a> auction_acquired:flags.17?<a href="../index.html#true">flag</a> gift:<a href="../types/star_gift.html">StarGift</a> message:flags.1?<a href="../types/text_with_entities.html">TextWithEntities</a> convert_stars:flags.4?<a href="../index.html#long">long</a> upgrade_msg_id:flags.5?<a href="../index.html#int">int</a> upgrade_stars:flags.8?<a href="../index.html#long">long</a> from_id:flags.11?<a href="../types/peer.html">Peer</a> peer:flags.12?<a href="../types/peer.html">Peer</a> saved_id:flags.12?<a href="../index.html#long">long</a> prepaid_upgrade_hash:flags.14?<a href="../index.html#string">string</a> gift_msg_id:flags.15?<a href="../index.html#int">int</a> to_id:flags.18?<a href="../types/peer.html">Peer</a> gift_num:flags.19?<a href="../index.html#int">int</a> = <a href="../types/message_action.html">MessageAction</a></pre><p><code>tl::types::MessageActionStarGift</code></p><button onclick="cp('tl::types::MessageActionStarGift');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/message_action.html">MessageAction</a></td></tr></table><h3>Members</h3><table><tr><td><b>name_hidden</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>saved</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>converted</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.3</code>.</td></tr><tr><td><b>upgraded</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.5</code>.</td></tr><tr><td><b>refunded</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.9</code>.</td></tr><tr><td><b>can_upgrade</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.10</code>.</td></tr><tr><td><b>prepaid_upgrade</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.13</code>.</td></tr><tr><td><b>upgrade_separate</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.16</code>.</td></tr><tr><td><b>auction_acquired</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.17</code>.</td></tr><tr><td><b>gift</b></td><td style="text-align:center"><a href="../types/star_gift.html">StarGift</a></td><td><code>tl::enums::StarGift</code></td></tr><tr><td><b>message</b></td><td style="text-align:center"><a href="../types/text_with_entities.html">TextWithEntities</a></td><td><code>Option&lt;tl::enums::TextWithEntities&gt;</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>convert_stars</b></td><td style="text-align:center"><a href="../index.html#long">long</a></td><td><code>Option&lt;i64&gt;</code> Optional, <code>flags.4</code>.</td></tr><tr><td><b>upgrade_msg_id</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.5</code>.</td></tr><tr><td><b>upgrade_stars</b></td><td style="text-align:center"><a href="../index.html#long">long</a></td><td><code>Option&lt;i64&gt;</code> Optional, <code>flags.8</code>.</td></tr><tr><td><b>from_id</b></td><td style="text-align:center"><a href="../types/peer.html">Peer</a></td><td><code>Option&lt;tl::enums::Peer&gt;</code> Optional, <code>flags.11</code>.</td></tr><tr><td><b>peer</b></td><td style="text-align:center"><a href="../types/peer.html">Peer</a></td><td><code>Option&lt;tl::enums::Peer&gt;</code> Optional, <code>flags.12</code>.</td></tr><tr><td><b>saved_id</b></td><td style="text-align:center"><a href="../index.html#long">long</a></td><td><code>Option&lt;i64&gt;</code> Optional, <code>flags.12</code>.</td></tr><tr><td><b>prepaid_upgrade_hash</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>Option&lt;String&gt;</code> Optional, <code>flags.14</code>.</td></tr><tr><td><b>gift_msg_id</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.15</code>.</td></tr><tr><td><b>to_id</b></td><td style="text-align:center"><a href="../types/peer.html">Peer</a></td><td><code>Option&lt;tl::enums::Peer&gt;</code> Optional, <code>flags.18</code>.</td></tr><tr><td><b>gift_num</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.19</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>MessageActionStarGift</li></ul>
-<h1>MessageActionStarGift</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-messageActionStarGift<span style="color:var(--tl-cid)">#ea2c31d3</span> name_hidden:flags.0?<a href="../index.html#true">true</a> saved:flags.2?<a href="../index.html#true">true</a> converted:flags.3?<a href="../index.html#true">true</a> upgraded:flags.5?<a href="../index.html#true">true</a> refunded:flags.9?<a href="../index.html#true">true</a> can_upgrade:flags.10?<a href="../index.html#true">true</a> prepaid_upgrade:flags.13?<a href="../index.html#true">true</a> upgrade_separate:flags.16?<a href="../index.html#true">true</a> auction_acquired:flags.17?<a href="../index.html#true">true</a> gift:<a href="../types/star_gift.html">StarGift</a> message:flags.1?<a href="../types/text_with_entities.html">TextWithEntities</a> convert_stars:flags.4?<a href="../index.html#long">long</a> upgrade_msg_id:flags.5?<a href="../index.html#int">int</a> upgrade_stars:flags.8?<a href="../index.html#long">long</a> from_id:flags.11?<a href="../types/peer.html">Peer</a> peer:flags.12?<a href="../types/peer.html">Peer</a> saved_id:flags.12?<a href="../index.html#long">long</a> prepaid_upgrade_hash:flags.14?<a href="../index.html#string">string</a> gift_msg_id:flags.15?<a href="../index.html#int">int</a> to_id:flags.18?<a href="../types/peer.html">Peer</a> gift_num:flags.19?<a href="../index.html#int">int</a> = <a href="../types/message_action.html">MessageAction</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::MessageActionStarGift;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/message_action.html">MessageAction</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::MessageAction</code> enum.<br>
-Match on it with: <code>if let enums::MessageAction::MessageActionStarGift(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>name_hidden</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>saved</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>converted</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>upgraded</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>refunded</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>can_upgrade</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>prepaid_upgrade</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>upgrade_separate</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>auction_acquired</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>gift</td><td><a href="../types/star_gift.html">StarGift</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>message</td><td><a href="../types/text_with_entities.html">TextWithEntities</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>convert_stars</td><td><a href="../index.html#long">long</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>upgrade_msg_id</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>upgrade_stars</td><td><a href="../index.html#long">long</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>from_id</td><td><a href="../types/peer.html">Peer</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>peer</td><td><a href="../types/peer.html">Peer</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>saved_id</td><td><a href="../index.html#long">long</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>prepaid_upgrade_hash</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>gift_msg_id</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>to_id</td><td><a href="../types/peer.html">Peer</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>gift_num</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::MessageActionStarGift {
+    name_hidden: false,
+    saved: false,
+    converted: false,
+    upgraded: false,
+    refunded: false,
+    can_upgrade: false,
+    prepaid_upgrade: false,
+    upgrade_separate: false,
+    auction_acquired: false,
+    gift: tl::enums::StarGift::StarGift(tl::types::StarGift {
+        limited: false,
+        sold_out: false,
+        birthday: false,
+        require_premium: false,
+        limited_per_user: false,
+        peer_color_available: false,
+        auction: false,
+        new: false,
+        id: 12345678,
+        sticker: tl::enums::Document::Empty(tl::types::DocumentEmpty {
+            id: 12345678,
+        }),
+        stars: 12345678,
+        availability_remains: None,
+        availability_total: None,
+        availability_resale: None,
+        convert_stars: 12345678,
+        first_sale_date: None,
+        last_sale_date: None,
+        upgrade_stars: None,
+        resell_min_stars: None,
+        title: None,
+        released_by: None,
+        per_user_total: None,
+        per_user_remains: None,
+        locked_until_date: None,
+        auction_slug: None,
+        gifts_per_round: None,
+        auction_start_date: None,
+        upgrade_variants: None,
+        background: None,
+    }),
+    message: None,
+    convert_stars: None,
+    upgrade_msg_id: None,
+    upgrade_stars: None,
+    from_id: None,
+    peer: None,
+    saved_id: None,
+    prepaid_upgrade_hash: None,
+    gift_msg_id: None,
+    to_id: None,
+    gift_num: None,
+};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

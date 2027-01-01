@@ -1,65 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>UniqueStarGiftValueInfo - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>UniqueStarGiftValueInfo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/index.html">Constructors</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/payments/index.html">Payments</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/payments/unique_star_gift_value_info.html">UniqueStarGiftValueInfo</a></li></ul><h1>UniqueStarGiftValueInfo</h1><pre>---types---
+payments.uniqueStarGiftValueInfo#512fe446 flags:# last_sale_on_fragment:flags.1?<a href="../../index.html#true">flag</a> value_is_average:flags.6?<a href="../../index.html#true">flag</a> currency:<a href="../../index.html#string">string</a> value:<a href="../../index.html#long">long</a> initial_sale_date:<a href="../../index.html#int">int</a> initial_sale_stars:<a href="../../index.html#long">long</a> initial_sale_price:<a href="../../index.html#long">long</a> last_sale_date:flags.0?<a href="../../index.html#int">int</a> last_sale_price:flags.0?<a href="../../index.html#long">long</a> floor_price:flags.2?<a href="../../index.html#long">long</a> average_price:flags.3?<a href="../../index.html#long">long</a> listed_count:flags.4?<a href="../../index.html#int">int</a> fragment_listed_count:flags.5?<a href="../../index.html#int">int</a> fragment_listed_url:flags.5?<a href="../../index.html#string">string</a> = <a href="../../types/payments/unique_star_gift_value_info.html">payments.UniqueStarGiftValueInfo</a></pre><p><code>tl::types::payments::UniqueStarGiftValueInfo</code></p><button onclick="cp('tl::types::payments::UniqueStarGiftValueInfo');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../../types/payments/unique_star_gift_value_info.html">payments.UniqueStarGiftValueInfo</a></td></tr></table><h3>Members</h3><table><tr><td><b>last_sale_on_fragment</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>value_is_average</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.6</code>.</td></tr><tr><td><b>currency</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>value</b></td><td style="text-align:center"><a href="../../index.html#long">long</a></td><td><code>i64</code></td></tr><tr><td><b>initial_sale_date</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>initial_sale_stars</b></td><td style="text-align:center"><a href="../../index.html#long">long</a></td><td><code>i64</code></td></tr><tr><td><b>initial_sale_price</b></td><td style="text-align:center"><a href="../../index.html#long">long</a></td><td><code>i64</code></td></tr><tr><td><b>last_sale_date</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>last_sale_price</b></td><td style="text-align:center"><a href="../../index.html#long">long</a></td><td><code>Option&lt;i64&gt;</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>floor_price</b></td><td style="text-align:center"><a href="../../index.html#long">long</a></td><td><code>Option&lt;i64&gt;</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>average_price</b></td><td style="text-align:center"><a href="../../index.html#long">long</a></td><td><code>Option&lt;i64&gt;</code> Optional, <code>flags.3</code>.</td></tr><tr><td><b>listed_count</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.4</code>.</td></tr><tr><td><b>fragment_listed_count</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.5</code>.</td></tr><tr><td><b>fragment_listed_url</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>Option&lt;String&gt;</code> Optional, <code>flags.5</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../constructors/index.html">Constructors</a></li><span class="sep">›</span><li><a href="../../constructors/payments/index.html">Payments</a></li><span class="sep">›</span><li>UniqueStarGiftValueInfo</li></ul>
-<h1>UniqueStarGiftValueInfo</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-payments.uniqueStarGiftValueInfo<span style="color:var(--tl-cid)">#512fe446</span> last_sale_on_fragment:flags.1?<a href="../../index.html#true">true</a> value_is_average:flags.6?<a href="../../index.html#true">true</a> currency:<a href="../../index.html#string">string</a> value:<a href="../../index.html#long">long</a> initial_sale_date:<a href="../../index.html#int">int</a> initial_sale_stars:<a href="../../index.html#long">long</a> initial_sale_price:<a href="../../index.html#long">long</a> last_sale_date:flags.0?<a href="../../index.html#int">int</a> last_sale_price:flags.0?<a href="../../index.html#long">long</a> floor_price:flags.2?<a href="../../index.html#long">long</a> average_price:flags.3?<a href="../../index.html#long">long</a> listed_count:flags.4?<a href="../../index.html#int">int</a> fragment_listed_count:flags.5?<a href="../../index.html#int">int</a> fragment_listed_url:flags.5?<a href="../../index.html#string">string</a> = <a href="../../types/payments/unique_star_gift_value_info.html">payments.UniqueStarGiftValueInfo</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::payments::UniqueStarGiftValueInfo;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../../types/payments/unique_star_gift_value_info.html">payments.UniqueStarGiftValueInfo</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::payments.UniqueStarGiftValueInfo</code> enum.<br>
-Match on it with: <code>if let enums::payments.UniqueStarGiftValueInfo::UniqueStarGiftValueInfo(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>last_sale_on_fragment</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>value_is_average</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>currency</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>value</td><td><a href="../../index.html#long">long</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>initial_sale_date</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>initial_sale_stars</td><td><a href="../../index.html#long">long</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>initial_sale_price</td><td><a href="../../index.html#long">long</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>last_sale_date</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>last_sale_price</td><td><a href="../../index.html#long">long</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>floor_price</td><td><a href="../../index.html#long">long</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>average_price</td><td><a href="../../index.html#long">long</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>listed_count</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>fragment_listed_count</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>fragment_listed_url</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::payments::UniqueStarGiftValueInfo {
+    last_sale_on_fragment: false,
+    value_is_average: false,
+    currency: &quot;text&quot;.to_string(),
+    value: 12345678,
+    initial_sale_date: 42,
+    initial_sale_stars: 12345678,
+    initial_sale_price: 12345678,
+    last_sale_date: None,
+    last_sale_price: None,
+    floor_price: None,
+    average_price: None,
+    listed_count: None,
+    fragment_listed_count: None,
+    fragment_listed_url: None,
+};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

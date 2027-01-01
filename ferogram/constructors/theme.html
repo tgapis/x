@@ -1,62 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>Theme - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>Theme</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/theme.html">Theme</a></li></ul><h1>Theme</h1><pre>---types---
+theme#a00e67d6 flags:# creator:flags.0?<a href="../index.html#true">flag</a> default:flags.1?<a href="../index.html#true">flag</a> for_chat:flags.5?<a href="../index.html#true">flag</a> id:<a href="../index.html#long">long</a> access_hash:<a href="../index.html#long">long</a> slug:<a href="../index.html#string">string</a> title:<a href="../index.html#string">string</a> document:flags.2?<a href="../types/document.html">Document</a> settings:flags.3?Vector&lt;<a href="../types/theme_settings.html">ThemeSettings</a>&gt; emoticon:flags.6?<a href="../index.html#string">string</a> installs_count:flags.4?<a href="../index.html#int">int</a> = <a href="../types/theme.html">Theme</a></pre><p><code>tl::types::Theme</code></p><button onclick="cp('tl::types::Theme');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/theme.html">Theme</a></td></tr></table><h3>Members</h3><table><tr><td><b>creator</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>default</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>for_chat</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.5</code>.</td></tr><tr><td><b>id</b></td><td style="text-align:center"><a href="../index.html#long">long</a></td><td><code>i64</code></td></tr><tr><td><b>access_hash</b></td><td style="text-align:center"><a href="../index.html#long">long</a></td><td><code>i64</code></td></tr><tr><td><b>slug</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>title</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>document</b></td><td style="text-align:center"><a href="../types/document.html">Document</a></td><td><code>Option&lt;tl::enums::Document&gt;</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>settings</b></td><td style="text-align:center">Vector&lt;<a href="../types/theme_settings.html">ThemeSettings</a>&gt;</td><td><code>Option&lt;Vec&lt;tl::enums::ThemeSettings&gt;&gt;</code> Optional, <code>flags.3</code>.</td></tr><tr><td><b>emoticon</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>Option&lt;String&gt;</code> Optional, <code>flags.6</code>.</td></tr><tr><td><b>installs_count</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.4</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>Theme</li></ul>
-<h1>Theme</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-theme<span style="color:var(--tl-cid)">#a00e67d6</span> creator:flags.0?<a href="../index.html#true">true</a> default:flags.1?<a href="../index.html#true">true</a> for_chat:flags.5?<a href="../index.html#true">true</a> id:<a href="../index.html#long">long</a> access_hash:<a href="../index.html#long">long</a> slug:<a href="../index.html#string">string</a> title:<a href="../index.html#string">string</a> document:flags.2?<a href="../types/document.html">Document</a> settings:flags.3?<a href="../index.html#vector">Vector</a>&lt;<a href="../types/theme_settings.html">ThemeSettings</a>&gt; emoticon:flags.6?<a href="../index.html#string">string</a> installs_count:flags.4?<a href="../index.html#int">int</a> = <a href="../types/theme.html">Theme</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::Theme;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/theme.html">Theme</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::Theme</code> enum.<br>
-Match on it with: <code>if let enums::Theme::Theme(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>creator</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>default</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>for_chat</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>id</td><td><a href="../index.html#long">long</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>access_hash</td><td><a href="../index.html#long">long</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>slug</td><td><a href="../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>title</td><td><a href="../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>document</td><td><a href="../types/document.html">Document</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>settings</td><td><a href="../index.html#vector">Vector</a>&lt;<a href="../types/theme_settings.html">ThemeSettings</a>&gt;</td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>emoticon</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>installs_count</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::Theme {
+    creator: false,
+    default: false,
+    for_chat: false,
+    id: 12345678,
+    access_hash: 12345678,
+    slug: &quot;text&quot;.to_string(),
+    title: &quot;text&quot;.to_string(),
+    document: None,
+    settings: None,
+    emoticon: None,
+    installs_count: None,
+};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

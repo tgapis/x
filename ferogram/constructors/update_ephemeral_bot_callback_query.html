@@ -1,58 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>UpdateEphemeralBotCallbackQuery - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>UpdateEphemeralBotCallbackQuery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/update_ephemeral_bot_callback_query.html">UpdateEphemeralBotCallbackQuery</a></li></ul><h1>UpdateEphemeralBotCallbackQuery</h1><pre>---types---
+updateEphemeralBotCallbackQuery#7c1079d6 flags:# query_id:<a href="../index.html#long">long</a> user_id:<a href="../index.html#long">long</a> peer:flags.0?<a href="../types/peer.html">Peer</a> msg_id:<a href="../index.html#int">int</a> data:<a href="../index.html#bytes">bytes</a> chat_instance:flags.1?<a href="../index.html#long">long</a> message:<a href="../types/ephemeral_message.html">EphemeralMessage</a> = <a href="../types/update.html">Update</a></pre><p><code>tl::types::UpdateEphemeralBotCallbackQuery</code></p><button onclick="cp('tl::types::UpdateEphemeralBotCallbackQuery');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/update.html">Update</a></td></tr></table><h3>Members</h3><table><tr><td><b>query_id</b></td><td style="text-align:center"><a href="../index.html#long">long</a></td><td><code>i64</code></td></tr><tr><td><b>user_id</b></td><td style="text-align:center"><a href="../index.html#long">long</a></td><td><code>i64</code></td></tr><tr><td><b>peer</b></td><td style="text-align:center"><a href="../types/peer.html">Peer</a></td><td><code>Option&lt;tl::enums::Peer&gt;</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>msg_id</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>data</b></td><td style="text-align:center"><a href="../index.html#bytes">bytes</a></td><td><code>Vec&lt;u8&gt;</code></td></tr><tr><td><b>chat_instance</b></td><td style="text-align:center"><a href="../index.html#long">long</a></td><td><code>Option&lt;i64&gt;</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>message</b></td><td style="text-align:center"><a href="../types/ephemeral_message.html">EphemeralMessage</a></td><td><code>tl::enums::EphemeralMessage</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>UpdateEphemeralBotCallbackQuery</li></ul>
-<h1>UpdateEphemeralBotCallbackQuery</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-updateEphemeralBotCallbackQuery<span style="color:var(--tl-cid)">#7c1079d6</span> query_id:<a href="../index.html#long">long</a> user_id:<a href="../index.html#long">long</a> peer:flags.0?<a href="../types/peer.html">Peer</a> msg_id:<a href="../index.html#int">int</a> data:<a href="../index.html#bytes">bytes</a> chat_instance:flags.1?<a href="../index.html#long">long</a> message:<a href="../types/ephemeral_message.html">EphemeralMessage</a> = <a href="../types/update.html">Update</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::UpdateEphemeralBotCallbackQuery;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/update.html">Update</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::Update</code> enum.<br>
-Match on it with: <code>if let enums::Update::UpdateEphemeralBotCallbackQuery(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>query_id</td><td><a href="../index.html#long">long</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>user_id</td><td><a href="../index.html#long">long</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>peer</td><td><a href="../types/peer.html">Peer</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>msg_id</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>data</td><td><a href="../index.html#bytes">bytes</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>chat_instance</td><td><a href="../index.html#long">long</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>message</td><td><a href="../types/ephemeral_message.html">EphemeralMessage</a></td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::UpdateEphemeralBotCallbackQuery {
+    query_id: 12345678,
+    user_id: 12345678,
+    peer: None,
+    msg_id: 42,
+    data: b&quot;data&quot;.to_vec(),
+    chat_instance: None,
+    message: tl::enums::EphemeralMessage::EphemeralMessage(tl::types::EphemeralMessage {
+        out: false,
+        welcome_template: false,
+        invert_media: false,
+        noforwards: false,
+        transcribed: false,
+        id: 42,
+        from_id: tl::enums::Peer::User(tl::types::PeerUser {
+            user_id: 12345678,
+        }),
+        peer_id: None,
+        receiver_id: 12345678,
+        top_msg_id: None,
+        date: 42,
+        message: &quot;text&quot;.to_string(),
+        transcription_timestamps: None,
+        entities: None,
+        media: None,
+        reply_markup: None,
+        reply_to: None,
+        rich_message: None,
+        chat_instance: None,
+        anchor_msg_id: None,
+    }),
+};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

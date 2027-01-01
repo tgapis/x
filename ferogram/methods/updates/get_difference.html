@@ -1,117 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>GetDifference - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>GetDifference</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/updates/index.html">Updates</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/updates/get_difference.html">GetDifference</a></li></ul><h1>GetDifference</h1><pre>---functions---
+updates.getDifference#19c2f763 flags:# pts:<a href="../../index.html#int">int</a> pts_limit:flags.1?<a href="../../index.html#int">int</a> pts_total_limit:flags.0?<a href="../../index.html#int">int</a> date:<a href="../../index.html#int">int</a> qts:<a href="../../index.html#int">int</a> qts_limit:flags.2?<a href="../../index.html#int">int</a> = <a href="../../types/updates/difference.html">updates.Difference</a></pre><p><code>tl::functions::updates::GetDifference</code></p><button onclick="cp('tl::functions::updates::GetDifference');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/updates/difference.html">updates.Difference</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/updates/difference_empty.html">DifferenceEmpty</a></td><td><a href="../../constructors/updates/difference.html">Difference</a></td></tr><tr><td><a href="../../constructors/updates/difference_slice.html">DifferenceSlice</a></td><td><a href="../../constructors/updates/difference_too_long.html">DifferenceTooLong</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>pts</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>pts_limit</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>pts_total_limit</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>date</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>qts</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>qts_limit</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.2</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::{Client, tl};
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/updates/index.html">Updates</a></li><span class="sep">›</span><li>GetDifference</li></ul>
-<h1>GetDifference</h1>
-<pre class="tl"><span style="color:var(--muted)">---functions---</span>
-updates.getDifference<span style="color:var(--tl-cid)">#19c2f763</span> pts:<a href="../../index.html#int">int</a> pts_limit:flags.1?<a href="../../index.html#int">int</a> pts_total_limit:flags.0?<a href="../../index.html#int">int</a> date:<a href="../../index.html#int">int</a> qts:<a href="../../index.html#int">int</a> qts_limit:flags.2?<a href="../../index.html#int">int</a> = <a href="../../types/updates/difference.html">updates.Difference</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::functions::updates::GetDifference;')">Copy use statement</button>
-<h3>Returns</h3>
-<table><tr><td><a href="../../types/updates/difference.html">updates.Difference</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>pts</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>pts_limit</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>pts_total_limit</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>date</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>qts</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>qts_limit</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-</table></div>
-<h3>Example</h3>
-<p class="example-note">Replace placeholder values with real data before running.</p>
-<div class="tabs">
-  <button class="tab active" onclick="switchWayTab(0)"><span class="tab-dot tab-dot-rec"></span>invoke()</button>
-  <button class="tab" onclick="switchWayTab(1)"><span class="tab-dot tab-dot-ok"></span>handler</button>
-</div>
-<div class="way-content active"><pre class="rust">use ferogram::tl::functions;
-
-#[tokio::main]
-async fn main() -&gt; anyhow::Result&lt;()&gt; {
-    let (client, _) = ferogram::Client::quick_connect(
-        &quot;my.session&quot;,
-        12345,
-        &quot;0123456789abcdef0123456789abcdef&quot;,
-    )
-    .await?;
-
-    let result = client
-        .invoke(
-        &amp;functions::updates::GetDifference {
-            pts: 0_i32,
-            pts_limit: None,
-            pts_total_limit: None,
-            date: 0_i32,
-            qts: 0_i32,
-            qts_limit: None,
-        },
-        )
-        .await?;
-
+async fn run(client: &amp;Client) -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let request = tl::functions::updates::GetDifference {
+        pts: 42,
+        pts_limit: None,
+        pts_total_limit: None,
+        date: 42,
+        qts: 42,
+        qts_limit: None,
+    };
+    let result = client.invoke(&amp;request).await?;
     println!(&quot;{result:?}&quot;);
     Ok(())
-}</pre></div>
-<div class="way-content"><pre class="rust">use ferogram::tl::functions;
-use ferogram::update::Update;
-
-#[tokio::main]
-async fn main() -&gt; anyhow::Result&lt;()&gt; {
-    let (client, _) = ferogram::Client::quick_connect(
-        &quot;my.session&quot;,
-        12345,
-        &quot;0123456789abcdef0123456789abcdef&quot;,
-    )
-    .await?;
-
-    let mut stream = client.stream_updates();
-    while let Some(upd) = stream.next().await {
-        if let Update::NewMessage(_msg) = upd {
-            let result = client
-                .invoke(
-            &amp;functions::updates::GetDifference {
-                pts: 0_i32,
-                pts_limit: None,
-                pts_total_limit: None,
-                date: 0_i32,
-                qts: 0_i32,
-                qts_limit: None,
-            },
-                )
-                .await?;
-            println!(&quot;{result:?}&quot;);
-        }
-    }
-    Ok(())
-}</pre></div>
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+}</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

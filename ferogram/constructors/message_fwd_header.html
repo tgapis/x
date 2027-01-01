@@ -1,64 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>MessageFwdHeader - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>MessageFwdHeader</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/message_fwd_header.html">MessageFwdHeader</a></li></ul><h1>MessageFwdHeader</h1><pre>---types---
+messageFwdHeader#4e4df4bb flags:# imported:flags.7?<a href="../index.html#true">flag</a> saved_out:flags.11?<a href="../index.html#true">flag</a> from_id:flags.0?<a href="../types/peer.html">Peer</a> from_name:flags.5?<a href="../index.html#string">string</a> date:<a href="../index.html#int">int</a> channel_post:flags.2?<a href="../index.html#int">int</a> post_author:flags.3?<a href="../index.html#string">string</a> saved_from_peer:flags.4?<a href="../types/peer.html">Peer</a> saved_from_msg_id:flags.4?<a href="../index.html#int">int</a> saved_from_id:flags.8?<a href="../types/peer.html">Peer</a> saved_from_name:flags.9?<a href="../index.html#string">string</a> saved_date:flags.10?<a href="../index.html#int">int</a> psa_type:flags.6?<a href="../index.html#string">string</a> = <a href="../types/message_fwd_header.html">MessageFwdHeader</a></pre><p><code>tl::types::MessageFwdHeader</code></p><button onclick="cp('tl::types::MessageFwdHeader');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/message_fwd_header.html">MessageFwdHeader</a></td></tr></table><h3>Members</h3><table><tr><td><b>imported</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.7</code>.</td></tr><tr><td><b>saved_out</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.11</code>.</td></tr><tr><td><b>from_id</b></td><td style="text-align:center"><a href="../types/peer.html">Peer</a></td><td><code>Option&lt;tl::enums::Peer&gt;</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>from_name</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>Option&lt;String&gt;</code> Optional, <code>flags.5</code>.</td></tr><tr><td><b>date</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>channel_post</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>post_author</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>Option&lt;String&gt;</code> Optional, <code>flags.3</code>.</td></tr><tr><td><b>saved_from_peer</b></td><td style="text-align:center"><a href="../types/peer.html">Peer</a></td><td><code>Option&lt;tl::enums::Peer&gt;</code> Optional, <code>flags.4</code>.</td></tr><tr><td><b>saved_from_msg_id</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.4</code>.</td></tr><tr><td><b>saved_from_id</b></td><td style="text-align:center"><a href="../types/peer.html">Peer</a></td><td><code>Option&lt;tl::enums::Peer&gt;</code> Optional, <code>flags.8</code>.</td></tr><tr><td><b>saved_from_name</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>Option&lt;String&gt;</code> Optional, <code>flags.9</code>.</td></tr><tr><td><b>saved_date</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.10</code>.</td></tr><tr><td><b>psa_type</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>Option&lt;String&gt;</code> Optional, <code>flags.6</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>MessageFwdHeader</li></ul>
-<h1>MessageFwdHeader</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-messageFwdHeader<span style="color:var(--tl-cid)">#4e4df4bb</span> imported:flags.7?<a href="../index.html#true">true</a> saved_out:flags.11?<a href="../index.html#true">true</a> from_id:flags.0?<a href="../types/peer.html">Peer</a> from_name:flags.5?<a href="../index.html#string">string</a> date:<a href="../index.html#int">int</a> channel_post:flags.2?<a href="../index.html#int">int</a> post_author:flags.3?<a href="../index.html#string">string</a> saved_from_peer:flags.4?<a href="../types/peer.html">Peer</a> saved_from_msg_id:flags.4?<a href="../index.html#int">int</a> saved_from_id:flags.8?<a href="../types/peer.html">Peer</a> saved_from_name:flags.9?<a href="../index.html#string">string</a> saved_date:flags.10?<a href="../index.html#int">int</a> psa_type:flags.6?<a href="../index.html#string">string</a> = <a href="../types/message_fwd_header.html">MessageFwdHeader</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::MessageFwdHeader;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/message_fwd_header.html">MessageFwdHeader</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::MessageFwdHeader</code> enum.<br>
-Match on it with: <code>if let enums::MessageFwdHeader::MessageFwdHeader(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>imported</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>saved_out</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>from_id</td><td><a href="../types/peer.html">Peer</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>from_name</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>date</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>channel_post</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>post_author</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>saved_from_peer</td><td><a href="../types/peer.html">Peer</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>saved_from_msg_id</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>saved_from_id</td><td><a href="../types/peer.html">Peer</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>saved_from_name</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>saved_date</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>psa_type</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::MessageFwdHeader {
+    imported: false,
+    saved_out: false,
+    from_id: None,
+    from_name: None,
+    date: 42,
+    channel_post: None,
+    post_author: None,
+    saved_from_peer: None,
+    saved_from_msg_id: None,
+    saved_from_id: None,
+    saved_from_name: None,
+    saved_date: None,
+    psa_type: None,
+};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

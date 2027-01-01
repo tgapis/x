@@ -1,117 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>TranslateText - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>TranslateText</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/messages/index.html">Messages</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/messages/translate_text.html">TranslateText</a></li></ul><h1>TranslateText</h1><pre>---functions---
+messages.translateText#f635d2ef flags:# peer:flags.0?<a href="../../types/input_peer.html">InputPeer</a> id:flags.0?Vector&lt;<a href="../../index.html#int">int</a>&gt; text:flags.1?Vector&lt;<a href="../../types/text_with_entities.html">TextWithEntities</a>&gt; to_lang:<a href="../../index.html#string">string</a> tone:flags.2?<a href="../../index.html#string">string</a> ref:flags.3?<a href="../../index.html#string">string</a> = <a href="../../types/messages/translated_text.html">messages.TranslatedText</a></pre><p><code>tl::functions::messages::TranslateText</code></p><button onclick="cp('tl::functions::messages::TranslateText');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/messages/translated_text.html">messages.TranslatedText</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/messages/translate_result.html">TranslateResult</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>peer</b></td><td style="text-align:center"><a href="../../types/input_peer.html">InputPeer</a></td><td><code>Option&lt;tl::enums::InputPeer&gt;</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>id</b></td><td style="text-align:center">Vector&lt;<a href="../../index.html#int">int</a>&gt;</td><td><code>Option&lt;Vec&lt;i32&gt;&gt;</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>text</b></td><td style="text-align:center">Vector&lt;<a href="../../types/text_with_entities.html">TextWithEntities</a>&gt;</td><td><code>Option&lt;Vec&lt;tl::enums::TextWithEntities&gt;&gt;</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>to_lang</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>tone</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>Option&lt;String&gt;</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>r#ref</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>Option&lt;String&gt;</code> Optional, <code>flags.3</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::{Client, tl};
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/messages/index.html">Messages</a></li><span class="sep">›</span><li>TranslateText</li></ul>
-<h1>TranslateText</h1>
-<pre class="tl"><span style="color:var(--muted)">---functions---</span>
-messages.translateText<span style="color:var(--tl-cid)">#f635d2ef</span> peer:flags.0?<a href="../../types/input_peer.html">InputPeer</a> id:flags.0?<a href="../../index.html#vector">Vector</a>&lt;<a href="../../index.html#int">int</a>&gt; text:flags.1?<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/text_with_entities.html">TextWithEntities</a>&gt; to_lang:<a href="../../index.html#string">string</a> tone:flags.2?<a href="../../index.html#string">string</a> ref:flags.3?<a href="../../index.html#string">string</a> = <a href="../../types/messages/translated_text.html">messages.TranslatedText</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::functions::messages::TranslateText;')">Copy use statement</button>
-<h3>Returns</h3>
-<table><tr><td><a href="../../types/messages/translated_text.html">messages.TranslatedText</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>peer</td><td><a href="../../types/input_peer.html">InputPeer</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>id</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../index.html#int">int</a>&gt;</td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>text</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/text_with_entities.html">TextWithEntities</a>&gt;</td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>to_lang</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>tone</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>ref</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-</table></div>
-<h3>Example</h3>
-<p class="example-note">Replace placeholder values with real data before running.</p>
-<div class="tabs">
-  <button class="tab active" onclick="switchWayTab(0)"><span class="tab-dot tab-dot-rec"></span>invoke()</button>
-  <button class="tab" onclick="switchWayTab(1)"><span class="tab-dot tab-dot-ok"></span>handler</button>
-</div>
-<div class="way-content active"><pre class="rust">use ferogram::tl::functions;
-
-#[tokio::main]
-async fn main() -&gt; anyhow::Result&lt;()&gt; {
-    let (client, _) = ferogram::Client::quick_connect(
-        &quot;my.session&quot;,
-        12345,
-        &quot;0123456789abcdef0123456789abcdef&quot;,
-    )
-    .await?;
-
-    let result = client
-        .invoke(
-        &amp;functions::messages::TranslateText {
-            peer: None,
-            id: None,
-            text: None,
-            to_lang: &quot;&quot;.to_string(),
-            tone: None,
-            ref: None,
-        },
-        )
-        .await?;
-
+async fn run(client: &amp;Client) -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let request = tl::functions::messages::TranslateText {
+        peer: None,
+        id: None,
+        text: None,
+        to_lang: &quot;text&quot;.to_string(),
+        tone: None,
+        r#ref: None,
+    };
+    let result = client.invoke(&amp;request).await?;
     println!(&quot;{result:?}&quot;);
     Ok(())
-}</pre></div>
-<div class="way-content"><pre class="rust">use ferogram::tl::functions;
-use ferogram::update::Update;
-
-#[tokio::main]
-async fn main() -&gt; anyhow::Result&lt;()&gt; {
-    let (client, _) = ferogram::Client::quick_connect(
-        &quot;my.session&quot;,
-        12345,
-        &quot;0123456789abcdef0123456789abcdef&quot;,
-    )
-    .await?;
-
-    let mut stream = client.stream_updates();
-    while let Some(upd) = stream.next().await {
-        if let Update::NewMessage(_msg) = upd {
-            let result = client
-                .invoke(
-            &amp;functions::messages::TranslateText {
-                peer: None,
-                id: None,
-                text: None,
-                to_lang: &quot;&quot;.to_string(),
-                tone: None,
-                ref: None,
-            },
-                )
-                .await?;
-            println!(&quot;{result:?}&quot;);
-        }
-    }
-    Ok(())
-}</pre></div>
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+}</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

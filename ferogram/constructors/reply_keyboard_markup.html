@@ -1,64 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>ReplyKeyboardMarkup - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>ReplyKeyboardMarkup</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/reply_keyboard_markup.html">ReplyKeyboardMarkup</a></li></ul><h1>ReplyKeyboardMarkup</h1><pre>---types---
+replyKeyboardMarkup#85dd99d1 flags:# resize:flags.0?<a href="../index.html#true">flag</a> single_use:flags.1?<a href="../index.html#true">flag</a> selective:flags.2?<a href="../index.html#true">flag</a> persistent:flags.4?<a href="../index.html#true">flag</a> force_reply:flags.5?<a href="../index.html#true">flag</a> rows:Vector&lt;<a href="../types/keyboard_button_row.html">KeyboardButtonRow</a>&gt; placeholder:flags.3?<a href="../index.html#string">string</a> = <a href="../types/reply_markup.html">ReplyMarkup</a></pre><p><code>tl::types::ReplyKeyboardMarkup</code></p><button onclick="cp('tl::types::ReplyKeyboardMarkup');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/reply_markup.html">ReplyMarkup</a></td></tr></table><h3>Members</h3><table><tr><td><b>resize</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>single_use</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>selective</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>persistent</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.4</code>.</td></tr><tr><td><b>force_reply</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.5</code>.</td></tr><tr><td><b>rows</b></td><td style="text-align:center">Vector&lt;<a href="../types/keyboard_button_row.html">KeyboardButtonRow</a>&gt;</td><td><code>Vec&lt;tl::enums::KeyboardButtonRow&gt;</code></td></tr><tr><td><b>placeholder</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>Option&lt;String&gt;</code> Optional, <code>flags.3</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>ReplyKeyboardMarkup</li></ul>
-<h1>ReplyKeyboardMarkup</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-replyKeyboardMarkup<span style="color:var(--tl-cid)">#85dd99d1</span> resize:flags.0?<a href="../index.html#true">true</a> single_use:flags.1?<a href="../index.html#true">true</a> selective:flags.2?<a href="../index.html#true">true</a> persistent:flags.4?<a href="../index.html#true">true</a> force_reply:flags.5?<a href="../index.html#true">true</a> rows:<a href="../index.html#vector">Vector</a>&lt;<a href="../types/keyboard_button_row.html">KeyboardButtonRow</a>&gt; placeholder:flags.3?<a href="../index.html#string">string</a> = <a href="../types/reply_markup.html">ReplyMarkup</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::ReplyKeyboardMarkup;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/reply_markup.html">ReplyMarkup</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::ReplyMarkup</code> enum.<br>
-Match on it with: <code>if let enums::ReplyMarkup::ReplyKeyboardMarkup(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>resize</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>single_use</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>selective</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>persistent</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>force_reply</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>rows</td><td><a href="../index.html#vector">Vector</a>&lt;<a href="../types/keyboard_button_row.html">KeyboardButtonRow</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-<tr><td>placeholder</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-</table></div>
-<h3>Used by</h3><table><tr><td><a href="../methods/messages/edit_inline_bot_message.html">EditInlineBotMessage</a></td></tr>
-<tr><td><a href="../methods/messages/edit_message.html">EditMessage</a></td></tr>
-<tr><td><a href="../methods/ephemeral/edit_message.html">EditMessage</a></td></tr>
-<tr><td><a href="../methods/messages/send_media.html">SendMedia</a></td></tr>
-<tr><td><a href="../methods/messages/send_message.html">SendMessage</a></td></tr>
-<tr><td><a href="../methods/ephemeral/send_message.html">SendMessage</a></td></tr>
-</table>
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::ReplyKeyboardMarkup {
+    resize: false,
+    single_use: false,
+    selective: false,
+    persistent: false,
+    force_reply: false,
+    rows: vec![tl::enums::KeyboardButtonRow::KeyboardButtonRow(tl::types::KeyboardButtonRow {
+        buttons: vec![tl::enums::KeyboardButton::KeyboardButton(tl::types::KeyboardButton {
+            style: None,
+            text: &quot;text&quot;.to_string(),
+            r#type: tl::enums::ButtonType::Default,
+        })],
+    })],
+    placeholder: None,
+};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

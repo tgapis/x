@@ -1,51 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>TopPeersDisabled - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>TopPeersDisabled</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/index.html">Constructors</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/contacts/index.html">Contacts</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/contacts/top_peers_disabled.html">TopPeersDisabled</a></li></ul><h1>TopPeersDisabled</h1><pre>---types---
+contacts.topPeersDisabled#b52c939d = <a href="../../types/contacts/top_peers.html">contacts.TopPeers</a></pre><p><code>tl::types::contacts::TopPeersDisabled</code></p><button onclick="cp('tl::types::contacts::TopPeersDisabled');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../../types/contacts/top_peers.html">contacts.TopPeers</a></td></tr></table><h3>Members</h3><p>This object takes no arguments.</p><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../constructors/index.html">Constructors</a></li><span class="sep">›</span><li><a href="../../constructors/contacts/index.html">Contacts</a></li><span class="sep">›</span><li>TopPeersDisabled</li></ul>
-<h1>TopPeersDisabled</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-contacts.topPeersDisabled<span style="color:var(--tl-cid)">#b52c939d</span> = <a href="../../types/contacts/top_peers.html">contacts.TopPeers</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::contacts::TopPeersDisabled;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../../types/contacts/top_peers.html">contacts.TopPeers</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::contacts.TopPeers</code> enum.<br>
-Match on it with: <code>if let enums::contacts.TopPeers::TopPeersDisabled(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<p>This item has no parameters.</p>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::contacts::TopPeersDisabled {};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

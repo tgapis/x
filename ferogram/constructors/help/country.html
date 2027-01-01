@@ -1,56 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>Country - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>Country</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/index.html">Constructors</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/help/index.html">Help</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/help/country.html">Country</a></li></ul><h1>Country</h1><pre>---types---
+help.country#c3878e23 flags:# hidden:flags.0?<a href="../../index.html#true">flag</a> iso2:<a href="../../index.html#string">string</a> default_name:<a href="../../index.html#string">string</a> name:flags.1?<a href="../../index.html#string">string</a> country_codes:Vector&lt;<a href="../../types/help/country_code.html">help.CountryCode</a>&gt; = <a href="../../types/help/country.html">help.Country</a></pre><p><code>tl::types::help::Country</code></p><button onclick="cp('tl::types::help::Country');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../../types/help/country.html">help.Country</a></td></tr></table><h3>Members</h3><table><tr><td><b>hidden</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>iso2</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>default_name</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>name</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>Option&lt;String&gt;</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>country_codes</b></td><td style="text-align:center">Vector&lt;<a href="../../types/help/country_code.html">help.CountryCode</a>&gt;</td><td><code>Vec&lt;tl::enums::help::CountryCode&gt;</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../constructors/index.html">Constructors</a></li><span class="sep">›</span><li><a href="../../constructors/help/index.html">Help</a></li><span class="sep">›</span><li>Country</li></ul>
-<h1>Country</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-help.country<span style="color:var(--tl-cid)">#c3878e23</span> hidden:flags.0?<a href="../../index.html#true">true</a> iso2:<a href="../../index.html#string">string</a> default_name:<a href="../../index.html#string">string</a> name:flags.1?<a href="../../index.html#string">string</a> country_codes:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/help/country_code.html">help.CountryCode</a>&gt; = <a href="../../types/help/country.html">help.Country</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::help::Country;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../../types/help/country.html">help.Country</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::help.Country</code> enum.<br>
-Match on it with: <code>if let enums::help.Country::Country(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>hidden</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>iso2</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>default_name</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>name</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>country_codes</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/help/country_code.html">help.CountryCode</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::help::Country {
+    hidden: false,
+    iso2: &quot;text&quot;.to_string(),
+    default_name: &quot;text&quot;.to_string(),
+    name: None,
+    country_codes: vec![tl::enums::help::CountryCode::CountryCode(tl::types::help::CountryCode {
+        country_code: &quot;text&quot;.to_string(),
+        prefixes: None,
+        patterns: None,
+    })],
+};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

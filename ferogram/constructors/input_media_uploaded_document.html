@@ -1,75 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>InputMediaUploadedDocument - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>InputMediaUploadedDocument</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/input_media_uploaded_document.html">InputMediaUploadedDocument</a></li></ul><h1>InputMediaUploadedDocument</h1><pre>---types---
+inputMediaUploadedDocument#37c9330 flags:# nosound_video:flags.3?<a href="../index.html#true">flag</a> force_file:flags.4?<a href="../index.html#true">flag</a> spoiler:flags.5?<a href="../index.html#true">flag</a> file:<a href="../types/input_file.html">InputFile</a> thumb:flags.2?<a href="../types/input_file.html">InputFile</a> mime_type:<a href="../index.html#string">string</a> attributes:Vector&lt;<a href="../types/document_attribute.html">DocumentAttribute</a>&gt; stickers:flags.0?Vector&lt;<a href="../types/input_document.html">InputDocument</a>&gt; video_cover:flags.6?<a href="../types/input_photo.html">InputPhoto</a> video_timestamp:flags.7?<a href="../index.html#int">int</a> ttl_seconds:flags.1?<a href="../index.html#int">int</a> = <a href="../types/input_media.html">InputMedia</a></pre><p><code>tl::types::InputMediaUploadedDocument</code></p><button onclick="cp('tl::types::InputMediaUploadedDocument');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/input_media.html">InputMedia</a></td></tr></table><h3>Members</h3><table><tr><td><b>nosound_video</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.3</code>.</td></tr><tr><td><b>force_file</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.4</code>.</td></tr><tr><td><b>spoiler</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool</code> Optional, <code>flags.5</code>.</td></tr><tr><td><b>file</b></td><td style="text-align:center"><a href="../types/input_file.html">InputFile</a></td><td><code>tl::enums::InputFile</code></td></tr><tr><td><b>thumb</b></td><td style="text-align:center"><a href="../types/input_file.html">InputFile</a></td><td><code>Option&lt;tl::enums::InputFile&gt;</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>mime_type</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>attributes</b></td><td style="text-align:center">Vector&lt;<a href="../types/document_attribute.html">DocumentAttribute</a>&gt;</td><td><code>Vec&lt;tl::enums::DocumentAttribute&gt;</code></td></tr><tr><td><b>stickers</b></td><td style="text-align:center">Vector&lt;<a href="../types/input_document.html">InputDocument</a>&gt;</td><td><code>Option&lt;Vec&lt;tl::enums::InputDocument&gt;&gt;</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>video_cover</b></td><td style="text-align:center"><a href="../types/input_photo.html">InputPhoto</a></td><td><code>Option&lt;tl::enums::InputPhoto&gt;</code> Optional, <code>flags.6</code>.</td></tr><tr><td><b>video_timestamp</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.7</code>.</td></tr><tr><td><b>ttl_seconds</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>Option&lt;i32&gt;</code> Optional, <code>flags.1</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>InputMediaUploadedDocument</li></ul>
-<h1>InputMediaUploadedDocument</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-inputMediaUploadedDocument<span style="color:var(--tl-cid)">#037c9330</span> nosound_video:flags.3?<a href="../index.html#true">true</a> force_file:flags.4?<a href="../index.html#true">true</a> spoiler:flags.5?<a href="../index.html#true">true</a> file:<a href="../types/input_file.html">InputFile</a> thumb:flags.2?<a href="../types/input_file.html">InputFile</a> mime_type:<a href="../index.html#string">string</a> attributes:<a href="../index.html#vector">Vector</a>&lt;<a href="../types/document_attribute.html">DocumentAttribute</a>&gt; stickers:flags.0?<a href="../index.html#vector">Vector</a>&lt;<a href="../types/input_document.html">InputDocument</a>&gt; video_cover:flags.6?<a href="../types/input_photo.html">InputPhoto</a> video_timestamp:flags.7?<a href="../index.html#int">int</a> ttl_seconds:flags.1?<a href="../index.html#int">int</a> = <a href="../types/input_media.html">InputMedia</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::InputMediaUploadedDocument;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/input_media.html">InputMedia</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::InputMedia</code> enum.<br>
-Match on it with: <code>if let enums::InputMedia::InputMediaUploadedDocument(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>nosound_video</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>force_file</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>spoiler</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>file</td><td><a href="../types/input_file.html">InputFile</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>thumb</td><td><a href="../types/input_file.html">InputFile</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>mime_type</td><td><a href="../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>attributes</td><td><a href="../index.html#vector">Vector</a>&lt;<a href="../types/document_attribute.html">DocumentAttribute</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-<tr><td>stickers</td><td><a href="../index.html#vector">Vector</a>&lt;<a href="../types/input_document.html">InputDocument</a>&gt;</td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>video_cover</td><td><a href="../types/input_photo.html">InputPhoto</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>video_timestamp</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>ttl_seconds</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-</table></div>
-<h3>Used by</h3><table><tr><td><a href="../methods/bots/add_preview_media.html">AddPreviewMedia</a></td></tr>
-<tr><td><a href="../methods/messages/edit_inline_bot_message.html">EditInlineBotMessage</a></td></tr>
-<tr><td><a href="../methods/messages/edit_message.html">EditMessage</a></td></tr>
-<tr><td><a href="../methods/ephemeral/edit_message.html">EditMessage</a></td></tr>
-<tr><td><a href="../methods/bots/edit_preview_media.html">EditPreviewMedia</a></td></tr>
-<tr><td><a href="../methods/stories/edit_story.html">EditStory</a></td></tr>
-<tr><td><a href="../methods/payments/export_invoice.html">ExportInvoice</a></td></tr>
-<tr><td><a href="../methods/messages/save_draft.html">SaveDraft</a></td></tr>
-<tr><td><a href="../methods/messages/send_media.html">SendMedia</a></td></tr>
-<tr><td><a href="../methods/ephemeral/send_message.html">SendMessage</a></td></tr>
-<tr><td><a href="../methods/stories/send_story.html">SendStory</a></td></tr>
-<tr><td><a href="../methods/messages/upload_imported_media.html">UploadImportedMedia</a></td></tr>
-<tr><td><a href="../methods/messages/upload_media.html">UploadMedia</a></td></tr>
-</table>
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::InputMediaUploadedDocument {
+    nosound_video: false,
+    force_file: false,
+    spoiler: false,
+    file: tl::enums::InputFile::InputFile(tl::types::InputFile {
+        id: 12345678,
+        parts: 42,
+        name: &quot;text&quot;.to_string(),
+        md5_checksum: &quot;text&quot;.to_string(),
+    }),
+    thumb: None,
+    mime_type: &quot;text&quot;.to_string(),
+    attributes: vec![tl::enums::DocumentAttribute::ImageSize(tl::types::DocumentAttributeImageSize {
+        w: 42,
+        h: 42,
+    })],
+    stickers: None,
+    video_cover: None,
+    video_timestamp: None,
+    ttl_seconds: None,
+};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

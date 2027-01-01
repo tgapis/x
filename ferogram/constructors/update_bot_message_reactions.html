@@ -1,56 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>UpdateBotMessageReactions - Ferogram Rust API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>UpdateBotMessageReactions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">&#9790; Dark</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'dark';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/update_bot_message_reactions.html">UpdateBotMessageReactions</a></li></ul><h1>UpdateBotMessageReactions</h1><pre>---types---
+updateBotMessageReactions#9cb7759 peer:<a href="../types/peer.html">Peer</a> msg_id:<a href="../index.html#int">int</a> date:<a href="../index.html#int">int</a> reactions:Vector&lt;<a href="../types/reaction_count.html">ReactionCount</a>&gt; qts:<a href="../index.html#int">int</a> = <a href="../types/update.html">Update</a></pre><p><code>tl::types::UpdateBotMessageReactions</code></p><button onclick="cp('tl::types::UpdateBotMessageReactions');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/update.html">Update</a></td></tr></table><h3>Members</h3><table><tr><td><b>peer</b></td><td style="text-align:center"><a href="../types/peer.html">Peer</a></td><td><code>tl::enums::Peer</code></td></tr><tr><td><b>msg_id</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>date</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>i32</code></td></tr><tr><td><b>reactions</b></td><td style="text-align:center">Vector&lt;<a href="../types/reaction_count.html">ReactionCount</a>&gt;</td><td><code>Vec&lt;tl::enums::ReactionCount&gt;</code></td></tr><tr><td><b>qts</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>i32</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>use ferogram::tl;
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>UpdateBotMessageReactions</li></ul>
-<h1>UpdateBotMessageReactions</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-updateBotMessageReactions<span style="color:var(--tl-cid)">#09cb7759</span> peer:<a href="../types/peer.html">Peer</a> msg_id:<a href="../index.html#int">int</a> date:<a href="../index.html#int">int</a> reactions:<a href="../index.html#vector">Vector</a>&lt;<a href="../types/reaction_count.html">ReactionCount</a>&gt; qts:<a href="../index.html#int">int</a> = <a href="../types/update.html">Update</a></pre>
-<button class="copy-btn" onclick="cp('use ferogram::tl::types::UpdateBotMessageReactions;')">Copy use statement</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/update.html">Update</a></td></tr></table>
-<p style="color:var(--muted);font-size:14px;">
-In Rust this constructor is a variant of the <code>enums::Update</code> enum.<br>
-Match on it with: <code>if let enums::Update::UpdateBotMessageReactions(v) = result { ... }</code>
-</p>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>peer</td><td><a href="../types/peer.html">Peer</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>msg_id</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>date</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>reactions</td><td><a href="../index.html#vector">Vector</a>&lt;<a href="../types/reaction_count.html">ReactionCount</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-<tr><td>qts</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+let value = tl::types::UpdateBotMessageReactions {
+    peer: tl::enums::Peer::User(tl::types::PeerUser {
+        user_id: 12345678,
+    }),
+    msg_id: 42,
+    date: 42,
+    reactions: vec![tl::enums::ReactionCount::ReactionCount(tl::types::ReactionCount {
+        chosen_order: None,
+        reaction: tl::enums::Reaction::Emoji(tl::types::ReactionEmoji {
+            emoticon: &quot;text&quot;.to_string(),
+        }),
+        count: 42,
+    })],
+    qts: 42,
+};</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>
