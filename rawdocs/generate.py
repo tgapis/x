@@ -106,7 +106,7 @@ class Site:
 </head>
 <body>
 <div id="main_div">{nav}<h1>{heading}</h1>{body}
-<textarea id="c" class="invisible"></textarea><script>function cp(t){{var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}}</script></div>{search}</body></html>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){{var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}}</script></div>{search}<script src="{depth}js/code.js"></script></body></html>
 """
         path = self.out / rel
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -149,11 +149,12 @@ class Site:
             code = f"{self.lib.import_line(o)}\n\nlet value = " if self.lib.key == "ferogram" else f"{self.lib.import_line(o)}\n\nvalue = "
             code += self.builder.construct(o) + (";" if self.lib.key == "ferogram" else "")
         if o.is_method and (deps := getattr(self.lib, "deps", "")):
-            code_head = f"<p><code>Cargo.toml</code></p><pre>{html.escape(deps)}</pre><p><code>src/main.rs</code></p>"
+            code_head = f"<p><code>Cargo.toml</code></p><pre data-file=\"Cargo.toml\">{html.escape(deps)}</pre><p><code>src/main.rs</code></p>"
         else:
             code_head = ""
+        main_attr = ' data-file="src/main.rs"' if code_head else ""
         body += ('<h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. '
-                 f"Optional arguments are listed above.</p>{code_head}<pre>{html.escape(code)}</pre>")
+                 f"Optional arguments are listed above.</p>{code_head}<pre{main_attr}>{html.escape(code)}</pre>")
         self.page(section, o.name, body)
 
     def type_page(self, name, cons):
@@ -198,7 +199,7 @@ class Site:
         rows = "".join(f'<li id="{key}"><b>{key if key != "true" else "flag"}</b>: {text}</li>'
                        for key, text in lib.core.items())
         sample = next(m for m in self.methods if m.name == "help.getConfig")
-        deps = f"<p><code>Cargo.toml</code></p><pre>{html.escape(lib.deps)}</pre>" if hasattr(lib, "deps") else ""
+        deps = f"<p><code>Cargo.toml</code></p><pre data-file=\"Cargo.toml\">{html.escape(lib.deps)}</pre>" if hasattr(lib, "deps") else ""
         counts = (("methods", len(self.methods)), ("types", len(self.types)), ("constructors", len(self.cons)))
         index = "".join(f'<li><a href="#{k}">{SECTION[k]}</a> (<a href="{k}/index.html">full list</a>)</li>' for k, _ in counts)
         about = {
@@ -223,7 +224,7 @@ class Site:
             f'<h3>Index</h3><ul>{index}<li><a href="#core">Core types</a></li><li><a href="#example">Full example</a></li></ul>'
             f'{sections}<h3 id="core">Core types</h3><p>The other types are built from these:</p><ul>{rows}</ul>'
             '<h3 id="example">Full example</h3><p>Every method page has one like this, with placeholder values.</p>'
-            f"{deps}<pre>{html.escape(lib.example(self.builder, sample))}</pre>")
+            f"{deps}<pre{' data-file=\"src/main.rs\"' if deps else ''}>{html.escape(lib.example(self.builder, sample))}</pre>")
         if self.skipped:
             names = "".join(f"<li><code>{html.escape(o.name)}</code></li>" for o in self.skipped)
             body += f"<h3>Not documented here</h3><p>{lib.omitted}</p><ul>{names}</ul>"
@@ -240,6 +241,7 @@ class Site:
             js = js.replace("{%s_urls}" % key, json.dumps([u for _, u in entries])[1:-1])
         (self.out / "js").mkdir(parents=True, exist_ok=True)
         (self.out / "js/search.js").write_text(js, encoding="utf-8")
+        shutil.copy(Path(__file__).with_name("code.js"), self.out / "js/code.js")
 
     def build(self):
         shutil.rmtree(self.out, ignore_errors=True)
