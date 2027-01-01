@@ -41,7 +41,7 @@ def rust(rust_out, schema, repo, crate):
     parts = ["#![allow(unused, clippy::all)]"]
     for i, obj in enumerate(o for o in objs if lib.has(o)):
         if obj.is_method:
-            code = lib.example(builder, obj).replace("use ferogram::{Client, tl};", "use ferogram::{Client, tl};\n")
+            code = lib.example(builder, obj)
         else:
             code = f"use ferogram::tl;\nfn run() {{ let value = {builder.construct(obj)}; }}"
         parts.append(f"mod e{i} {{\n{code}\n}}")
@@ -50,7 +50,8 @@ def rust(rust_out, schema, repo, crate):
     (crate / "src/lib.rs").write_text("\n".join(parts))
     (crate / "Cargo.toml").write_text(
         '[package]\nname = "rawdocs-check"\nversion = "0.0.0"\nedition = "2024"\n\n'
-        f'[dependencies]\nferogram = {{ path = "{Path(repo).resolve()}/ferogram" }}\n\n[workspace]\n'
+        f'[dependencies]\nferogram = {{ path = "{Path(repo).resolve()}/ferogram" }}\n'
+        'tokio = { version = "1", features = ["macros", "rt-multi-thread"] }\n\n[workspace]\n'
     )
     print(f"ferogram: wrote {len(parts) - 1} examples to {crate}")
 

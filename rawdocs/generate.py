@@ -147,8 +147,12 @@ class Site:
             body += "<h3>Members</h3>" + self.params(o, depth)
             code = f"{self.lib.import_line(o)}\n\nlet value = " if self.lib.key == "ferogram" else f"{self.lib.import_line(o)}\n\nvalue = "
             code += self.builder.construct(o) + (";" if self.lib.key == "ferogram" else "")
+        if o.is_method and (deps := getattr(self.lib, "deps", "")):
+            code_head = f"<p><code>Cargo.toml</code></p><pre>{html.escape(deps)}</pre><p><code>src/main.rs</code></p>"
+        else:
+            code_head = ""
         body += ('<h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. '
-                 f"Optional arguments are listed above.</p><pre>{html.escape(code)}</pre>")
+                 f"Optional arguments are listed above.</p>{code_head}<pre>{html.escape(code)}</pre>")
         self.page(section, o.name, body)
 
     def type_page(self, name, cons):

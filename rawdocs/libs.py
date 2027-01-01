@@ -273,13 +273,24 @@ class Rust:
     def import_line(self, obj):
         return "use ferogram::tl;"
 
+    deps = (
+        '[dependencies]\n'
+        'ferogram = { git = "https://github.com/ankit-chaubey/ferogram" }\n'
+        'tokio = { version = "1", features = ["macros", "rt-multi-thread"] }'
+    )
+
     def example(self, b, obj):
         body = b.construct(obj, 1)
         return (
             "use ferogram::{Client, tl};\n\n"
-            "async fn run(client: &Client) -> Result<(), Box<dyn std::error::Error>> {\n"
+            "const API_ID: i32 = 12345; // from https://my.telegram.org\n"
+            'const API_HASH: &str = "your_api_hash";\n\n'
+            "#[tokio::main]\n"
+            "async fn main() -> Result<(), Box<dyn std::error::Error>> {\n"
+            "    // Asks for a phone number or bot token on the first run.\n"
+            '    let (client, _shutdown) = Client::quick_connect("my.session", API_ID, API_HASH).await?;\n\n'
             f"    let request = {body};\n"
             "    let result = client.invoke(&request).await?;\n"
-            '    println!("{result:?}");\n'
+            '    println!("{result:#?}");\n'
             "    Ok(())\n}"
         )
