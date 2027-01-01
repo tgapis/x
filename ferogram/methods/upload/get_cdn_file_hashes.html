@@ -14,7 +14,7 @@
 <body>
 <div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/upload/index.html">Upload</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/upload/get_cdn_file_hashes.html">GetCdnFileHashes</a></li></ul><h1>GetCdnFileHashes</h1><pre>---functions---
 upload.getCdnFileHashes#91dc3f31 file_token:<a href="../../index.html#bytes">bytes</a> offset:<a href="../../index.html#long">long</a> = Vector&lt;<a href="../../types/file_hash.html">FileHash</a>&gt;</pre><p><code>tl::functions::upload::GetCdnFileHashes</code></p><button onclick="cp('tl::functions::upload::GetCdnFileHashes');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td>Vector&lt;<a href="../../types/file_hash.html">FileHash</a>&gt;</td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/file_hash.html">FileHash</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>file_token</b></td><td style="text-align:center"><a href="../../index.html#bytes">bytes</a></td><td><code>Vec&lt;u8&gt;</code></td></tr><tr><td><b>offset</b></td><td style="text-align:center"><a href="../../index.html#long">long</a></td><td><code>i64</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><p><code>Cargo.toml</code></p><pre data-file="Cargo.toml">[dependencies]
-ferogram = { git = &quot;https://github.com/ankit-chaubey/ferogram&quot; }
+ferogram = { git = &quot;https://github.com/ankit-chaubey/ferogram&quot;, rev = &quot;dd1f24222880c93f999661e08bb4b4790f5d66fc&quot; }
 tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt-multi-thread&quot;] }</pre><p><code>src/main.rs</code></p><pre data-file="src/main.rs">// https://tgapis.github.io/x/ferogram/methods/upload/get_cdn_file_hashes.html
 
 use ferogram::{Client, tl};
@@ -35,7 +35,7 @@ async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     println!(&quot;{result:#?}&quot;);
     Ok(())
 }</pre><h3>Set up manually</h3><pre>cargo new get_cdn_file_hashes && cd get_cdn_file_hashes
-cargo add ferogram --git https://github.com/ankit-chaubey/ferogram
+cargo add ferogram --git https://github.com/ankit-chaubey/ferogram --rev dd1f24222880c93f999661e08bb4b4790f5d66fc
 cargo add tokio -F macros,rt-multi-thread
 curl -fsSL https://tgapis.github.io/x/ferogram/examples/upload/get_cdn_file_hashes.rs -o src/main.rs</pre><p>The last line downloads the code above. Set your API ID, API hash and values in <code>src/main.rs</code>, then <code>cargo run</code>.</p>
 <textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script><script src="../../js/code.js"></script></body></html>

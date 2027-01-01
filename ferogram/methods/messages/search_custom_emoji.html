@@ -14,7 +14,7 @@
 <body>
 <div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/messages/index.html">Messages</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/messages/search_custom_emoji.html">SearchCustomEmoji</a></li></ul><h1>SearchCustomEmoji</h1><pre>---functions---
 messages.searchCustomEmoji#2c11c0d7 emoticon:<a href="../../index.html#string">string</a> hash:<a href="../../index.html#long">long</a> = <a href="../../types/emoji_list.html">EmojiList</a></pre><p><code>tl::functions::messages::SearchCustomEmoji</code></p><button onclick="cp('tl::functions::messages::SearchCustomEmoji');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/emoji_list.html">EmojiList</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/emoji_list_not_modified.html">EmojiListNotModified</a></td><td><a href="../../constructors/emoji_list.html">EmojiList</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>emoticon</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>hash</b></td><td style="text-align:center"><a href="../../index.html#long">long</a></td><td><code>i64</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><p><code>Cargo.toml</code></p><pre data-file="Cargo.toml">[dependencies]
-ferogram = { git = &quot;https://github.com/ankit-chaubey/ferogram&quot; }
+ferogram = { git = &quot;https://github.com/ankit-chaubey/ferogram&quot;, rev = &quot;dd1f24222880c93f999661e08bb4b4790f5d66fc&quot; }
 tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt-multi-thread&quot;] }</pre><p><code>src/main.rs</code></p><pre data-file="src/main.rs">// https://tgapis.github.io/x/ferogram/methods/messages/search_custom_emoji.html
 
 use ferogram::{Client, tl};
@@ -35,7 +35,7 @@ async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     println!(&quot;{result:#?}&quot;);
     Ok(())
 }</pre><h3>Set up manually</h3><pre>cargo new search_custom_emoji && cd search_custom_emoji
-cargo add ferogram --git https://github.com/ankit-chaubey/ferogram
+cargo add ferogram --git https://github.com/ankit-chaubey/ferogram --rev dd1f24222880c93f999661e08bb4b4790f5d66fc
 cargo add tokio -F macros,rt-multi-thread
 curl -fsSL https://tgapis.github.io/x/ferogram/examples/messages/search_custom_emoji.rs -o src/main.rs</pre><p>The last line downloads the code above. Set your API ID, API hash and values in <code>src/main.rs</code>, then <code>cargo run</code>.</p>
 <textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script><script src="../../js/code.js"></script></body></html>
