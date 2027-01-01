@@ -1,51 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>UpdateChannelWebPage - Ferogram API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/light.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>UpdateChannelWebPage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">})()">&#9728; Bright</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'light';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/update_channel_web_page.html">UpdateChannelWebPage</a></li></ul><h1>UpdateChannelWebPage</h1><pre>---types---
+updateChannelWebPage#2f2ba99f channel_id:<a href="../index.html#long">long</a> webpage:<a href="../types/web_page.html">WebPage</a> pts:<a href="../index.html#int">int</a> pts_count:<a href="../index.html#int">int</a> = <a href="../types/update.html">Update</a></pre><p><code>raw.types.UpdateChannelWebPage</code></p><button onclick="cp('raw.types.UpdateChannelWebPage');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/update.html">Update</a></td></tr></table><h3>Members</h3><table><tr><td><b>channel_id</b></td><td style="text-align:center"><a href="../index.html#long">long</a></td><td><code>int</code></td></tr><tr><td><b>webpage</b></td><td style="text-align:center"><a href="../types/web_page.html">WebPage</a></td><td><code>Any</code></td></tr><tr><td><b>pts</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>pts_count</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>from ferogram import raw
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>UpdateChannelWebPage</li></ul>
-<h1>UpdateChannelWebPage</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-updateChannelWebPage<span style="color:var(--tl-cid)">#2f2ba99f</span> channel_id:<a href="../index.html#long">long</a> webpage:<a href="../types/web_page.html">WebPage</a> pts:<a href="../index.html#int">int</a> pts_count:<a href="../index.html#int">int</a> = <a href="../types/update.html">Update</a></pre>
-<button class="copy-btn" onclick="cp('from ferogram.raw.types import UpdateChannelWebPage')">Copy import</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/update.html">Update</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>channel_id</td><td><a href="../index.html#long">long</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>webpage</td><td><a href="../types/web_page.html">WebPage</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>pts</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>pts_count</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+value = raw.types.UpdateChannelWebPage(
+    channel_id=12345678,
+    webpage=raw.types.WebPagePending(
+        id=12345678,
+        date=42,
+    ),
+    pts=42,
+    pts_count=42,
+)</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

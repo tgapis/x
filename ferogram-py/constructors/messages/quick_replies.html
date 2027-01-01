@@ -1,51 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>QuickReplies - Ferogram API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/light.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>QuickReplies</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">})()">&#9728; Bright</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'light';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/index.html">Constructors</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/messages/index.html">Messages</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/messages/quick_replies.html">QuickReplies</a></li></ul><h1>QuickReplies</h1><pre>---types---
+messages.quickReplies#c68d6695 quick_replies:Vector&lt;<a href="../../types/quick_reply.html">QuickReply</a>&gt; messages:Vector&lt;<a href="../../types/message.html">Message</a>&gt; chats:Vector&lt;<a href="../../types/chat.html">Chat</a>&gt; users:Vector&lt;<a href="../../types/user.html">User</a>&gt; = <a href="../../types/messages/quick_replies.html">messages.QuickReplies</a></pre><p><code>raw.types.messages.QuickReplies</code></p><button onclick="cp('raw.types.messages.QuickReplies');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../../types/messages/quick_replies.html">messages.QuickReplies</a></td></tr></table><h3>Members</h3><table><tr><td><b>quick_replies</b></td><td style="text-align:center">Vector&lt;<a href="../../types/quick_reply.html">QuickReply</a>&gt;</td><td><code>list[Any]</code></td></tr><tr><td><b>messages</b></td><td style="text-align:center">Vector&lt;<a href="../../types/message.html">Message</a>&gt;</td><td><code>list[Any]</code></td></tr><tr><td><b>chats</b></td><td style="text-align:center">Vector&lt;<a href="../../types/chat.html">Chat</a>&gt;</td><td><code>list[Any]</code></td></tr><tr><td><b>users</b></td><td style="text-align:center">Vector&lt;<a href="../../types/user.html">User</a>&gt;</td><td><code>list[Any]</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>from ferogram import raw
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../constructors/index.html">Constructors</a></li><span class="sep">›</span><li><a href="../../constructors/messages/index.html">Messages</a></li><span class="sep">›</span><li>QuickReplies</li></ul>
-<h1>QuickReplies</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-messages.quickReplies<span style="color:var(--tl-cid)">#c68d6695</span> quick_replies:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/quick_reply.html">QuickReply</a>&gt; messages:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message.html">Message</a>&gt; chats:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/chat.html">Chat</a>&gt; users:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/user.html">User</a>&gt; = <a href="../../types/messages/quick_replies.html">messages.QuickReplies</a></pre>
-<button class="copy-btn" onclick="cp('from ferogram.raw.types.messages import QuickReplies')">Copy import</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../../types/messages/quick_replies.html">messages.QuickReplies</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>quick_replies</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/quick_reply.html">QuickReply</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-<tr><td>messages</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/message.html">Message</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-<tr><td>chats</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/chat.html">Chat</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-<tr><td>users</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/user.html">User</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+value = raw.types.messages.QuickReplies(
+    quick_replies=[raw.types.QuickReply(
+        shortcut_id=42,
+        shortcut=&#x27;text&#x27;,
+        top_message=42,
+        count=42,
+    )],
+    messages=[raw.types.MessageEmpty(
+        id=42,
+    )],
+    chats=[raw.types.ChatForbidden(
+        id=12345678,
+        title=&#x27;text&#x27;,
+    )],
+    users=[raw.types.User(
+        id=12345678,
+    )],
+)</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

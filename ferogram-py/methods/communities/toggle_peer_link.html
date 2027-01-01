@@ -1,91 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>TogglePeerLink - Ferogram API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/light.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>TogglePeerLink</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">})()">&#9728; Bright</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'light';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/communities/index.html">Communities</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/communities/toggle_peer_link.html">TogglePeerLink</a></li></ul><h1>TogglePeerLink</h1><pre>---functions---
+communities.togglePeerLink#736dcfea flags:# visible:flags.0?<a href="../../index.html#true">flag</a> hidden:flags.1?<a href="../../index.html#true">flag</a> deleted:flags.2?<a href="../../index.html#true">flag</a> community:<a href="../../types/input_channel.html">InputChannel</a> peer:<a href="../../types/input_peer.html">InputPeer</a> = <a href="../../types/bool.html">Bool</a></pre><p><code>raw.functions.communities.TogglePeerLink</code></p><button onclick="cp('raw.functions.communities.TogglePeerLink');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/bool.html">Bool</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/bool_false.html">BoolFalse</a></td><td><a href="../../constructors/bool_true.html">BoolTrue</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>visible</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>hidden</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>deleted</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>community</b></td><td style="text-align:center"><a href="../../types/input_channel.html">InputChannel</a></td><td><code>Any</code></td></tr><tr><td><b>peer</b></td><td style="text-align:center"><a href="../../types/input_peer.html">InputPeer</a></td><td><code>Any</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>import asyncio
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/communities/index.html">Communities</a></li><span class="sep">›</span><li>TogglePeerLink</li></ul>
-<h1>TogglePeerLink</h1>
-<pre class="tl"><span style="color:var(--muted)">---functions---</span>
-communities.togglePeerLink<span style="color:var(--tl-cid)">#736dcfea</span> visible:flags.0?<a href="../../index.html#true">true</a> hidden:flags.1?<a href="../../index.html#true">true</a> deleted:flags.2?<a href="../../index.html#true">true</a> community:<a href="../../types/input_channel.html">InputChannel</a> peer:<a href="../../types/input_peer.html">InputPeer</a> = <a href="../../index.html#bool">Bool</a></pre>
-<button class="copy-btn" onclick="cp('from ferogram.raw.functions.communities import TogglePeerLink')">Copy import</button>
-<h3>Returns</h3>
-<table><tr><td><a href="../../index.html#bool">Bool</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>visible</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>hidden</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>deleted</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>community</td><td><a href="../../types/input_channel.html">InputChannel</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>peer</td><td><a href="../../types/input_peer.html">InputPeer</a></td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-<h3>Example</h3>
-<p class="example-note">The examples below use placeholder values. Replace them with real data before running the code.</p>
-<details class="example" open>
-  <summary><span class="arrow">&#9654;</span> Minimal</summary>
-  <pre class="python">import asyncio
-from ferogram import Client
-
-app = Client(&quot;my_session&quot;, api_id=12345, api_hash=&quot;0123456789abcdef0123456789abcdef&quot;)
-
-async def main():
-    await app.start()
-    result = await app.raw.communities.TogglePeerLink(
-        community=&#x27;username&#x27;,
-        peer=&#x27;username&#x27;
-    )
-    print(result)
-
-asyncio.run(main())</pre>
-</details>
-<p class="example-note">The minimal example uses Ferogram's raw proxy shorthand. Peers can be passed as strings and required primitives get safe defaults. Expand <strong>Full API</strong> to see every parameter.</p>
-<details class="example">
-  <summary><span class="arrow">&#9654;</span> Full API</summary>
-  <pre class="python">import asyncio
 from ferogram import Client, raw
 
-app = Client(&quot;my_session&quot;, api_id=12345, api_hash=&quot;0123456789abcdef0123456789abcdef&quot;)
+app = Client(&quot;my_session&quot;, api_id=12345, api_hash=&quot;your_api_hash&quot;)
+
 
 async def main():
-    await app.start()
-    result = await app(raw.functions.communities.TogglePeerLink(
-        visible=True,
-        hidden=True,
-        deleted=True,
-        community=raw.types.InputPeerSelf(),
-        peer=raw.types.InputPeerSelf()
-    ))
-    print(result)
+    async with app:
+        result = await app.invoke(raw.functions.communities.TogglePeerLink(
+            community=raw.types.InputChannel(
+                channel_id=12345678,
+                access_hash=12345678,
+            ),
+            peer=raw.types.InputPeerSelf(),
+        ))
+        print(result)
+
 
 asyncio.run(main())</pre>
-</details>
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

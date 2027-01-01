@@ -1,51 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>EmojiKeywordsDifference - Ferogram API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/light.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>EmojiKeywordsDifference</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">})()">&#9728; Bright</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'light';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/emoji_keywords_difference.html">EmojiKeywordsDifference</a></li></ul><h1>EmojiKeywordsDifference</h1><pre>---types---
+emojiKeywordsDifference#5cc761bd lang_code:<a href="../index.html#string">string</a> from_version:<a href="../index.html#int">int</a> version:<a href="../index.html#int">int</a> keywords:Vector&lt;<a href="../types/emoji_keyword.html">EmojiKeyword</a>&gt; = <a href="../types/emoji_keywords_difference.html">EmojiKeywordsDifference</a></pre><p><code>raw.types.EmojiKeywordsDifference</code></p><button onclick="cp('raw.types.EmojiKeywordsDifference');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/emoji_keywords_difference.html">EmojiKeywordsDifference</a></td></tr></table><h3>Members</h3><table><tr><td><b>lang_code</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>str</code></td></tr><tr><td><b>from_version</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>version</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>keywords</b></td><td style="text-align:center">Vector&lt;<a href="../types/emoji_keyword.html">EmojiKeyword</a>&gt;</td><td><code>list[Any]</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>from ferogram import raw
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>EmojiKeywordsDifference</li></ul>
-<h1>EmojiKeywordsDifference</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-emojiKeywordsDifference<span style="color:var(--tl-cid)">#5cc761bd</span> lang_code:<a href="../index.html#string">string</a> from_version:<a href="../index.html#int">int</a> version:<a href="../index.html#int">int</a> keywords:<a href="../index.html#vector">Vector</a>&lt;<a href="../types/emoji_keyword.html">EmojiKeyword</a>&gt; = <a href="../types/emoji_keywords_difference.html">EmojiKeywordsDifference</a></pre>
-<button class="copy-btn" onclick="cp('from ferogram.raw.types import EmojiKeywordsDifference')">Copy import</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/emoji_keywords_difference.html">EmojiKeywordsDifference</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>lang_code</td><td><a href="../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>from_version</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>version</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>keywords</td><td><a href="../index.html#vector">Vector</a>&lt;<a href="../types/emoji_keyword.html">EmojiKeyword</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+value = raw.types.EmojiKeywordsDifference(
+    lang_code=&#x27;text&#x27;,
+    from_version=42,
+    version=42,
+    keywords=[raw.types.EmojiKeyword(
+        keyword=&#x27;text&#x27;,
+        emoticons=[&#x27;text&#x27;],
+    )],
+)</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

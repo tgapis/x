@@ -1,60 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>CollectibleInfo - Ferogram API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/light.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>CollectibleInfo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">})()">&#9728; Bright</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'light';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/index.html">Constructors</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/fragment/index.html">Fragment</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/fragment/collectible_info.html">CollectibleInfo</a></li></ul><h1>CollectibleInfo</h1><pre>---types---
+fragment.collectibleInfo#6269af9f flags:# bot_allowed:flags.0?<a href="../../index.html#true">flag</a> is_assigned_to_my_wallet:flags.4?<a href="../../index.html#true">flag</a> backdrop:flags.1?<a href="../../types/share_theme_backdrop_option.html">ShareThemeBackdropOption</a> assigned_to:flags.2?<a href="../../types/peer.html">Peer</a> owner_address:flags.3?<a href="../../index.html#string">string</a> purchase_date:<a href="../../index.html#int">int</a> currency:<a href="../../index.html#string">string</a> amount:<a href="../../index.html#long">long</a> crypto_currency:<a href="../../index.html#string">string</a> crypto_amount:<a href="../../index.html#long">long</a> url:<a href="../../index.html#string">string</a> chats:Vector&lt;<a href="../../types/chat.html">Chat</a>&gt; users:Vector&lt;<a href="../../types/user.html">User</a>&gt; = <a href="../../types/fragment/collectible_info.html">fragment.CollectibleInfo</a></pre><p><code>raw.types.fragment.CollectibleInfo</code></p><button onclick="cp('raw.types.fragment.CollectibleInfo');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../../types/fragment/collectible_info.html">fragment.CollectibleInfo</a></td></tr></table><h3>Members</h3><table><tr><td><b>bot_allowed</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>is_assigned_to_my_wallet</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.4</code>.</td></tr><tr><td><b>backdrop</b></td><td style="text-align:center"><a href="../../types/share_theme_backdrop_option.html">ShareThemeBackdropOption</a></td><td><code>Any | None</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>assigned_to</b></td><td style="text-align:center"><a href="../../types/peer.html">Peer</a></td><td><code>Any | None</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>owner_address</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>str | None</code> Optional, <code>flags.3</code>.</td></tr><tr><td><b>purchase_date</b></td><td style="text-align:center"><a href="../../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>currency</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>str</code></td></tr><tr><td><b>amount</b></td><td style="text-align:center"><a href="../../index.html#long">long</a></td><td><code>int</code></td></tr><tr><td><b>crypto_currency</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>str</code></td></tr><tr><td><b>crypto_amount</b></td><td style="text-align:center"><a href="../../index.html#long">long</a></td><td><code>int</code></td></tr><tr><td><b>url</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>str</code></td></tr><tr><td><b>chats</b></td><td style="text-align:center">Vector&lt;<a href="../../types/chat.html">Chat</a>&gt;</td><td><code>list[Any]</code></td></tr><tr><td><b>users</b></td><td style="text-align:center">Vector&lt;<a href="../../types/user.html">User</a>&gt;</td><td><code>list[Any]</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>from ferogram import raw
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../constructors/index.html">Constructors</a></li><span class="sep">›</span><li><a href="../../constructors/fragment/index.html">Fragment</a></li><span class="sep">›</span><li>CollectibleInfo</li></ul>
-<h1>CollectibleInfo</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-fragment.collectibleInfo<span style="color:var(--tl-cid)">#6269af9f</span> bot_allowed:flags.0?<a href="../../index.html#true">true</a> is_assigned_to_my_wallet:flags.4?<a href="../../index.html#true">true</a> backdrop:flags.1?<a href="../../types/share_theme_backdrop_option.html">ShareThemeBackdropOption</a> assigned_to:flags.2?<a href="../../types/peer.html">Peer</a> owner_address:flags.3?<a href="../../index.html#string">string</a> purchase_date:<a href="../../index.html#int">int</a> currency:<a href="../../index.html#string">string</a> amount:<a href="../../index.html#long">long</a> crypto_currency:<a href="../../index.html#string">string</a> crypto_amount:<a href="../../index.html#long">long</a> url:<a href="../../index.html#string">string</a> chats:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/chat.html">Chat</a>&gt; users:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/user.html">User</a>&gt; = <a href="../../types/fragment/collectible_info.html">fragment.CollectibleInfo</a></pre>
-<button class="copy-btn" onclick="cp('from ferogram.raw.types.fragment import CollectibleInfo')">Copy import</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../../types/fragment/collectible_info.html">fragment.CollectibleInfo</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>bot_allowed</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>is_assigned_to_my_wallet</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>backdrop</td><td><a href="../../types/share_theme_backdrop_option.html">ShareThemeBackdropOption</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>assigned_to</td><td><a href="../../types/peer.html">Peer</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>owner_address</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>purchase_date</td><td><a href="../../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>currency</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>amount</td><td><a href="../../index.html#long">long</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>crypto_currency</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>crypto_amount</td><td><a href="../../index.html#long">long</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>url</td><td><a href="../../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>chats</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/chat.html">Chat</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-<tr><td>users</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/user.html">User</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+value = raw.types.fragment.CollectibleInfo(
+    purchase_date=42,
+    currency=&#x27;text&#x27;,
+    amount=12345678,
+    crypto_currency=&#x27;text&#x27;,
+    crypto_amount=12345678,
+    url=&#x27;text&#x27;,
+    chats=[raw.types.ChatForbidden(
+        id=12345678,
+        title=&#x27;text&#x27;,
+    )],
+    users=[raw.types.User(
+        id=12345678,
+    )],
+)</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

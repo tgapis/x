@@ -1,49 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>PageCaption - Ferogram API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/light.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>PageCaption</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">})()">&#9728; Bright</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'light';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/page_caption.html">PageCaption</a></li></ul><h1>PageCaption</h1><pre>---types---
+pageCaption#6f747657 text:<a href="../types/rich_text.html">RichText</a> credit:<a href="../types/rich_text.html">RichText</a> = <a href="../types/page_caption.html">PageCaption</a></pre><p><code>raw.types.PageCaption</code></p><button onclick="cp('raw.types.PageCaption');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/page_caption.html">PageCaption</a></td></tr></table><h3>Members</h3><table><tr><td><b>text</b></td><td style="text-align:center"><a href="../types/rich_text.html">RichText</a></td><td><code>Any</code></td></tr><tr><td><b>credit</b></td><td style="text-align:center"><a href="../types/rich_text.html">RichText</a></td><td><code>Any</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>from ferogram import raw
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>PageCaption</li></ul>
-<h1>PageCaption</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-pageCaption<span style="color:var(--tl-cid)">#6f747657</span> text:<a href="../types/rich_text.html">RichText</a> credit:<a href="../types/rich_text.html">RichText</a> = <a href="../types/page_caption.html">PageCaption</a></pre>
-<button class="copy-btn" onclick="cp('from ferogram.raw.types import PageCaption')">Copy import</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/page_caption.html">PageCaption</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>text</td><td><a href="../types/rich_text.html">RichText</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>credit</td><td><a href="../types/rich_text.html">RichText</a></td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+value = raw.types.PageCaption(
+    text=raw.types.TextPlain(
+        text=&#x27;text&#x27;,
+    ),
+    credit=raw.types.TextPlain(
+        text=&#x27;text&#x27;,
+    ),
+)</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

@@ -1,95 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>Config - Ferogram API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/light.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>Config</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">})()">&#9728; Bright</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'light';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/config.html">Config</a></li></ul><h1>Config</h1><pre>---types---
+config#cc1a241e flags:# default_p2p_contacts:flags.3?<a href="../index.html#true">flag</a> preload_featured_stickers:flags.4?<a href="../index.html#true">flag</a> revoke_pm_inbox:flags.6?<a href="../index.html#true">flag</a> blocked_mode:flags.8?<a href="../index.html#true">flag</a> force_try_ipv6:flags.14?<a href="../index.html#true">flag</a> fpnv_allowed:flags.17?<a href="../index.html#true">flag</a> date:<a href="../index.html#int">int</a> expires:<a href="../index.html#int">int</a> test_mode:<a href="../types/bool.html">Bool</a> this_dc:<a href="../index.html#int">int</a> dc_options:Vector&lt;<a href="../types/dc_option.html">DcOption</a>&gt; dc_txt_domain_name:<a href="../index.html#string">string</a> chat_size_max:<a href="../index.html#int">int</a> megagroup_size_max:<a href="../index.html#int">int</a> forwarded_count_max:<a href="../index.html#int">int</a> online_update_period_ms:<a href="../index.html#int">int</a> offline_blur_timeout_ms:<a href="../index.html#int">int</a> offline_idle_timeout_ms:<a href="../index.html#int">int</a> online_cloud_timeout_ms:<a href="../index.html#int">int</a> notify_cloud_delay_ms:<a href="../index.html#int">int</a> notify_default_delay_ms:<a href="../index.html#int">int</a> push_chat_period_ms:<a href="../index.html#int">int</a> push_chat_limit:<a href="../index.html#int">int</a> edit_time_limit:<a href="../index.html#int">int</a> revoke_time_limit:<a href="../index.html#int">int</a> revoke_pm_time_limit:<a href="../index.html#int">int</a> rating_e_decay:<a href="../index.html#int">int</a> stickers_recent_limit:<a href="../index.html#int">int</a> channels_read_media_period:<a href="../index.html#int">int</a> tmp_sessions:flags.0?<a href="../index.html#int">int</a> call_receive_timeout_ms:<a href="../index.html#int">int</a> call_ring_timeout_ms:<a href="../index.html#int">int</a> call_connect_timeout_ms:<a href="../index.html#int">int</a> call_packet_timeout_ms:<a href="../index.html#int">int</a> me_url_prefix:<a href="../index.html#string">string</a> autoupdate_url_prefix:flags.7?<a href="../index.html#string">string</a> gif_search_username:flags.9?<a href="../index.html#string">string</a> venue_search_username:flags.10?<a href="../index.html#string">string</a> img_search_username:flags.11?<a href="../index.html#string">string</a> static_maps_provider:flags.12?<a href="../index.html#string">string</a> caption_length_max:<a href="../index.html#int">int</a> message_length_max:<a href="../index.html#int">int</a> webfile_dc_id:<a href="../index.html#int">int</a> suggested_lang_code:flags.2?<a href="../index.html#string">string</a> lang_pack_version:flags.2?<a href="../index.html#int">int</a> base_lang_pack_version:flags.2?<a href="../index.html#int">int</a> reactions_default:flags.15?<a href="../types/reaction.html">Reaction</a> autologin_token:flags.16?<a href="../index.html#string">string</a> = <a href="../types/config.html">Config</a></pre><p><code>raw.types.Config</code></p><button onclick="cp('raw.types.Config');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/config.html">Config</a></td></tr></table><h3>Members</h3><table><tr><td><b>default_p2p_contacts</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.3</code>.</td></tr><tr><td><b>preload_featured_stickers</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.4</code>.</td></tr><tr><td><b>revoke_pm_inbox</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.6</code>.</td></tr><tr><td><b>blocked_mode</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.8</code>.</td></tr><tr><td><b>force_try_ipv6</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.14</code>.</td></tr><tr><td><b>fpnv_allowed</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.17</code>.</td></tr><tr><td><b>date</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>expires</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>test_mode</b></td><td style="text-align:center"><a href="../types/bool.html">Bool</a></td><td><code>bool</code></td></tr><tr><td><b>this_dc</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>dc_options</b></td><td style="text-align:center">Vector&lt;<a href="../types/dc_option.html">DcOption</a>&gt;</td><td><code>list[Any]</code></td></tr><tr><td><b>dc_txt_domain_name</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>str</code></td></tr><tr><td><b>chat_size_max</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>megagroup_size_max</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>forwarded_count_max</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>online_update_period_ms</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>offline_blur_timeout_ms</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>offline_idle_timeout_ms</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>online_cloud_timeout_ms</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>notify_cloud_delay_ms</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>notify_default_delay_ms</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>push_chat_period_ms</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>push_chat_limit</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>edit_time_limit</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>revoke_time_limit</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>revoke_pm_time_limit</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>rating_e_decay</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>stickers_recent_limit</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>channels_read_media_period</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>tmp_sessions</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int | None</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>call_receive_timeout_ms</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>call_ring_timeout_ms</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>call_connect_timeout_ms</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>call_packet_timeout_ms</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>me_url_prefix</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>str</code></td></tr><tr><td><b>autoupdate_url_prefix</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>str | None</code> Optional, <code>flags.7</code>.</td></tr><tr><td><b>gif_search_username</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>str | None</code> Optional, <code>flags.9</code>.</td></tr><tr><td><b>venue_search_username</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>str | None</code> Optional, <code>flags.10</code>.</td></tr><tr><td><b>img_search_username</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>str | None</code> Optional, <code>flags.11</code>.</td></tr><tr><td><b>static_maps_provider</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>str | None</code> Optional, <code>flags.12</code>.</td></tr><tr><td><b>caption_length_max</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>message_length_max</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>webfile_dc_id</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>suggested_lang_code</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>str | None</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>lang_pack_version</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int | None</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>base_lang_pack_version</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int | None</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>reactions_default</b></td><td style="text-align:center"><a href="../types/reaction.html">Reaction</a></td><td><code>Any | None</code> Optional, <code>flags.15</code>.</td></tr><tr><td><b>autologin_token</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>str | None</code> Optional, <code>flags.16</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>from ferogram import raw
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>Config</li></ul>
-<h1>Config</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-config<span style="color:var(--tl-cid)">#cc1a241e</span> default_p2p_contacts:flags.3?<a href="../index.html#true">true</a> preload_featured_stickers:flags.4?<a href="../index.html#true">true</a> revoke_pm_inbox:flags.6?<a href="../index.html#true">true</a> blocked_mode:flags.8?<a href="../index.html#true">true</a> force_try_ipv6:flags.14?<a href="../index.html#true">true</a> fpnv_allowed:flags.17?<a href="../index.html#true">true</a> date:<a href="../index.html#int">int</a> expires:<a href="../index.html#int">int</a> test_mode:<a href="../index.html#bool">Bool</a> this_dc:<a href="../index.html#int">int</a> dc_options:<a href="../index.html#vector">Vector</a>&lt;<a href="../types/dc_option.html">DcOption</a>&gt; dc_txt_domain_name:<a href="../index.html#string">string</a> chat_size_max:<a href="../index.html#int">int</a> megagroup_size_max:<a href="../index.html#int">int</a> forwarded_count_max:<a href="../index.html#int">int</a> online_update_period_ms:<a href="../index.html#int">int</a> offline_blur_timeout_ms:<a href="../index.html#int">int</a> offline_idle_timeout_ms:<a href="../index.html#int">int</a> online_cloud_timeout_ms:<a href="../index.html#int">int</a> notify_cloud_delay_ms:<a href="../index.html#int">int</a> notify_default_delay_ms:<a href="../index.html#int">int</a> push_chat_period_ms:<a href="../index.html#int">int</a> push_chat_limit:<a href="../index.html#int">int</a> edit_time_limit:<a href="../index.html#int">int</a> revoke_time_limit:<a href="../index.html#int">int</a> revoke_pm_time_limit:<a href="../index.html#int">int</a> rating_e_decay:<a href="../index.html#int">int</a> stickers_recent_limit:<a href="../index.html#int">int</a> channels_read_media_period:<a href="../index.html#int">int</a> tmp_sessions:flags.0?<a href="../index.html#int">int</a> call_receive_timeout_ms:<a href="../index.html#int">int</a> call_ring_timeout_ms:<a href="../index.html#int">int</a> call_connect_timeout_ms:<a href="../index.html#int">int</a> call_packet_timeout_ms:<a href="../index.html#int">int</a> me_url_prefix:<a href="../index.html#string">string</a> autoupdate_url_prefix:flags.7?<a href="../index.html#string">string</a> gif_search_username:flags.9?<a href="../index.html#string">string</a> venue_search_username:flags.10?<a href="../index.html#string">string</a> img_search_username:flags.11?<a href="../index.html#string">string</a> static_maps_provider:flags.12?<a href="../index.html#string">string</a> caption_length_max:<a href="../index.html#int">int</a> message_length_max:<a href="../index.html#int">int</a> webfile_dc_id:<a href="../index.html#int">int</a> suggested_lang_code:flags.2?<a href="../index.html#string">string</a> lang_pack_version:flags.2?<a href="../index.html#int">int</a> base_lang_pack_version:flags.2?<a href="../index.html#int">int</a> reactions_default:flags.15?<a href="../types/reaction.html">Reaction</a> autologin_token:flags.16?<a href="../index.html#string">string</a> = <a href="../types/config.html">Config</a></pre>
-<button class="copy-btn" onclick="cp('from ferogram.raw.types import Config')">Copy import</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/config.html">Config</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>default_p2p_contacts</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>preload_featured_stickers</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>revoke_pm_inbox</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>blocked_mode</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>force_try_ipv6</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>fpnv_allowed</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>date</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>expires</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>test_mode</td><td><a href="../index.html#bool">Bool</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>this_dc</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>dc_options</td><td><a href="../index.html#vector">Vector</a>&lt;<a href="../types/dc_option.html">DcOption</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-<tr><td>dc_txt_domain_name</td><td><a href="../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>chat_size_max</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>megagroup_size_max</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>forwarded_count_max</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>online_update_period_ms</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>offline_blur_timeout_ms</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>offline_idle_timeout_ms</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>online_cloud_timeout_ms</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>notify_cloud_delay_ms</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>notify_default_delay_ms</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>push_chat_period_ms</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>push_chat_limit</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>edit_time_limit</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>revoke_time_limit</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>revoke_pm_time_limit</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>rating_e_decay</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>stickers_recent_limit</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>channels_read_media_period</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>tmp_sessions</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>call_receive_timeout_ms</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>call_ring_timeout_ms</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>call_connect_timeout_ms</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>call_packet_timeout_ms</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>me_url_prefix</td><td><a href="../index.html#string">string</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>autoupdate_url_prefix</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>gif_search_username</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>venue_search_username</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>img_search_username</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>static_maps_provider</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>caption_length_max</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>message_length_max</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>webfile_dc_id</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>suggested_lang_code</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>lang_pack_version</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>base_lang_pack_version</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>reactions_default</td><td><a href="../types/reaction.html">Reaction</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>autologin_token</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+value = raw.types.Config(
+    date=42,
+    expires=42,
+    test_mode=False,
+    this_dc=42,
+    dc_options=[raw.types.DcOption(
+        id=42,
+        ip_address=&#x27;text&#x27;,
+        port=42,
+    )],
+    dc_txt_domain_name=&#x27;text&#x27;,
+    chat_size_max=42,
+    megagroup_size_max=42,
+    forwarded_count_max=42,
+    online_update_period_ms=42,
+    offline_blur_timeout_ms=42,
+    offline_idle_timeout_ms=42,
+    online_cloud_timeout_ms=42,
+    notify_cloud_delay_ms=42,
+    notify_default_delay_ms=42,
+    push_chat_period_ms=42,
+    push_chat_limit=42,
+    edit_time_limit=42,
+    revoke_time_limit=42,
+    revoke_pm_time_limit=42,
+    rating_e_decay=42,
+    stickers_recent_limit=42,
+    channels_read_media_period=42,
+    call_receive_timeout_ms=42,
+    call_ring_timeout_ms=42,
+    call_connect_timeout_ms=42,
+    call_packet_timeout_ms=42,
+    me_url_prefix=&#x27;text&#x27;,
+    caption_length_max=42,
+    message_length_max=42,
+    webfile_dc_id=42,
+)</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

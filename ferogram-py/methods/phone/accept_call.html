@@ -1,69 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>AcceptCall - Ferogram API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/light.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>AcceptCall</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">})()">&#9728; Bright</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'light';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/phone/index.html">Phone</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/phone/accept_call.html">AcceptCall</a></li></ul><h1>AcceptCall</h1><pre>---functions---
+phone.acceptCall#3bd2b4a0 peer:<a href="../../types/input_phone_call.html">InputPhoneCall</a> g_b:<a href="../../index.html#bytes">bytes</a> protocol:<a href="../../types/phone_call_protocol.html">PhoneCallProtocol</a> = <a href="../../types/phone/phone_call.html">phone.PhoneCall</a></pre><p><code>raw.functions.phone.AcceptCall</code></p><button onclick="cp('raw.functions.phone.AcceptCall');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/phone/phone_call.html">phone.PhoneCall</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/phone/phone_call.html">PhoneCall</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>peer</b></td><td style="text-align:center"><a href="../../types/input_phone_call.html">InputPhoneCall</a></td><td><code>Any</code></td></tr><tr><td><b>g_b</b></td><td style="text-align:center"><a href="../../index.html#bytes">bytes</a></td><td><code>bytes</code></td></tr><tr><td><b>protocol</b></td><td style="text-align:center"><a href="../../types/phone_call_protocol.html">PhoneCallProtocol</a></td><td><code>Any</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>import asyncio
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/phone/index.html">Phone</a></li><span class="sep">›</span><li>AcceptCall</li></ul>
-<h1>AcceptCall</h1>
-<pre class="tl"><span style="color:var(--muted)">---functions---</span>
-phone.acceptCall<span style="color:var(--tl-cid)">#3bd2b4a0</span> peer:<a href="../../types/input_phone_call.html">InputPhoneCall</a> g_b:<a href="../../index.html#bytes">bytes</a> protocol:<a href="../../types/phone_call_protocol.html">PhoneCallProtocol</a> = <a href="../../types/phone/phone_call.html">phone.PhoneCall</a></pre>
-<button class="copy-btn" onclick="cp('from ferogram.raw.functions.phone import AcceptCall')">Copy import</button>
-<h3>Returns</h3>
-<table><tr><td><a href="../../types/phone/phone_call.html">phone.PhoneCall</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>peer</td><td><a href="../../types/input_phone_call.html">InputPhoneCall</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>g_b</td><td><a href="../../index.html#bytes">bytes</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>protocol</td><td><a href="../../types/phone_call_protocol.html">PhoneCallProtocol</a></td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-<h3>Example</h3>
-<p class="example-note">The examples below use placeholder values. Replace them with real data before running the code.</p>
-<details class="example" open>
-  <summary><span class="arrow">&#9654;</span> Example</summary>
-  <pre class="python">import asyncio
 from ferogram import Client, raw
 
-app = Client(&quot;my_session&quot;, api_id=12345, api_hash=&quot;0123456789abcdef0123456789abcdef&quot;)
+app = Client(&quot;my_session&quot;, api_id=12345, api_hash=&quot;your_api_hash&quot;)
+
 
 async def main():
-    await app.start()
-    result = await app.raw.phone.AcceptCall(
-        peer=raw.types.InputPhoneCall(id=0, access_hash=0),
-        g_b=b&#x27;arbitrary\x7f data&#x27;,
-        protocol=raw.types.PhoneCallProtocol(min_layer=0, max_layer=0, library_versions=[])
-    )
-    print(result)
+    async with app:
+        result = await app.invoke(raw.functions.phone.AcceptCall(
+            peer=raw.types.InputPhoneCall(
+                id=12345678,
+                access_hash=12345678,
+            ),
+            g_b=b&#x27;data&#x27;,
+            protocol=raw.types.PhoneCallProtocol(
+                min_layer=42,
+                max_layer=42,
+                library_versions=[&#x27;text&#x27;],
+            ),
+        ))
+        print(result)
+
 
 asyncio.run(main())</pre>
-</details>
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

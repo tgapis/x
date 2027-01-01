@@ -1,51 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>StickerSet - Ferogram API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/light.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>StickerSet</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">})()">&#9728; Bright</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'light';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/index.html">Constructors</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/messages/index.html">Messages</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../constructors/messages/sticker_set.html">StickerSet</a></li></ul><h1>StickerSet</h1><pre>---types---
+messages.stickerSet#6e153f16 set:<a href="../../types/sticker_set.html">StickerSet</a> packs:Vector&lt;<a href="../../types/sticker_pack.html">StickerPack</a>&gt; keywords:Vector&lt;<a href="../../types/sticker_keyword.html">StickerKeyword</a>&gt; documents:Vector&lt;<a href="../../types/document.html">Document</a>&gt; = <a href="../../types/messages/sticker_set.html">messages.StickerSet</a></pre><p><code>raw.types.messages.StickerSet</code></p><button onclick="cp('raw.types.messages.StickerSet');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../../types/messages/sticker_set.html">messages.StickerSet</a></td></tr></table><h3>Members</h3><table><tr><td><b>set</b></td><td style="text-align:center"><a href="../../types/sticker_set.html">StickerSet</a></td><td><code>Any</code></td></tr><tr><td><b>packs</b></td><td style="text-align:center">Vector&lt;<a href="../../types/sticker_pack.html">StickerPack</a>&gt;</td><td><code>list[Any]</code></td></tr><tr><td><b>keywords</b></td><td style="text-align:center">Vector&lt;<a href="../../types/sticker_keyword.html">StickerKeyword</a>&gt;</td><td><code>list[Any]</code></td></tr><tr><td><b>documents</b></td><td style="text-align:center">Vector&lt;<a href="../../types/document.html">Document</a>&gt;</td><td><code>list[Any]</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>from ferogram import raw
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../constructors/index.html">Constructors</a></li><span class="sep">›</span><li><a href="../../constructors/messages/index.html">Messages</a></li><span class="sep">›</span><li>StickerSet</li></ul>
-<h1>StickerSet</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-messages.stickerSet<span style="color:var(--tl-cid)">#6e153f16</span> set:<a href="../../types/sticker_set.html">StickerSet</a> packs:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/sticker_pack.html">StickerPack</a>&gt; keywords:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/sticker_keyword.html">StickerKeyword</a>&gt; documents:<a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/document.html">Document</a>&gt; = <a href="../../types/messages/sticker_set.html">messages.StickerSet</a></pre>
-<button class="copy-btn" onclick="cp('from ferogram.raw.types.messages import StickerSet')">Copy import</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../../types/messages/sticker_set.html">messages.StickerSet</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>set</td><td><a href="../../types/sticker_set.html">StickerSet</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>packs</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/sticker_pack.html">StickerPack</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-<tr><td>keywords</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/sticker_keyword.html">StickerKeyword</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-<tr><td>documents</td><td><a href="../../index.html#vector">Vector</a>&lt;<a href="../../types/document.html">Document</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+value = raw.types.messages.StickerSet(
+    set=raw.types.StickerSet(
+        id=12345678,
+        access_hash=12345678,
+        title=&#x27;text&#x27;,
+        short_name=&#x27;text&#x27;,
+        count=42,
+        hash=42,
+    ),
+    packs=[raw.types.StickerPack(
+        emoticon=&#x27;text&#x27;,
+        documents=[12345678],
+    )],
+    keywords=[raw.types.StickerKeyword(
+        document_id=12345678,
+        keyword=[&#x27;text&#x27;],
+    )],
+    documents=[raw.types.DocumentEmpty(
+        id=12345678,
+    )],
+)</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

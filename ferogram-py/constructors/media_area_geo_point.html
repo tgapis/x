@@ -1,51 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>MediaAreaGeoPoint - Ferogram API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/light.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>MediaAreaGeoPoint</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">})()">&#9728; Bright</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'light';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/media_area_geo_point.html">MediaAreaGeoPoint</a></li></ul><h1>MediaAreaGeoPoint</h1><pre>---types---
+mediaAreaGeoPoint#cad5452d flags:# coordinates:<a href="../types/media_area_coordinates.html">MediaAreaCoordinates</a> geo:<a href="../types/geo_point.html">GeoPoint</a> address:flags.0?<a href="../types/geo_point_address.html">GeoPointAddress</a> = <a href="../types/media_area.html">MediaArea</a></pre><p><code>raw.types.MediaAreaGeoPoint</code></p><button onclick="cp('raw.types.MediaAreaGeoPoint');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/media_area.html">MediaArea</a></td></tr></table><h3>Members</h3><table><tr><td><b>coordinates</b></td><td style="text-align:center"><a href="../types/media_area_coordinates.html">MediaAreaCoordinates</a></td><td><code>Any</code></td></tr><tr><td><b>geo</b></td><td style="text-align:center"><a href="../types/geo_point.html">GeoPoint</a></td><td><code>Any</code></td></tr><tr><td><b>address</b></td><td style="text-align:center"><a href="../types/geo_point_address.html">GeoPointAddress</a></td><td><code>Any | None</code> Optional, <code>flags.0</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>from ferogram import raw
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>MediaAreaGeoPoint</li></ul>
-<h1>MediaAreaGeoPoint</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-mediaAreaGeoPoint<span style="color:var(--tl-cid)">#cad5452d</span> coordinates:<a href="../types/media_area_coordinates.html">MediaAreaCoordinates</a> geo:<a href="../types/geo_point.html">GeoPoint</a> address:flags.0?<a href="../types/geo_point_address.html">GeoPointAddress</a> = <a href="../types/media_area.html">MediaArea</a></pre>
-<button class="copy-btn" onclick="cp('from ferogram.raw.types import MediaAreaGeoPoint')">Copy import</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/media_area.html">MediaArea</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>coordinates</td><td><a href="../types/media_area_coordinates.html">MediaAreaCoordinates</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>geo</td><td><a href="../types/geo_point.html">GeoPoint</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>address</td><td><a href="../types/geo_point_address.html">GeoPointAddress</a></td><td><span class="tag-opt">optional</span></td></tr>
-</table></div>
-<h3>Used by</h3><table><tr><td><a href="../methods/stories/search_posts.html">SearchPosts</a></td></tr>
-</table>
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+value = raw.types.MediaAreaGeoPoint(
+    coordinates=raw.types.MediaAreaCoordinates(
+        x=0.0,
+        y=0.0,
+        w=0.0,
+        h=0.0,
+        rotation=0.0,
+    ),
+    geo=raw.types.GeoPoint(
+        long=0.0,
+        lat=0.0,
+        access_hash=12345678,
+    ),
+)</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

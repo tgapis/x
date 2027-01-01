@@ -1,64 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>DialogFilter - Ferogram API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../css/light.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>DialogFilter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">})()">&#9728; Bright</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'light';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/index.html">Constructors</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../constructors/dialog_filter.html">DialogFilter</a></li></ul><h1>DialogFilter</h1><pre>---types---
+dialogFilter#aa472651 flags:# contacts:flags.0?<a href="../index.html#true">flag</a> non_contacts:flags.1?<a href="../index.html#true">flag</a> groups:flags.2?<a href="../index.html#true">flag</a> broadcasts:flags.3?<a href="../index.html#true">flag</a> bots:flags.4?<a href="../index.html#true">flag</a> exclude_muted:flags.11?<a href="../index.html#true">flag</a> exclude_read:flags.12?<a href="../index.html#true">flag</a> exclude_archived:flags.13?<a href="../index.html#true">flag</a> title_noanimate:flags.28?<a href="../index.html#true">flag</a> id:<a href="../index.html#int">int</a> title:<a href="../types/text_with_entities.html">TextWithEntities</a> emoticon:flags.25?<a href="../index.html#string">string</a> color:flags.27?<a href="../index.html#int">int</a> pinned_peers:Vector&lt;<a href="../types/input_peer.html">InputPeer</a>&gt; include_peers:Vector&lt;<a href="../types/input_peer.html">InputPeer</a>&gt; exclude_peers:Vector&lt;<a href="../types/input_peer.html">InputPeer</a>&gt; = <a href="../types/dialog_filter.html">DialogFilter</a></pre><p><code>raw.types.DialogFilter</code></p><button onclick="cp('raw.types.DialogFilter');">Copy path to the clipboard</button><h3>Belongs to</h3><table><tr><td><a href="../types/dialog_filter.html">DialogFilter</a></td></tr></table><h3>Members</h3><table><tr><td><b>contacts</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.0</code>.</td></tr><tr><td><b>non_contacts</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>groups</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>broadcasts</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.3</code>.</td></tr><tr><td><b>bots</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.4</code>.</td></tr><tr><td><b>exclude_muted</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.11</code>.</td></tr><tr><td><b>exclude_read</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.12</code>.</td></tr><tr><td><b>exclude_archived</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.13</code>.</td></tr><tr><td><b>title_noanimate</b></td><td style="text-align:center"><a href="../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.28</code>.</td></tr><tr><td><b>id</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int</code></td></tr><tr><td><b>title</b></td><td style="text-align:center"><a href="../types/text_with_entities.html">TextWithEntities</a></td><td><code>Any</code></td></tr><tr><td><b>emoticon</b></td><td style="text-align:center"><a href="../index.html#string">string</a></td><td><code>str | None</code> Optional, <code>flags.25</code>.</td></tr><tr><td><b>color</b></td><td style="text-align:center"><a href="../index.html#int">int</a></td><td><code>int | None</code> Optional, <code>flags.27</code>.</td></tr><tr><td><b>pinned_peers</b></td><td style="text-align:center">Vector&lt;<a href="../types/input_peer.html">InputPeer</a>&gt;</td><td><code>list[Any]</code></td></tr><tr><td><b>include_peers</b></td><td style="text-align:center">Vector&lt;<a href="../types/input_peer.html">InputPeer</a>&gt;</td><td><code>list[Any]</code></td></tr><tr><td><b>exclude_peers</b></td><td style="text-align:center">Vector&lt;<a href="../types/input_peer.html">InputPeer</a>&gt;</td><td><code>list[Any]</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>from ferogram import raw
 
-<ul class="horizontal"><li><a href="../index.html">API</a></li><span class="sep">›</span><li><a href="../constructors/index.html">Constructors</a></li><span class="sep">›</span><li>DialogFilter</li></ul>
-<h1>DialogFilter</h1>
-<pre class="tl"><span style="color:var(--muted)">---types---</span>
-dialogFilter<span style="color:var(--tl-cid)">#aa472651</span> contacts:flags.0?<a href="../index.html#true">true</a> non_contacts:flags.1?<a href="../index.html#true">true</a> groups:flags.2?<a href="../index.html#true">true</a> broadcasts:flags.3?<a href="../index.html#true">true</a> bots:flags.4?<a href="../index.html#true">true</a> exclude_muted:flags.11?<a href="../index.html#true">true</a> exclude_read:flags.12?<a href="../index.html#true">true</a> exclude_archived:flags.13?<a href="../index.html#true">true</a> title_noanimate:flags.28?<a href="../index.html#true">true</a> id:<a href="../index.html#int">int</a> title:<a href="../types/text_with_entities.html">TextWithEntities</a> emoticon:flags.25?<a href="../index.html#string">string</a> color:flags.27?<a href="../index.html#int">int</a> pinned_peers:<a href="../index.html#vector">Vector</a>&lt;<a href="../types/input_peer.html">InputPeer</a>&gt; include_peers:<a href="../index.html#vector">Vector</a>&lt;<a href="../types/input_peer.html">InputPeer</a>&gt; exclude_peers:<a href="../index.html#vector">Vector</a>&lt;<a href="../types/input_peer.html">InputPeer</a>&gt; = <a href="../types/dialog_filter.html">DialogFilter</a></pre>
-<button class="copy-btn" onclick="cp('from ferogram.raw.types import DialogFilter')">Copy import</button>
-<h3>Belongs to</h3>
-<table><tr><td><a href="../types/dialog_filter.html">DialogFilter</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>contacts</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>non_contacts</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>groups</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>broadcasts</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>bots</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>exclude_muted</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>exclude_read</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>exclude_archived</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>title_noanimate</td><td><a href="../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>id</td><td><a href="../index.html#int">int</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>title</td><td><a href="../types/text_with_entities.html">TextWithEntities</a></td><td><span class="tag-req">required</span></td></tr>
-<tr><td>emoticon</td><td><a href="../index.html#string">string</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>color</td><td><a href="../index.html#int">int</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>pinned_peers</td><td><a href="../index.html#vector">Vector</a>&lt;<a href="../types/input_peer.html">InputPeer</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-<tr><td>include_peers</td><td><a href="../index.html#vector">Vector</a>&lt;<a href="../types/input_peer.html">InputPeer</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-<tr><td>exclude_peers</td><td><a href="../index.html#vector">Vector</a>&lt;<a href="../types/input_peer.html">InputPeer</a>&gt;</td><td><span class="tag-req">required</span></td></tr>
-</table></div>
-<h3>Used by</h3><table><tr><td><a href="../methods/messages/update_dialog_filter.html">UpdateDialogFilter</a></td></tr>
-</table>
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../js/app.js"></script>
-</div>
-<script>prependPath="../";</script><script src="../js/search.js"></script>
-</body>
-</html>
+value = raw.types.DialogFilter(
+    id=42,
+    title=raw.types.TextWithEntities(
+        text=&#x27;text&#x27;,
+        entities=[raw.types.MessageEntityUnknown(
+            offset=42,
+            length=42,
+        )],
+    ),
+    pinned_peers=[raw.types.InputPeerSelf()],
+    include_peers=[raw.types.InputPeerSelf()],
+    exclude_peers=[raw.types.InputPeerSelf()],
+)</pre>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../";</script><script src="../js/search.js"></script></body></html>

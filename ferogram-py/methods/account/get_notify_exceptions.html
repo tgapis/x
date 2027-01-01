@@ -1,84 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>GetNotifyExceptions - Ferogram API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/light.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>GetNotifyExceptions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">})()">&#9728; Bright</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'light';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/account/index.html">Account</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/account/get_notify_exceptions.html">GetNotifyExceptions</a></li></ul><h1>GetNotifyExceptions</h1><pre>---functions---
+account.getNotifyExceptions#53577479 flags:# compare_sound:flags.1?<a href="../../index.html#true">flag</a> compare_stories:flags.2?<a href="../../index.html#true">flag</a> peer:flags.0?<a href="../../types/input_notify_peer.html">InputNotifyPeer</a> = <a href="../../types/updates.html">Updates</a></pre><p><code>raw.functions.account.GetNotifyExceptions</code></p><button onclick="cp('raw.functions.account.GetNotifyExceptions');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/updates.html">Updates</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/updates_too_long.html">UpdatesTooLong</a></td><td><a href="../../constructors/update_short_message.html">UpdateShortMessage</a></td></tr><tr><td><a href="../../constructors/update_short_chat_message.html">UpdateShortChatMessage</a></td><td><a href="../../constructors/update_short.html">UpdateShort</a></td></tr><tr><td><a href="../../constructors/updates_combined.html">UpdatesCombined</a></td><td><a href="../../constructors/updates.html">Updates</a></td></tr><tr><td><a href="../../constructors/update_short_sent_message.html">UpdateShortSentMessage</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>compare_sound</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.1</code>.</td></tr><tr><td><b>compare_stories</b></td><td style="text-align:center"><a href="../../index.html#true">flag</a></td><td><code>bool | None</code> Optional, <code>flags.2</code>.</td></tr><tr><td><b>peer</b></td><td style="text-align:center"><a href="../../types/input_notify_peer.html">InputNotifyPeer</a></td><td><code>Any | None</code> Optional, <code>flags.0</code>.</td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><pre>import asyncio
 
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../methods/index.html">Methods</a></li><span class="sep">›</span><li><a href="../../methods/account/index.html">Account</a></li><span class="sep">›</span><li>GetNotifyExceptions</li></ul>
-<h1>GetNotifyExceptions</h1>
-<pre class="tl"><span style="color:var(--muted)">---functions---</span>
-account.getNotifyExceptions<span style="color:var(--tl-cid)">#53577479</span> compare_sound:flags.1?<a href="../../index.html#true">true</a> compare_stories:flags.2?<a href="../../index.html#true">true</a> peer:flags.0?<a href="../../types/input_notify_peer.html">InputNotifyPeer</a> = <a href="../../types/updates.html">Updates</a></pre>
-<button class="copy-btn" onclick="cp('from ferogram.raw.functions.account import GetNotifyExceptions')">Copy import</button>
-<h3>Returns</h3>
-<table><tr><td><a href="../../types/updates.html">Updates</a></td></tr></table>
-<h3>Parameters</h3>
-<div class="cmp-table-wrap"><table><tr><td>compare_sound</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>compare_stories</td><td><a href="../../index.html#true">true</a></td><td><span class="tag-opt">optional</span></td></tr>
-<tr><td>peer</td><td><a href="../../types/input_notify_peer.html">InputNotifyPeer</a></td><td><span class="tag-opt">optional</span></td></tr>
-</table></div>
-<h3>Example</h3>
-<p class="example-note">The examples below use placeholder values. Replace them with real data before running the code.</p>
-<details class="example" open>
-  <summary><span class="arrow">&#9654;</span> Minimal</summary>
-  <pre class="python">import asyncio
-from ferogram import Client
-
-app = Client(&quot;my_session&quot;, api_id=12345, api_hash=&quot;0123456789abcdef0123456789abcdef&quot;)
-
-async def main():
-    await app.start()
-    result = await app.raw.account.GetNotifyExceptions()
-    print(result)
-
-asyncio.run(main())</pre>
-</details>
-<p class="example-note">The minimal example uses Ferogram's raw proxy shorthand. Peers can be passed as strings and required primitives get safe defaults. Expand <strong>Full API</strong> to see every parameter.</p>
-<details class="example">
-  <summary><span class="arrow">&#9654;</span> Full API</summary>
-  <pre class="python">import asyncio
 from ferogram import Client, raw
 
-app = Client(&quot;my_session&quot;, api_id=12345, api_hash=&quot;0123456789abcdef0123456789abcdef&quot;)
+app = Client(&quot;my_session&quot;, api_id=12345, api_hash=&quot;your_api_hash&quot;)
+
 
 async def main():
-    await app.start()
-    result = await app(raw.functions.account.GetNotifyExceptions(
-        compare_sound=True,
-        compare_stories=True,
-        peer=raw.types.InputPeerSelf()
-    ))
-    print(result)
+    async with app:
+        result = await app.invoke(raw.functions.account.GetNotifyExceptions())
+        print(result)
+
 
 asyncio.run(main())</pre>
-</details>
-
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>

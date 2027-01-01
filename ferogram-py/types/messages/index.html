@@ -1,107 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>Messages - Types - Ferogram API</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link id="style" rel="stylesheet" href="../../css/light.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>Messages types</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="../../css/docs.light.css" rel="stylesheet">
+    <script>
+    document.getElementById("style").href = "../../css/docs."
+        + (localStorage.getItem("theme") || "light") + ".css";
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
 </head>
 <body>
-<button id="theme-btn" onclick="(function(){
-  var themes=['dark','light','amoled'];
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var s=document.getElementById('style');
-  var cur=themes.find(function(x){return s.href.includes('/'+x+'.css');})||'dark';
-  var next=themes[(themes.indexOf(cur)+1)%themes.length];
-  s.href=s.href.replace('/'+cur+'.css','/'+next+'.css');
-  localStorage.setItem('theme',next);
-  document.getElementById('theme-btn').textContent=labels[next];
-})()">})()">&#9728; Bright</button>
-<script>
-(function(){
-  var labels={'dark':'☀ Bright','light':'◉ Amoled','amoled':'☾ Dark'};
-  var t=localStorage.getItem('theme')||'light';
-  document.getElementById('style').href=document.getElementById('style').href.replace(/(dark|light|amoled)\.css/,t+'.css');
-  document.getElementById('theme-btn').textContent=labels[t]||labels['dark'];
-})();
-</script>
-<div id="main_div">
-<ul class="horizontal"><li><a href="../../index.html">API</a></li><span class="sep">›</span><li><a href="../../types/index.html">Types</a></li><span class="sep">›</span><li>Messages</li></ul>
-<h1>Messages</h1>
-<ul class='together'>
-<li><a href="../../types/messages/affected_found_messages.html">messages.AffectedFoundMessages</a></li>
-<li><a href="../../types/messages/affected_history.html">messages.AffectedHistory</a></li>
-<li><a href="../../types/messages/affected_messages.html">messages.AffectedMessages</a></li>
-<li><a href="../../types/messages/all_stickers.html">messages.AllStickers</a></li>
-<li><a href="../../types/messages/archived_stickers.html">messages.ArchivedStickers</a></li>
-<li><a href="../../types/messages/available_effects.html">messages.AvailableEffects</a></li>
-<li><a href="../../types/messages/available_reactions.html">messages.AvailableReactions</a></li>
-<li><a href="../../types/messages/bot_app.html">messages.BotApp</a></li>
-<li><a href="../../types/messages/bot_callback_answer.html">messages.BotCallbackAnswer</a></li>
-<li><a href="../../types/messages/bot_prepared_inline_message.html">messages.BotPreparedInlineMessage</a></li>
-<li><a href="../../types/messages/bot_results.html">messages.BotResults</a></li>
-<li><a href="../../types/messages/bot_widget_query_answer.html">messages.BotWidgetQueryAnswer</a></li>
-<li><a href="../../types/messages/chat_admins_with_invites.html">messages.ChatAdminsWithInvites</a></li>
-<li><a href="../../types/messages/chat_full.html">messages.ChatFull</a></li>
-<li><a href="../../types/messages/chat_invite_importers.html">messages.ChatInviteImporters</a></li>
-<li><a href="../../types/messages/chat_invite_join_result.html">messages.ChatInviteJoinResult</a></li>
-<li><a href="../../types/messages/chats.html">messages.Chats</a></li>
-<li><a href="../../types/messages/checked_history_import_peer.html">messages.CheckedHistoryImportPeer</a></li>
-<li><a href="../../types/messages/composed_message_with_ai.html">messages.ComposedMessageWithAI</a></li>
-<li><a href="../../types/messages/composed_rich_message_with_ai.html">messages.ComposedRichMessageWithAI</a></li>
-<li><a href="../../types/messages/dh_config.html">messages.DhConfig</a></li>
-<li><a href="../../types/messages/dialog_filters.html">messages.DialogFilters</a></li>
-<li><a href="../../types/messages/dialogs.html">messages.Dialogs</a></li>
-<li><a href="../../types/messages/discussion_message.html">messages.DiscussionMessage</a></li>
-<li><a href="../../types/messages/emoji_game_info.html">messages.EmojiGameInfo</a></li>
-<li><a href="../../types/messages/emoji_game_outcome.html">messages.EmojiGameOutcome</a></li>
-<li><a href="../../types/messages/emoji_groups.html">messages.EmojiGroups</a></li>
-<li><a href="../../types/messages/exported_chat_invite.html">messages.ExportedChatInvite</a></li>
-<li><a href="../../types/messages/exported_chat_invites.html">messages.ExportedChatInvites</a></li>
-<li><a href="../../types/messages/faved_stickers.html">messages.FavedStickers</a></li>
-<li><a href="../../types/messages/featured_stickers.html">messages.FeaturedStickers</a></li>
-<li><a href="../../types/messages/forum_topics.html">messages.ForumTopics</a></li>
-<li><a href="../../types/messages/found_sticker_sets.html">messages.FoundStickerSets</a></li>
-<li><a href="../../types/messages/found_stickers.html">messages.FoundStickers</a></li>
-<li><a href="../../types/messages/high_scores.html">messages.HighScores</a></li>
-<li><a href="../../types/messages/history_import.html">messages.HistoryImport</a></li>
-<li><a href="../../types/messages/history_import_parsed.html">messages.HistoryImportParsed</a></li>
-<li><a href="../../types/messages/inactive_chats.html">messages.InactiveChats</a></li>
-<li><a href="../../types/messages/invited_users.html">messages.InvitedUsers</a></li>
-<li><a href="../../types/messages/message_edit_data.html">messages.MessageEditData</a></li>
-<li><a href="../../types/messages/message_reactions_list.html">messages.MessageReactionsList</a></li>
-<li><a href="../../types/messages/message_views.html">messages.MessageViews</a></li>
-<li><a href="../../types/messages/messages.html">messages.Messages</a></li>
-<li><a href="../../types/messages/my_stickers.html">messages.MyStickers</a></li>
-<li><a href="../../types/messages/peer_dialogs.html">messages.PeerDialogs</a></li>
-<li><a href="../../types/messages/peer_settings.html">messages.PeerSettings</a></li>
-<li><a href="../../types/messages/prepared_inline_message.html">messages.PreparedInlineMessage</a></li>
-<li><a href="../../types/messages/quick_replies.html">messages.QuickReplies</a></li>
-<li><a href="../../types/messages/reactions.html">messages.Reactions</a></li>
-<li><a href="../../types/messages/recent_stickers.html">messages.RecentStickers</a></li>
-<li><a href="../../types/messages/saved_dialogs.html">messages.SavedDialogs</a></li>
-<li><a href="../../types/messages/saved_gifs.html">messages.SavedGifs</a></li>
-<li><a href="../../types/messages/saved_reaction_tags.html">messages.SavedReactionTags</a></li>
-<li><a href="../../types/messages/search_counter.html">messages.SearchCounter</a></li>
-<li><a href="../../types/messages/search_results_calendar.html">messages.SearchResultsCalendar</a></li>
-<li><a href="../../types/messages/search_results_positions.html">messages.SearchResultsPositions</a></li>
-<li><a href="../../types/messages/sent_encrypted_message.html">messages.SentEncryptedMessage</a></li>
-<li><a href="../../types/messages/sponsored_messages.html">messages.SponsoredMessages</a></li>
-<li><a href="../../types/messages/sticker_set.html">messages.StickerSet</a></li>
-<li><a href="../../types/messages/sticker_set_install_result.html">messages.StickerSetInstallResult</a></li>
-<li><a href="../../types/messages/stickers.html">messages.Stickers</a></li>
-<li><a href="../../types/messages/transcribed_audio.html">messages.TranscribedAudio</a></li>
-<li><a href="../../types/messages/translated_rich_message.html">messages.TranslatedRichMessage</a></li>
-<li><a href="../../types/messages/translated_text.html">messages.TranslatedText</a></li>
-<li><a href="../../types/messages/votes_list.html">messages.VotesList</a></li>
-<li><a href="../../types/messages/web_page.html">messages.WebPage</a></li>
-<li><a href="../../types/messages/web_page_preview.html">messages.WebPagePreview</a></li>
-<li><a href="../../types/messages/widget_public_data.html">messages.WidgetPublicData</a></li>
-</ul>
-<textarea id="c" class="invisible"></textarea>
-<script src="../../js/app.js"></script>
-</div>
-<script>prependPath="../../";</script><script src="../../js/search.js"></script>
-</body>
-</html>
+<div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../types/index.html">Types</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../types/messages/index.html">Messages</a></li></ul><h1>Messages types</h1><ul class="together"><li><a href="affected_found_messages.html">AffectedFoundMessages</a></li><li><a href="affected_history.html">AffectedHistory</a></li><li><a href="affected_messages.html">AffectedMessages</a></li><li><a href="all_stickers.html">AllStickers</a></li><li><a href="archived_stickers.html">ArchivedStickers</a></li><li><a href="available_effects.html">AvailableEffects</a></li><li><a href="available_reactions.html">AvailableReactions</a></li><li><a href="bot_app.html">BotApp</a></li><li><a href="bot_callback_answer.html">BotCallbackAnswer</a></li><li><a href="bot_prepared_inline_message.html">BotPreparedInlineMessage</a></li><li><a href="bot_results.html">BotResults</a></li><li><a href="bot_widget_query_answer.html">BotWidgetQueryAnswer</a></li><li><a href="chat_admins_with_invites.html">ChatAdminsWithInvites</a></li><li><a href="chat_full.html">ChatFull</a></li><li><a href="chat_invite_importers.html">ChatInviteImporters</a></li><li><a href="chat_invite_join_result.html">ChatInviteJoinResult</a></li><li><a href="chats.html">Chats</a></li><li><a href="checked_history_import_peer.html">CheckedHistoryImportPeer</a></li><li><a href="composed_message_with_ai.html">ComposedMessageWithAI</a></li><li><a href="composed_rich_message_with_ai.html">ComposedRichMessageWithAI</a></li><li><a href="dh_config.html">DhConfig</a></li><li><a href="dialog_filters.html">DialogFilters</a></li><li><a href="dialogs.html">Dialogs</a></li><li><a href="discussion_message.html">DiscussionMessage</a></li><li><a href="emoji_game_info.html">EmojiGameInfo</a></li><li><a href="emoji_game_outcome.html">EmojiGameOutcome</a></li><li><a href="emoji_groups.html">EmojiGroups</a></li><li><a href="exported_chat_invite.html">ExportedChatInvite</a></li><li><a href="exported_chat_invites.html">ExportedChatInvites</a></li><li><a href="faved_stickers.html">FavedStickers</a></li><li><a href="featured_stickers.html">FeaturedStickers</a></li><li><a href="forum_topics.html">ForumTopics</a></li><li><a href="found_sticker_sets.html">FoundStickerSets</a></li><li><a href="found_stickers.html">FoundStickers</a></li><li><a href="high_scores.html">HighScores</a></li><li><a href="history_import.html">HistoryImport</a></li><li><a href="history_import_parsed.html">HistoryImportParsed</a></li><li><a href="inactive_chats.html">InactiveChats</a></li><li><a href="invited_users.html">InvitedUsers</a></li><li><a href="message_edit_data.html">MessageEditData</a></li><li><a href="message_reactions_list.html">MessageReactionsList</a></li><li><a href="message_views.html">MessageViews</a></li><li><a href="messages.html">Messages</a></li><li><a href="my_stickers.html">MyStickers</a></li><li><a href="peer_dialogs.html">PeerDialogs</a></li><li><a href="peer_settings.html">PeerSettings</a></li><li><a href="prepared_inline_message.html">PreparedInlineMessage</a></li><li><a href="quick_replies.html">QuickReplies</a></li><li><a href="reactions.html">Reactions</a></li><li><a href="recent_stickers.html">RecentStickers</a></li><li><a href="saved_dialogs.html">SavedDialogs</a></li><li><a href="saved_gifs.html">SavedGifs</a></li><li><a href="saved_reaction_tags.html">SavedReactionTags</a></li><li><a href="search_counter.html">SearchCounter</a></li><li><a href="search_results_calendar.html">SearchResultsCalendar</a></li><li><a href="search_results_positions.html">SearchResultsPositions</a></li><li><a href="sent_encrypted_message.html">SentEncryptedMessage</a></li><li><a href="sponsored_messages.html">SponsoredMessages</a></li><li><a href="sticker_set.html">StickerSet</a></li><li><a href="sticker_set_install_result.html">StickerSetInstallResult</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="transcribed_audio.html">TranscribedAudio</a></li><li><a href="translated_rich_message.html">TranslatedRichMessage</a></li><li><a href="translated_text.html">TranslatedText</a></li><li><a href="votes_list.html">VotesList</a></li><li><a href="web_page.html">WebPage</a></li><li><a href="web_page_preview.html">WebPagePreview</a></li><li><a href="widget_public_data.html">WidgetPublicData</a></li></ul>
+<textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script></body></html>
