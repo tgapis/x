@@ -48,25 +48,11 @@ jobs:
             echo "changed=false" >> $GITHUB_OUTPUT
           fi
 
-      - name: Notify pipeline
+      - name: Dispatch ferobot
         if: steps.changes.outputs.changed == 'true'
         env:
-          TGAPIS_PAT: ${{ secrets.TGAPIS_PAT }}
           AC_PAT: ${{ secrets.AC_PAT }}
         run: |
-          curl -s -X POST \
-            -H "Authorization: token ${TGAPIS_PAT}" \
-            -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/tgapis/pipeline/dispatches \
-            -d '{
-              "event_type": "x-data-updated",
-              "client_payload": {
-                "source": "tgapis/x",
-                "branch": "data",
-                "commit": "'"$(git rev-parse origin/data)"'"
-              }
-            }'
-
           curl -s -X POST \
             -H "Authorization: token ${AC_PAT}" \
             -H "Accept: application/vnd.github+json" \
