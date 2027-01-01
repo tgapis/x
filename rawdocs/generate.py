@@ -32,6 +32,10 @@ def example_path(name):
     return url("examples", name).removesuffix(".html") + ".rs"
 
 
+def page_url(name):
+    return "https://tgapis.github.io/x/ferogram/" + url("methods", name)
+
+
 def manual_setup(name):
     project = snake(name.rpartition(".")[2])
     commands = (f"cargo new {project} && cd {project}\n"
@@ -167,6 +171,8 @@ class Site:
         else:
             code_head = ""
         main_attr = ' data-file="src/main.rs"' if code_head else ""
+        if code_head:
+            code = f"// {page_url(o.name)}\n\n{code}"
         body += ('<h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. '
                  f"Optional arguments are listed above.</p>{code_head}<pre{main_attr}>{html.escape(code)}</pre>")
         if code_head:
@@ -220,6 +226,9 @@ class Site:
         sample = next(m for m in self.methods if m.name == "help.getConfig")
         deps = f"<p><code>Cargo.toml</code></p><pre data-file=\"Cargo.toml\">{html.escape(lib.deps)}</pre>" if hasattr(lib, "deps") else ""
         main_attr = ' data-file="src/main.rs"' if deps else ""
+        sample_code = lib.example(self.builder, sample)
+        if deps:
+            sample_code = f"// {page_url(sample.name)}\n\n{sample_code}"
         counts = (("methods", len(self.methods)), ("types", len(self.types)), ("constructors", len(self.cons)))
         index = "".join(f'<li><a href="#{k}">{SECTION[k]}</a> (<a href="{k}/index.html">full list</a>)</li>' for k, _ in counts)
         about = {
@@ -244,7 +253,7 @@ class Site:
             f'<h3>Index</h3><ul>{index}<li><a href="#core">Core types</a></li><li><a href="#example">Full example</a></li></ul>'
             f'{sections}<h3 id="core">Core types</h3><p>The other types are built from these:</p><ul>{rows}</ul>'
             '<h3 id="example">Full example</h3><p>Every method page has one like this, with placeholder values.</p>'
-            f"{deps}<pre{main_attr}>{html.escape(lib.example(self.builder, sample))}</pre>")
+            f"{deps}<pre{main_attr}>{html.escape(sample_code)}</pre>")
         if deps:
             body += manual_setup(sample.name)
         if self.skipped:

@@ -130,9 +130,8 @@ if [ -d /tmp/rawsite ]; then
     for lib in ferogram-py ferogram; do
         rm -rf "${a:?}/${lib}"
         cp -r "/tmp/rawsite/${lib}" "${a}/${lib}"
-        layer=$(grep -o 'layer [0-9]*' "${a}/${lib}/index.html" | head -1 | cut -d' ' -f2)
         git add "${lib}/"
-        git commit -m "update ${lib} raw API docs (Layer ${layer})" || true
+        git commit -m "update ${lib} docs" || true
     done
 fi
 
