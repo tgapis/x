@@ -32,5 +32,8 @@ async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     let result = client.invoke(&amp;request).await?;
     println!(&quot;{result:#?}&quot;);
     Ok(())
-}</pre>
+}</pre><h3>Set up manually</h3><pre>cargo new delete_stories && cd delete_stories
+cargo add ferogram --git https://github.com/ankit-chaubey/ferogram
+cargo add tokio -F macros,rt-multi-thread
+curl -fsSL https://tgapis.github.io/x/ferogram/examples/stories/delete_stories.rs -o src/main.rs</pre><p>The last line downloads the code above. Set your API ID, API hash and values in <code>src/main.rs</code>, then <code>cargo run</code>.</p>
 <textarea id="c" class="invisible"></textarea><script>function cp(t){var c=document.getElementById("c");c.value=t;c.select();document.execCommand("copy")}</script></div><script>prependPath = "../../";</script><script src="../../js/search.js"></script><script src="../../js/code.js"></script></body></html>
