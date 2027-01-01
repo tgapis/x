@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>tgapis/x</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="style" href="telethon/css/docs.light.css" rel="stylesheet">
+    <script>
+    function theme(t) {
+        localStorage.setItem("theme", t);
+        document.getElementById("style").href = "telethon/css/docs." + t + ".css";
+        return false;
+    }
+    theme(localStorage.getItem("theme") || "light");
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
+</head>
+<body>
+<div id="main_div">
+    <h1>Telegram API schemas</h1>
+    <p>Schemas from several sources, fetched every 5 hours, with browsable references for a few libraries.
+    <span id="layer"></span></p>
+    <p><a href="#" onclick="return theme('light')">light</a> /
+    <a href="#" onclick="return theme('dark')">dark</a> theme.</p>
+
+    <h3>Libraries</h3>
+    <ul>
+        <li><a href="ferogram/">ferogram</a>: raw API reference for the Rust library.</li>
+        <li><a href="ferogram-py/">ferogram-py</a>: raw API reference for the Python library.</li>
+        <li><a href="telethon/">Telethon</a>: raw API reference for the Python library.</li>
+    </ul>
+
+    <h3>TL diff</h3>
+    <ul>
+        <li><a href="TL/diff/tdesktop.html">tDesktop diff</a>: layer by layer changes in the tDesktop schema.</li>
+        <li><a href="TL/diff/tdlib.html">TDLib diff</a>: layer by layer changes in the TDLib schema.</li>
+    </ul>
+
+    <h3>Raw schemas</h3>
+    <table>
+        <tr><td><b>tDesktop</b></td><td><a href="tdesktop.tl">tdesktop.tl</a></td><td><a href="tdesktop.json">tdesktop.json</a></td></tr>
+        <tr><td><b>TDLib</b></td><td><a href="tdlib.tl">tdlib.tl</a></td><td><a href="tdlib.json">tdlib.json</a></td></tr>
+        <tr><td><b>Core</b></td><td><a href="core.tl">core.tl</a></td><td><a href="core.json">core.json</a></td></tr>
+        <tr><td><b>Corefork</b></td><td><a href="corefork.tl">corefork.tl</a></td><td><a href="corefork.json">corefork.json</a></td></tr>
+        <tr><td><b>Blogfork</b></td><td><a href="blogfork.tl">blogfork.tl</a></td><td><a href="blogfork.json">blogfork.json</a></td></tr>
+        <tr><td><b>Bot API</b></td><td><a href="botapi.json">botapi.json</a></td><td><a href="botapi.min.json">botapi.min.json</a></td></tr>
+    </table>
+
+    <h3>Source</h3>
+    <p><a href="https://github.com/tgapis/x">tgapis/x</a>: scripts are on <code>main</code>, generated files on
+    <code>data</code>. Maintained by <a href="https://github.com/ankit-chaubey">Ankit Chaubey</a>.</p>
+</div>
+<script>
+fetch("tdesktop.tl")
+    .then(function (r) { return r.text(); })
+    .then(function (text) {
+        var m = text.match(/\/\/\s*LAYER\s+(\d+)/);
+        if (m) document.getElementById("layer").textContent = "tDesktop is at layer " + m[1] + ".";
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>

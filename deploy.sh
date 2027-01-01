@@ -11,6 +11,7 @@ cp index.js               /tmp/index.js
 cp get-all-tl.py          /tmp/get-all-tl.py
 cp tl/index.html          /tmp/tl_index.html
 cp tl/app.js              /tmp/tl_app.js
+cp landing/index.html     /tmp/landing.html
 
 # Built before the branch switch, while rawdocs/ is still in the tree.
 # A failure here keeps the published docs and does not block schema updates.
@@ -134,5 +135,12 @@ if [ -d /tmp/rawsite ]; then
         git commit -m "update ${lib} raw API docs (Layer ${layer})" || true
     done
 fi
+
+# landing page
+cp /tmp/landing.html "${a}/index.html"
+git config --global user.email "ankitchaubey.dev@gmail.com"
+git config --global user.name "Ankit Chaubey"
+git add index.html
+git commit -m "update landing page" || true
 
 git push origin data
