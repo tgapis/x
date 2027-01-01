@@ -4,28 +4,29 @@
     <meta charset="UTF-8">
     <title>tgapis/x</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link id="style" href="telethon/css/docs.light.css" rel="stylesheet">
+    <link id="style" href="ferogram/css/docs.light.css" rel="stylesheet">
     <script>
     function theme(t) {
         localStorage.setItem("theme", t);
-        document.getElementById("style").href = "telethon/css/docs." + t + ".css";
+        document.getElementById("style").href = "ferogram/css/docs." + t + ".css";
         return false;
     }
     theme(localStorage.getItem("theme") || "light");
     </script>
     <link href="https://fonts.googleapis.com/css?family=Nunito|Source+Code+Pro" rel="stylesheet">
+    <style>#main_div{padding:20px 16px} td{vertical-align:top}</style>
 </head>
 <body>
 <div id="main_div">
     <h1>Telegram API schemas</h1>
-    <p>Schemas from several sources, fetched every 5 hours, with browsable references for a few libraries.
+    <p>Schemas from several sources, fetched every 5 hours, with references for a few libraries.
     <span id="layer"></span></p>
     <p><a href="#" onclick="return theme('light')">light</a> /
     <a href="#" onclick="return theme('dark')">dark</a> theme.</p>
 
     <h3>Libraries</h3>
     <ul>
-        <li><a href="ferogram/">ferogram</a>: raw API reference for the Rust library.</li>
+        <li><a href="ferogram/">ferogram</a>: raw API reference for the Rust library, with downloadable example projects.</li>
         <li><a href="ferogram-py/">ferogram-py</a>: raw API reference for the Python library.</li>
         <li><a href="telethon/">Telethon</a>: raw API reference for the Python library.</li>
     </ul>
@@ -48,7 +49,7 @@
 
     <h3>Source</h3>
     <p><a href="https://github.com/tgapis/x">tgapis/x</a>: scripts are on <code>main</code>, generated files on
-    <code>data</code>. Maintained by <a href="https://github.com/ankit-chaubey">Ankit Chaubey</a>.</p>
+    <code>data</code>.<br> Maintained by <a href="https://github.com/ankit-chaubey">Ankit Chaubey</a>.</p>
 </div>
 <script>
 fetch("tdesktop.tl")
