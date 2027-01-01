@@ -72,7 +72,7 @@
     a.href = URL.createObjectURL(zip([
       [name + "/Cargo.toml", '[package]\nname = "' + name + '"\nversion = "0.1.0"\nedition = "2021"\n\n' + cargo.textContent + "\n"],
       [name + "/src/main.rs", main.textContent + "\n"],
-      [name + "/README.md", "# " + name + "\n\n1. Put your API_ID and API_HASH (https://my.telegram.org) in src/main.rs.\n2. Replace the placeholder values.\n3. Run `cargo run`.\n"],
+      [name + "/README.md", "# " + name + "\n\n" + (main.textContent.match(/^\/\/ (https\S+)/) || ["", ""])[1] + "\n\n## How to run\n\n1. Install Rust: https://rustup.rs (Termux: `pkg install rust`).\n2. Put your API_ID and API_HASH from https://my.telegram.org in src/main.rs.\n3. Replace the placeholder values.\n4. In this folder, run `cargo run`.\n5. On the first run, enter your phone number or bot token.\n"],
       [name + "/.gitignore", "/target\n*.session\n"]
     ]));
     a.download = name + ".zip";
