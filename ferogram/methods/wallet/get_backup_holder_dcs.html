@@ -15,7 +15,9 @@
 <div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/wallet/index.html">Wallet</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/wallet/get_backup_holder_dcs.html">GetBackupHolderDcs</a></li></ul><h1>GetBackupHolderDcs</h1><pre>---functions---
 wallet.getBackupHolderDcs#d179d494 = Vector&lt;<a href="../../types/wallet/holder_dc.html">wallet.HolderDc</a>&gt;</pre><p><code>tl::functions::wallet::GetBackupHolderDcs</code></p><button onclick="cp('tl::functions::wallet::GetBackupHolderDcs');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td>Vector&lt;<a href="../../types/wallet/holder_dc.html">wallet.HolderDc</a>&gt;</td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/wallet/holder_dc.html">HolderDc</a></td></tr></table><h3>Parameters</h3><p>This object takes no arguments.</p><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><p><code>Cargo.toml</code></p><pre data-file="Cargo.toml">[dependencies]
 ferogram = { git = &quot;https://github.com/ankit-chaubey/ferogram&quot; }
-tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt-multi-thread&quot;] }</pre><p><code>src/main.rs</code></p><pre data-file="src/main.rs">use ferogram::{Client, tl};
+tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt-multi-thread&quot;] }</pre><p><code>src/main.rs</code></p><pre data-file="src/main.rs">// https://tgapis.github.io/x/ferogram/methods/wallet/get_backup_holder_dcs.html
+
+use ferogram::{Client, tl};
 
 const API_ID: i32 = 12345; // from https://my.telegram.org
 const API_HASH: &amp;str = &quot;your_api_hash&quot;;

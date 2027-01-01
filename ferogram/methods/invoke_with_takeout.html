@@ -15,7 +15,9 @@
 <div id="main_div"><ul class="horizontal"><li><a href="../index.html">API</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../methods/index.html">Methods</a></li><img src="../img/arrow.svg" alt="/" /><li><a href="../methods/invoke_with_takeout.html">InvokeWithTakeout</a></li></ul><h1>InvokeWithTakeout</h1><pre>---functions---
 invokeWithTakeout#aca9fd2e {X:Type} takeout_id:<a href="../index.html#long">long</a> query:!X = X</pre><p><code>tl::functions::InvokeWithTakeout</code></p><button onclick="cp('tl::functions::InvokeWithTakeout');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td>X</td></tr></table><h3>Parameters</h3><table><tr><td><b>takeout_id</b></td><td style="text-align:center"><a href="../index.html#long">long</a></td><td><code>i64</code></td></tr><tr><td><b>query</b></td><td style="text-align:center">!X</td><td><code>X</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><p><code>Cargo.toml</code></p><pre data-file="Cargo.toml">[dependencies]
 ferogram = { git = &quot;https://github.com/ankit-chaubey/ferogram&quot; }
-tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt-multi-thread&quot;] }</pre><p><code>src/main.rs</code></p><pre data-file="src/main.rs">use ferogram::{Client, tl};
+tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt-multi-thread&quot;] }</pre><p><code>src/main.rs</code></p><pre data-file="src/main.rs">// https://tgapis.github.io/x/ferogram/methods/invoke_with_takeout.html
+
+use ferogram::{Client, tl};
 
 const API_ID: i32 = 12345; // from https://my.telegram.org
 const API_HASH: &amp;str = &quot;your_api_hash&quot;;

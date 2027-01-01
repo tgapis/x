@@ -1,3 +1,5 @@
+// https://tgapis.github.io/x/ferogram/methods/messages/clear_recent_stickers.html
+
 use ferogram::{Client, tl};
 
 const API_ID: i32 = 12345; // from https://my.telegram.org

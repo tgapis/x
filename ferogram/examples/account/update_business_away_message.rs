@@ -1,3 +1,5 @@
+// https://tgapis.github.io/x/ferogram/methods/account/update_business_away_message.html
+
 use ferogram::{Client, tl};
 
 const API_ID: i32 = 12345; // from https://my.telegram.org

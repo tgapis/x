@@ -1,3 +1,5 @@
+// https://tgapis.github.io/x/ferogram/methods/account/get_default_emoji_statuses.html
+
 use ferogram::{Client, tl};
 
 const API_ID: i32 = 12345; // from https://my.telegram.org

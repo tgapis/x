@@ -1,3 +1,5 @@
+// https://tgapis.github.io/x/ferogram/methods/messages/search_emoji_sticker_sets.html
+
 use ferogram::{Client, tl};
 
 const API_ID: i32 = 12345; // from https://my.telegram.org

@@ -15,7 +15,9 @@
 <div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/messages/index.html">Messages</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/messages/transcribe_audio_file.html">TranscribeAudioFile</a></li></ul><h1>TranscribeAudioFile</h1><pre>---functions---
 messages.transcribeAudioFile#72d2ef7 file:<a href="../../types/input_file.html">InputFile</a> = <a href="../../types/messages/transcribed_audio.html">messages.TranscribedAudio</a></pre><p><code>tl::functions::messages::TranscribeAudioFile</code></p><button onclick="cp('tl::functions::messages::TranscribeAudioFile');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/messages/transcribed_audio.html">messages.TranscribedAudio</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/messages/transcribed_audio.html">TranscribedAudio</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>file</b></td><td style="text-align:center"><a href="../../types/input_file.html">InputFile</a></td><td><code>tl::enums::InputFile</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><p><code>Cargo.toml</code></p><pre data-file="Cargo.toml">[dependencies]
 ferogram = { git = &quot;https://github.com/ankit-chaubey/ferogram&quot; }
-tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt-multi-thread&quot;] }</pre><p><code>src/main.rs</code></p><pre data-file="src/main.rs">use ferogram::{Client, tl};
+tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt-multi-thread&quot;] }</pre><p><code>src/main.rs</code></p><pre data-file="src/main.rs">// https://tgapis.github.io/x/ferogram/methods/messages/transcribe_audio_file.html
+
+use ferogram::{Client, tl};
 
 const API_ID: i32 = 12345; // from https://my.telegram.org
 const API_HASH: &amp;str = &quot;your_api_hash&quot;;

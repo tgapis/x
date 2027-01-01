@@ -15,7 +15,9 @@
 <div id="main_div"><ul class="horizontal"><li><a href="../../index.html">API</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/index.html">Methods</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/agent/index.html">Agent</a></li><img src="../../img/arrow.svg" alt="/" /><li><a href="../../methods/agent/connect.html">Connect</a></li></ul><h1>Connect</h1><pre>---functions---
 agent.connect#ff2471ec provider:<a href="../../index.html#string">string</a> key:<a href="../../index.html#string">string</a> = <a href="../../types/agent/settings.html">agent.Settings</a></pre><p><code>tl::functions::agent::Connect</code></p><button onclick="cp('tl::functions::agent::Connect');">Copy path to the clipboard</button><h3>Returns</h3><table><tr><td><a href="../../types/agent/settings.html">agent.Settings</a></td></tr></table><p>This type can be an instance of either:</p><table><tr><td><a href="../../constructors/agent/settings.html">Settings</a></td></tr></table><h3>Parameters</h3><table><tr><td><b>provider</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>String</code></td></tr><tr><td><b>key</b></td><td style="text-align:center"><a href="../../index.html#string">string</a></td><td><code>String</code></td></tr></table><h1 id="examples">Example</h1><p>Required arguments only, with placeholder values. Optional arguments are listed above.</p><p><code>Cargo.toml</code></p><pre data-file="Cargo.toml">[dependencies]
 ferogram = { git = &quot;https://github.com/ankit-chaubey/ferogram&quot; }
-tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt-multi-thread&quot;] }</pre><p><code>src/main.rs</code></p><pre data-file="src/main.rs">use ferogram::{Client, tl};
+tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt-multi-thread&quot;] }</pre><p><code>src/main.rs</code></p><pre data-file="src/main.rs">// https://tgapis.github.io/x/ferogram/methods/agent/connect.html
+
+use ferogram::{Client, tl};
 
 const API_ID: i32 = 12345; // from https://my.telegram.org
 const API_HASH: &amp;str = &quot;your_api_hash&quot;;

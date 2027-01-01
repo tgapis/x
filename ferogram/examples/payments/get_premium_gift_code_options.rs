@@ -1,3 +1,5 @@
+// https://tgapis.github.io/x/ferogram/methods/payments/get_premium_gift_code_options.html
+
 use ferogram::{Client, tl};
 
 const API_ID: i32 = 12345; // from https://my.telegram.org

@@ -1,3 +1,5 @@
+// https://tgapis.github.io/x/ferogram/methods/messages/set_bot_guest_chat_result.html
+
 use ferogram::{Client, tl};
 
 const API_ID: i32 = 12345; // from https://my.telegram.org
